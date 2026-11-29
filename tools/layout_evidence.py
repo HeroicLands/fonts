@@ -14,7 +14,7 @@ import fontTools
 from fontTools.feaLib.builder import Builder
 from fontTools.ttLib import newTable
 
-PIN = "4.68.0"
+PIN = "4.69.1"
 TABLES = ("GSUB", "GPOS", "GDEF")
 
 
