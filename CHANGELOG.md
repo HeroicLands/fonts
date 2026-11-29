@@ -1,5 +1,13 @@
 # @heroiclands/fonts
 
+## 2.0.0
+
+- Rename 52 Teng Chou characters to the spelling the Tantsou lexicon uses, so the font, its chart and the lexicon agree; the code points do not move and no character changes shape.
+- Style a renamed character by its new `fonts.json` class name and look it up by its new glyph name and character name.
+- Five Teng Chou characters that were drawn exactly like another character (festival, to have, to find, flesh and lacquer) now have forms of their own.
+- Preserve invisible sound, stress, compound and tone information without changing the appearance or spacing of script text.
+- Keep the catch attached to its vowel in Semaron text containing an invisible stress character.
+
 ## 1.4.1
 
 - Semaron Kuriale has an invisible short-vowel mark, `SHORT`, that encodings can use to keep a grave vowel's spelling.
