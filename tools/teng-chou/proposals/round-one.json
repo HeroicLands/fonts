@@ -1,0 +1,1287 @@
+{
+ "round": 1,
+ "firstCodePoint": "U+F10DA",
+ "lastCodePoint": "U+F111C",
+ "order": "content roots by use, then grammar words",
+ "renames": {
+  "luo": "lwo",
+  "chuen": "chwen",
+  "rao": "rau",
+  "muo": "mwo",
+  "bui": "bwi",
+  "wuen": "chi",
+  "zhuo": "zhwo",
+  "gui": "gwi",
+  "nui": "nwi",
+  "zhao": "zhau",
+  "shuo": "shwo",
+  "huo": "hwo",
+  "huen": "hwen",
+  "nuo": "nwo",
+  "duo": "dwo",
+  "rui": "rwi",
+  "jui": "jwi",
+  "nie": "nye",
+  "chiao": "chyau",
+  "dao": "dau",
+  "kuo": "kwo",
+  "shui": "shwi",
+  "jie": "jye",
+  "tsie": "tsye",
+  "ruo": "rwo",
+  "hao": "hau",
+  "sao": "sau",
+  "lui": "lwi",
+  "lie": "lye",
+  "tuo": "twi",
+  "kuen": "kwen",
+  "chui": "chwi",
+  "muen": "mwen",
+  "hui": "hwi",
+  "liao": "lyau",
+  "zhuen": "zhwen",
+  "tao": "tau",
+  "jao": "jau",
+  "kui": "kwi",
+  "nao": "nau",
+  "dui": "dwi",
+  "shao": "shau",
+  "tsiao": "tsyau",
+  "tsuen": "tswen",
+  "tuen": "twen",
+  "ruen": "rwen",
+  "ki": "gye",
+  "yuen": "tye",
+  "gwen": "gwin",
+  "chao": "chau",
+  "luen": "lwen",
+  "chuo": "chwo"
+ },
+ "sameMeaningSoundPairs": [
+  {
+   "form": "tsa",
+   "formula": "⿱‹ja›{mouth}",
+   "existing": [
+    {
+     "form": "ya",
+     "formula": "⿰{mouth}‹ja›"
+    }
+   ],
+   "layoutDifference": "the sound component stands over the mouth, where ya sets the mouth on the left"
+  }
+ ],
+ "newComponentRoots": [
+  {
+   "root": "so",
+   "recommended": "A",
+   "options": [
+    {
+     "id": "A",
+     "kind": "two-component meaning compound",
+     "formula": "⿱{one}{earth}",
+     "reading": "one over earth: the one whole ground, everything there is"
+    },
+    {
+     "id": "B",
+     "kind": "new meaning component",
+     "formula": "⿱{whole}‹zho›",
+     "component": {
+      "id": "whole",
+      "role": "meaning",
+      "positions": [
+       "T"
+      ],
+      "forms": {
+       "T": {
+        "box": [
+         1000,
+         440
+        ],
+        "strokes": [
+         "horizontal 140 350 l=720 rise=3",
+         "vertical 250 340 l=260",
+         "vertical 750 340 l=260",
+         "horizontal 200 70 l=600 rise=3",
+         "barb-dot 480 220 l=80"
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "root": "ring",
+   "recommended": "A",
+   "options": [
+    {
+     "id": "A",
+     "kind": "two-component meaning compound",
+     "formula": "⿺{motion}{one}",
+     "reading": "motion along a single line: a direction taken"
+    },
+    {
+     "id": "B",
+     "kind": "new meaning component",
+     "formula": "⿰{side}‹sing›",
+     "component": {
+      "id": "side",
+      "role": "meaning",
+      "positions": [
+       "L"
+      ],
+      "forms": {
+       "L": {
+        "box": [
+         420,
+         1000
+        ],
+        "strokes": [
+         "vertical-spur 150 900 l=780 spur=75",
+         "dot-left 290 700 l=90",
+         "rise 60 260 l=200 a=34"
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "root": "hye",
+   "recommended": "A",
+   "options": [
+    {
+     "id": "A",
+     "kind": "two-component meaning compound",
+     "formula": "⿱{spirit}{one}",
+     "reading": "spirit over a single stroke: the one opening that chance offers"
+    },
+    {
+     "id": "B",
+     "kind": "new meaning component",
+     "formula": "⿱{chance}‹nye›",
+     "component": {
+      "id": "chance",
+      "role": "meaning",
+      "positions": [
+       "T"
+      ],
+      "forms": {
+       "T": {
+        "box": [
+         1000,
+         440
+        ],
+        "strokes": [
+         "barb-dot 450 380 l=90",
+         "sweep 300 330 l=230 a=-125 curl=0.1",
+         "sweep-short 640 330 l=200 a=-145",
+         "horizontal 130 90 l=740 rise=3"
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "root": "ming",
+   "recommended": "A",
+   "options": [
+    {
+     "id": "A",
+     "kind": "two-component meaning compound",
+     "formula": "⿰{count}{foot}",
+     "reading": "counting rods beside a foot: distance counted in paces"
+    },
+    {
+     "id": "B",
+     "kind": "new meaning component",
+     "formula": "⿰{measure}‹mi›",
+     "component": {
+      "id": "measure",
+      "role": "meaning",
+      "positions": [
+       "L"
+      ],
+      "forms": {
+       "L": {
+        "box": [
+         420,
+         1000
+        ],
+        "strokes": [
+         "rods 30 900 l=280",
+         "horizontal 60 560 l=290",
+         "tally 60 380 l=140",
+         "vertical 210 880 l=760"
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "laterRoots": [
+  "fan",
+  "fin",
+  "fo",
+  "geng",
+  "song",
+  "tyau",
+  "deng",
+  "din",
+  "fi",
+  "jai",
+  "kyau",
+  "mye",
+  "bai",
+  "cha",
+  "dye",
+  "fau",
+  "fwi",
+  "fwo",
+  "gau",
+  "hyau",
+  "kan",
+  "myau",
+  "rye",
+  "shong",
+  "swo",
+  "byau",
+  "bye",
+  "cho",
+  "chye",
+  "dan",
+  "fing",
+  "fwen",
+  "fyau",
+  "fye",
+  "gin",
+  "hei",
+  "king",
+  "mau",
+  "mwi",
+  "nwen",
+  "bong",
+  "gei",
+  "gong",
+  "gwan",
+  "gyau",
+  "kei",
+  "shing"
+ ],
+ "rows": [
+  {
+   "cls": "n",
+   "gloss": "occasion",
+   "uses": 41,
+   "grammar": false,
+   "formula": "⿰{sun}‹wen›",
+   "mark": "loose",
+   "soundMatch": "loose",
+   "meaning": [
+    "sun"
+   ],
+   "sound": "wen",
+   "codepoint": "U+F10DA",
+   "form": "yen"
+  },
+  {
+   "cls": "n",
+   "gloss": "thing",
+   "uses": 31,
+   "grammar": false,
+   "formula": "⿰{wealth}‹zho›",
+   "mark": "loose",
+   "soundMatch": "clear",
+   "meaning": [
+    "wealth"
+   ],
+   "sound": "zho",
+   "codepoint": "U+F10DB",
+   "form": "jwo"
+  },
+  {
+   "cls": "n",
+   "gloss": "shape",
+   "uses": 26,
+   "grammar": false,
+   "formula": "⿰‹you›{hair}",
+   "mark": "loose",
+   "soundMatch": "loose",
+   "meaning": [
+    "hair"
+   ],
+   "sound": "you",
+   "codepoint": "U+F10DC",
+   "form": "yau"
+  },
+  {
+   "cls": "n",
+   "gloss": "time",
+   "uses": 22,
+   "grammar": false,
+   "formula": "⿰{sun}‹rong›",
+   "mark": "loose",
+   "soundMatch": "clear",
+   "meaning": [
+    "sun"
+   ],
+   "sound": "rong",
+   "codepoint": "U+F10DD",
+   "form": "long"
+  },
+  {
+   "cls": "n",
+   "gloss": "inside",
+   "uses": 21,
+   "grammar": false,
+   "formula": "⿴{enclosure}‹len›",
+   "mark": "loose",
+   "soundMatch": "loose",
+   "meaning": [
+    "enclosure"
+   ],
+   "sound": "len",
+   "codepoint": "U+F10DE",
+   "form": "men"
+  },
+  {
+   "cls": "n",
+   "gloss": "part",
+   "uses": 21,
+   "grammar": false,
+   "formula": "⿰‹len›{blade}",
+   "mark": "loose",
+   "soundMatch": "clear",
+   "meaning": [
+    "blade"
+   ],
+   "sound": "len",
+   "codepoint": "U+F10DF",
+   "form": "ren"
+  },
+  {
+   "cls": "n",
+   "gloss": "rear",
+   "uses": 19,
+   "grammar": false,
+   "formula": "⿰{step}‹jing›",
+   "mark": "loose",
+   "soundMatch": "loose",
+   "meaning": [
+    "step"
+   ],
+   "sound": "jing",
+   "codepoint": "U+F10E0",
+   "form": "ning"
+  },
+  {
+   "cls": "adj",
+   "gloss": "good",
+   "uses": 15,
+   "grammar": false,
+   "formula": "⿰{heart}‹dai›",
+   "mark": "loose",
+   "soundMatch": "clear",
+   "meaning": [
+    "heart"
+   ],
+   "sound": "dai",
+   "codepoint": "U+F10E1",
+   "form": "lai"
+  },
+  {
+   "cls": "n",
+   "gloss": "work",
+   "uses": 15,
+   "grammar": false,
+   "formula": "⿰‹zhei›{strength}",
+   "mark": "loose",
+   "soundMatch": "loose",
+   "meaning": [
+    "strength"
+   ],
+   "sound": "zhei",
+   "codepoint": "U+F10E2",
+   "form": "zhye"
+  },
+  {
+   "cls": "n",
+   "gloss": "upper part",
+   "uses": 14,
+   "grammar": false,
+   "formula": "⿱{sky}‹dai›",
+   "mark": "loose",
+   "soundMatch": "clear",
+   "meaning": [
+    "sky"
+   ],
+   "sound": "dai",
+   "codepoint": "U+F10E3",
+   "form": "nai"
+  },
+  {
+   "cls": "adj",
+   "gloss": "true",
+   "uses": 13,
+   "grammar": false,
+   "formula": "⿰{speech}‹teng›",
+   "mark": "loose",
+   "soundMatch": "loose",
+   "meaning": [
+    "speech"
+   ],
+   "sound": "teng",
+   "codepoint": "U+F10E4",
+   "form": "heng"
+  },
+  {
+   "cls": "n",
+   "gloss": "association",
+   "uses": 13,
+   "grammar": false,
+   "formula": "⿰{person}‹rin›",
+   "mark": "clear",
+   "soundMatch": "clear",
+   "meaning": [
+    "person"
+   ],
+   "sound": "rin",
+   "codepoint": "U+F10E5",
+   "form": "lin"
+  },
+  {
+   "cls": "adj",
+   "gloss": "whole",
+   "uses": 13,
+   "grammar": false,
+   "formula": "⿱{one}{earth}",
+   "mark": "needs a new component",
+   "soundMatch": "none",
+   "meaning": [
+    "earth",
+    "one"
+   ],
+   "sound": null,
+   "codepoint": "U+F10E6",
+   "form": "so"
+  },
+  {
+   "cls": "v",
+   "gloss": "to keep",
+   "uses": 12,
+   "grammar": false,
+   "formula": "⿰{hand}‹tsi›",
+   "mark": "loose",
+   "soundMatch": "loose",
+   "meaning": [
+    "hand"
+   ],
+   "sound": "tsi",
+   "codepoint": "U+F10E7",
+   "form": "gi"
+  },
+  {
+   "cls": "n",
+   "gloss": "ability",
+   "uses": 12,
+   "grammar": false,
+   "formula": "⿱‹you›{strength}",
+   "mark": "loose",
+   "soundMatch": "loose",
+   "meaning": [
+    "strength"
+   ],
+   "sound": "you",
+   "codepoint": "U+F10E8",
+   "form": "yui"
+  },
+  {
+   "cls": "n",
+   "gloss": "pain",
+   "uses": 11,
+   "grammar": false,
+   "formula": "⿸{sickness}‹ha›",
+   "mark": "loose",
+   "soundMatch": "loose",
+   "meaning": [
+    "sickness"
+   ],
+   "sound": "ha",
+   "codepoint": "U+F10E9",
+   "form": "han"
+  },
+  {
+   "cls": "adj",
+   "gloss": "bad",
+   "uses": 11,
+   "grammar": false,
+   "formula": "⿰{death}‹rau›",
+   "mark": "loose",
+   "soundMatch": "clear",
+   "meaning": [
+    "death"
+   ],
+   "sound": "rau",
+   "codepoint": "U+F10EA",
+   "form": "lau"
+  },
+  {
+   "cls": "n",
+   "gloss": "front",
+   "uses": 11,
+   "grammar": false,
+   "formula": "⿰{eye}‹leng›",
+   "mark": "loose",
+   "soundMatch": "clear",
+   "meaning": [
+    "eye"
+   ],
+   "sound": "leng",
+   "codepoint": "U+F10EB",
+   "form": "neng"
+  },
+  {
+   "cls": "n",
+   "gloss": "limit",
+   "uses": 11,
+   "grammar": false,
+   "formula": "⿰{field}‹teng›",
+   "mark": "loose",
+   "soundMatch": "clear",
+   "meaning": [
+    "field"
+   ],
+   "sound": "teng",
+   "codepoint": "U+F10EC",
+   "form": "reng"
+  },
+  {
+   "cls": "n",
+   "gloss": "side",
+   "uses": 11,
+   "grammar": false,
+   "formula": "⿺{motion}{one}",
+   "mark": "needs a new component",
+   "soundMatch": "none",
+   "meaning": [
+    "motion",
+    "one"
+   ],
+   "sound": null,
+   "codepoint": "U+F10ED",
+   "form": "ring"
+  },
+  {
+   "cls": "n",
+   "gloss": "thought",
+   "uses": 11,
+   "grammar": false,
+   "formula": "⿱‹leng›{heart}",
+   "mark": "loose",
+   "soundMatch": "loose",
+   "meaning": [
+    "heart"
+   ],
+   "sound": "leng",
+   "codepoint": "U+F10EE",
+   "form": "yeng"
+  },
+  {
+   "cls": "adj",
+   "gloss": "other",
+   "uses": 10,
+   "grammar": false,
+   "formula": "⿰{person}‹zhen›",
+   "mark": "loose",
+   "soundMatch": "clear",
+   "meaning": [
+    "person"
+   ],
+   "sound": "zhen",
+   "codepoint": "U+F10EF",
+   "form": "sheng"
+  },
+  {
+   "cls": "v",
+   "gloss": "to remain",
+   "uses": 9,
+   "grammar": false,
+   "formula": "⿰{earth}‹len›",
+   "mark": "loose",
+   "soundMatch": "loose",
+   "meaning": [
+    "earth"
+   ],
+   "sound": "len",
+   "codepoint": "U+F10F0",
+   "form": "bwen"
+  },
+  {
+   "cls": "n",
+   "gloss": "cause",
+   "uses": 9,
+   "grammar": false,
+   "formula": "⿰{speech}‹zhwen›",
+   "mark": "loose",
+   "soundMatch": "clear",
+   "meaning": [
+    "speech"
+   ],
+   "sound": "zhwen",
+   "codepoint": "U+F10F1",
+   "form": "jwen"
+  },
+  {
+   "cls": "n",
+   "gloss": "intention",
+   "uses": 9,
+   "grammar": false,
+   "formula": "⿱‹chyau›{heart}",
+   "mark": "clear",
+   "soundMatch": "clear",
+   "meaning": [
+    "heart"
+   ],
+   "sound": "chyau",
+   "codepoint": "U+F10F2",
+   "form": "jyau"
+  },
+  {
+   "cls": "n",
+   "gloss": "sun",
+   "uses": 9,
+   "grammar": false,
+   "formula": "{sun}",
+   "mark": "clear",
+   "soundMatch": "none",
+   "meaning": [
+    "sun"
+   ],
+   "sound": null,
+   "codepoint": "U+F10F3",
+   "form": "sha"
+  },
+  {
+   "cls": "adj",
+   "gloss": "more",
+   "uses": 8,
+   "grammar": false,
+   "formula": "⿰{count}‹shwi›",
+   "mark": "loose",
+   "soundMatch": "clear",
+   "meaning": [
+    "count"
+   ],
+   "sound": "shwi",
+   "codepoint": "U+F10F4",
+   "form": "swi"
+  },
+  {
+   "cls": "n",
+   "gloss": "sensation",
+   "uses": 7,
+   "grammar": false,
+   "formula": "⿰‹hin›{skin}",
+   "mark": "loose",
+   "soundMatch": "loose",
+   "meaning": [
+    "skin"
+   ],
+   "sound": "hin",
+   "codepoint": "U+F10F5",
+   "form": "hi"
+  },
+  {
+   "cls": "n",
+   "gloss": "possibility",
+   "uses": 7,
+   "grammar": false,
+   "formula": "⿱{spirit}{one}",
+   "mark": "needs a new component",
+   "soundMatch": "none",
+   "meaning": [
+    "one",
+    "spirit"
+   ],
+   "sound": null,
+   "codepoint": "U+F10F6",
+   "form": "hye"
+  },
+  {
+   "cls": "v",
+   "gloss": "to need",
+   "uses": 6,
+   "grammar": false,
+   "formula": "⿰{food}‹len›",
+   "mark": "loose",
+   "soundMatch": "loose",
+   "meaning": [
+    "food"
+   ],
+   "sound": "len",
+   "codepoint": "U+F10F7",
+   "form": "ben"
+  },
+  {
+   "cls": "n",
+   "gloss": "value",
+   "uses": 6,
+   "grammar": false,
+   "formula": "⿰{jade}‹jing›",
+   "mark": "loose",
+   "soundMatch": "loose",
+   "meaning": [
+    "jade"
+   ],
+   "sound": "jing",
+   "codepoint": "U+F10F8",
+   "form": "ging"
+  },
+  {
+   "cls": "adj",
+   "gloss": "long",
+   "uses": 6,
+   "grammar": false,
+   "formula": "⿰{thread}‹dau›",
+   "mark": "loose",
+   "soundMatch": "loose",
+   "meaning": [
+    "thread"
+   ],
+   "sound": "dau",
+   "codepoint": "U+F10F9",
+   "form": "kau"
+  },
+  {
+   "cls": "adj",
+   "gloss": "short",
+   "uses": 6,
+   "grammar": false,
+   "formula": "⿱{small}‹mou›",
+   "mark": "loose",
+   "soundMatch": "loose",
+   "meaning": [
+    "small"
+   ],
+   "sound": "mou",
+   "codepoint": "U+F10FA",
+   "form": "kou"
+  },
+  {
+   "cls": "v",
+   "gloss": "to separate",
+   "uses": 6,
+   "grammar": false,
+   "formula": "⿰‹nye›{blade}",
+   "mark": "loose",
+   "soundMatch": "loose",
+   "meaning": [
+    "blade"
+   ],
+   "sound": "nye",
+   "codepoint": "U+F10FB",
+   "form": "kye"
+  },
+  {
+   "cls": "n",
+   "gloss": "extent",
+   "uses": 6,
+   "grammar": false,
+   "formula": "⿰{count}{foot}",
+   "mark": "needs a new component",
+   "soundMatch": "none",
+   "meaning": [
+    "count",
+    "foot"
+   ],
+   "sound": null,
+   "codepoint": "U+F10FC",
+   "form": "ming"
+  },
+  {
+   "cls": "n",
+   "gloss": "lower part",
+   "uses": 6,
+   "grammar": false,
+   "formula": "⿱‹tan›{foot}",
+   "mark": "loose",
+   "soundMatch": "clear",
+   "meaning": [
+    "foot"
+   ],
+   "sound": "tan",
+   "codepoint": "U+F10FD",
+   "form": "nan"
+  },
+  {
+   "cls": "n",
+   "gloss": "name",
+   "uses": 6,
+   "grammar": false,
+   "formula": "⿰{speech}‹rau›",
+   "mark": "clear",
+   "soundMatch": "clear",
+   "meaning": [
+    "speech"
+   ],
+   "sound": "rau",
+   "codepoint": "U+F10FE",
+   "form": "ryau"
+  },
+  {
+   "cls": "adj",
+   "gloss": "same",
+   "uses": 6,
+   "grammar": false,
+   "formula": "⿱{one}‹chyau›",
+   "mark": "loose",
+   "soundMatch": "clear",
+   "meaning": [
+    "one"
+   ],
+   "sound": "chyau",
+   "codepoint": "U+F10FF",
+   "form": "shyau"
+  },
+  {
+   "cls": "v",
+   "gloss": "to stop",
+   "uses": 5,
+   "grammar": false,
+   "formula": "⿰{foot}‹ching›",
+   "mark": "loose",
+   "soundMatch": "loose",
+   "meaning": [
+    "foot"
+   ],
+   "sound": "ching",
+   "codepoint": "U+F1100",
+   "form": "bing"
+  },
+  {
+   "cls": "adj",
+   "gloss": "false",
+   "uses": 5,
+   "grammar": false,
+   "formula": "⿰{speech}‹hwo›",
+   "mark": "loose",
+   "soundMatch": "loose",
+   "meaning": [
+    "speech"
+   ],
+   "sound": "hwo",
+   "codepoint": "U+F1101",
+   "form": "bwo"
+  },
+  {
+   "cls": "n",
+   "gloss": "concern",
+   "uses": 5,
+   "grammar": false,
+   "formula": "⿰{heart}‹zhwen›",
+   "mark": "loose",
+   "soundMatch": "loose",
+   "meaning": [
+    "heart"
+   ],
+   "sound": "zhwen",
+   "codepoint": "U+F1102",
+   "form": "dwen"
+  },
+  {
+   "cls": "adj",
+   "gloss": "soft",
+   "uses": 5,
+   "grammar": false,
+   "formula": "⿰{thread}‹wen›",
+   "mark": "loose",
+   "soundMatch": "loose",
+   "meaning": [
+    "thread"
+   ],
+   "sound": "wen",
+   "codepoint": "U+F1103",
+   "form": "gwen"
+  },
+  {
+   "cls": "n",
+   "gloss": "outside",
+   "uses": 5,
+   "grammar": false,
+   "formula": "⿵{door}‹mong›",
+   "mark": "loose",
+   "soundMatch": "loose",
+   "meaning": [
+    "door"
+   ],
+   "sound": "mong",
+   "codepoint": "U+F1104",
+   "form": "meng"
+  },
+  {
+   "cls": "n",
+   "gloss": "plant",
+   "uses": 5,
+   "grammar": false,
+   "formula": "⿱{plant}‹zhwen›",
+   "mark": "clear",
+   "soundMatch": "clear",
+   "meaning": [
+    "plant"
+   ],
+   "sound": "zhwen",
+   "codepoint": "U+F1105",
+   "form": "shwen"
+  },
+  {
+   "cls": "n",
+   "gloss": "fiber",
+   "uses": 5,
+   "grammar": false,
+   "formula": "⿰{thread}‹nye›",
+   "mark": "loose",
+   "soundMatch": "loose",
+   "meaning": [
+    "thread"
+   ],
+   "sound": "nye",
+   "codepoint": "U+F1106",
+   "form": "sye"
+  },
+  {
+   "cls": "v",
+   "gloss": "to strike",
+   "uses": 5,
+   "grammar": false,
+   "formula": "⿰‹rin›{strike}",
+   "mark": "clear",
+   "soundMatch": "clear",
+   "meaning": [
+    "strike"
+   ],
+   "sound": "rin",
+   "codepoint": "U+F1107",
+   "form": "tin"
+  },
+  {
+   "cls": "n",
+   "gloss": "permission",
+   "uses": 5,
+   "grammar": false,
+   "formula": "⿰{speech}‹chyau›",
+   "mark": "clear",
+   "soundMatch": "clear",
+   "meaning": [
+    "speech"
+   ],
+   "sound": "chyau",
+   "codepoint": "U+F1108",
+   "form": "zhyau"
+  },
+  {
+   "cls": "n",
+   "gloss": "fear",
+   "uses": 4,
+   "grammar": false,
+   "formula": "⿰{heart}‹ching›",
+   "mark": "clear",
+   "soundMatch": "clear",
+   "meaning": [
+    "heart"
+   ],
+   "sound": "ching",
+   "codepoint": "U+F1109",
+   "form": "chin"
+  },
+  {
+   "cls": "part",
+   "gloss": "at",
+   "uses": 42,
+   "grammar": true,
+   "formula": "⿰{mouth}‹tan›",
+   "mark": "loose",
+   "soundMatch": "loose",
+   "meaning": [
+    "mouth"
+   ],
+   "sound": "tan",
+   "codepoint": "U+F110A",
+   "form": "san"
+  },
+  {
+   "cls": "dem",
+   "gloss": "that",
+   "uses": 16,
+   "grammar": true,
+   "formula": "⿰{mouth}‹zhei›",
+   "mark": "clear",
+   "soundMatch": "clear",
+   "meaning": [
+    "mouth"
+   ],
+   "sound": "zhei",
+   "codepoint": "U+F110B",
+   "form": "shei"
+  },
+  {
+   "cls": "pron",
+   "gloss": "what",
+   "uses": 16,
+   "grammar": true,
+   "formula": "⿰{mouth}‹rin›",
+   "mark": "loose",
+   "soundMatch": "loose",
+   "meaning": [
+    "mouth"
+   ],
+   "sound": "rin",
+   "codepoint": "U+F110C",
+   "form": "tsin"
+  },
+  {
+   "cls": "dem",
+   "gloss": "this",
+   "uses": 16,
+   "grammar": true,
+   "formula": "⿰{mouth}‹wen›",
+   "mark": "loose",
+   "soundMatch": "loose",
+   "meaning": [
+    "mouth"
+   ],
+   "sound": "wen",
+   "codepoint": "U+F110D",
+   "form": "wye"
+  },
+  {
+   "cls": "part",
+   "gloss": "to",
+   "uses": 10,
+   "grammar": true,
+   "formula": "⿰{mouth}‹hwo›",
+   "mark": "loose",
+   "soundMatch": "loose",
+   "meaning": [
+    "mouth"
+   ],
+   "sound": "hwo",
+   "codepoint": "U+F110E",
+   "form": "tswo"
+  },
+  {
+   "cls": "part",
+   "gloss": "than",
+   "uses": 8,
+   "grammar": true,
+   "formula": "⿰{mouth}‹tsi›",
+   "mark": "clear",
+   "soundMatch": "clear",
+   "meaning": [
+    "mouth"
+   ],
+   "sound": "tsi",
+   "codepoint": "U+F110F",
+   "form": "tswi"
+  },
+  {
+   "cls": "pron",
+   "gloss": "I",
+   "uses": 6,
+   "grammar": true,
+   "formula": "⿰{mouth}‹tsen›",
+   "mark": "clear",
+   "soundMatch": "clear",
+   "meaning": [
+    "mouth"
+   ],
+   "sound": "tsen",
+   "codepoint": "U+F1110",
+   "form": "tseng"
+  },
+  {
+   "cls": "num",
+   "gloss": "some",
+   "uses": 6,
+   "grammar": true,
+   "formula": "⿰{mouth}‹rau›",
+   "mark": "loose",
+   "soundMatch": "loose",
+   "meaning": [
+    "mouth"
+   ],
+   "sound": "rau",
+   "codepoint": "U+F1111",
+   "form": "wau"
+  },
+  {
+   "cls": "part",
+   "gloss": "from",
+   "uses": 5,
+   "grammar": true,
+   "formula": "⿰{mouth}‹sen›",
+   "mark": "clear",
+   "soundMatch": "clear",
+   "meaning": [
+    "mouth"
+   ],
+   "sound": "sen",
+   "codepoint": "U+F1112",
+   "form": "swen"
+  },
+  {
+   "cls": "conj",
+   "gloss": "or",
+   "uses": 5,
+   "grammar": true,
+   "formula": "⿱‹ja›{mouth}",
+   "mark": "clear",
+   "soundMatch": "clear",
+   "meaning": [
+    "mouth"
+   ],
+   "sound": "ja",
+   "codepoint": "U+F1113",
+   "form": "tsa"
+  },
+  {
+   "cls": "conj",
+   "gloss": "and",
+   "uses": 4,
+   "grammar": true,
+   "formula": "⿰{mouth}‹mi›",
+   "mark": "loose",
+   "soundMatch": "loose",
+   "meaning": [
+    "mouth"
+   ],
+   "sound": "mi",
+   "codepoint": "U+F1114",
+   "form": "wi"
+  },
+  {
+   "cls": "pron",
+   "gloss": "you",
+   "uses": 3,
+   "grammar": true,
+   "formula": "⿰{mouth}‹zhen›",
+   "mark": "loose",
+   "soundMatch": "loose",
+   "meaning": [
+    "mouth"
+   ],
+   "sound": "zhen",
+   "codepoint": "U+F1115",
+   "form": "shye"
+  },
+  {
+   "cls": "conj",
+   "gloss": "but",
+   "uses": 2,
+   "grammar": true,
+   "formula": "⿰{mouth}‹chyau›",
+   "mark": "clear",
+   "soundMatch": "clear",
+   "meaning": [
+    "mouth"
+   ],
+   "sound": "chyau",
+   "codepoint": "U+F1116",
+   "form": "tsau"
+  },
+  {
+   "cls": "part",
+   "gloss": "for",
+   "uses": 2,
+   "grammar": true,
+   "formula": "⿰{mouth}‹ching›",
+   "mark": "loose",
+   "soundMatch": "loose",
+   "meaning": [
+    "mouth"
+   ],
+   "sound": "ching",
+   "codepoint": "U+F1117",
+   "form": "wing"
+  },
+  {
+   "cls": "part",
+   "gloss": "whether",
+   "uses": 2,
+   "grammar": true,
+   "formula": "⿰{mouth}‹wai›",
+   "mark": "loose",
+   "soundMatch": "loose",
+   "meaning": [
+    "mouth"
+   ],
+   "sound": "wai",
+   "codepoint": "U+F1118",
+   "form": "wui"
+  },
+  {
+   "cls": "conj",
+   "gloss": "if",
+   "uses": 1,
+   "grammar": true,
+   "formula": "⿰{mouth}‹dau›",
+   "mark": "loose",
+   "soundMatch": "loose",
+   "meaning": [
+    "mouth"
+   ],
+   "sound": "dau",
+   "codepoint": "U+F1119",
+   "form": "syau"
+  },
+  {
+   "cls": "part",
+   "gloss": "with",
+   "uses": 1,
+   "grammar": true,
+   "formula": "⿰{mouth}‹hin›",
+   "mark": "loose",
+   "soundMatch": "loose",
+   "meaning": [
+    "mouth"
+   ],
+   "sound": "hin",
+   "codepoint": "U+F111A",
+   "form": "win"
+  },
+  {
+   "cls": "call",
+   "gloss": "yes",
+   "uses": 0,
+   "grammar": true,
+   "formula": "⿰{mouth}‹tau›",
+   "mark": "loose",
+   "soundMatch": "loose",
+   "meaning": [
+    "mouth"
+   ],
+   "sound": "tau",
+   "codepoint": "U+F111B",
+   "form": "bau"
+  },
+  {
+   "cls": "conj",
+   "gloss": "because",
+   "uses": 0,
+   "grammar": true,
+   "formula": "⿰{mouth}‹zho›",
+   "mark": "clear",
+   "soundMatch": "clear",
+   "meaning": [
+    "mouth"
+   ],
+   "sound": "zho",
+   "codepoint": "U+F111C",
+   "form": "tso"
+  }
+ ]
+}
