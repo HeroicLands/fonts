@@ -22,13 +22,13 @@ import codepoint_order  # noqa: E402
 TANTSOU = [
     "chen teng chou hing".split(),
     "tan tsou dou rou".split(),
-    "chai zhen shou chiao".split(),
-    "gen chei chou tsuen".split(),
-    "wuo huo ja kai".split(),
+    "chai zhen shou chyau".split(),
+    "gen chei chou tswen".split(),
+    "wuo hwo ja kai".split(),
     "na zhei hin".split(),
-    "tsi nie leng you".split(),
+    "tsi nye leng you".split(),
     "teng zhai cheng".split(),
-    "dao zhuo wou zhong ka".split(),
+    "dau zhwo wou zhong ka".split(),
     "rong tsou wen sing fen".split(),
 ]
 

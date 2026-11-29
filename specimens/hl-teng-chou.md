@@ -27,4 +27,4 @@ Each sentence is a column, read top to bottom, the columns from the right.
 4. The water falls.  
    _Shou jong._
 5. The people answer the great emperor.  
-   _Dao chen tsou wa._
+   _Dau chen tsou wa._

@@ -61,6 +61,7 @@ FONTS = {
         "tools/teng-chou/check_font.py",
         "tools/teng-chou/guard.py",  # the passages set horizontally and in columns
         "tools/teng-chou/stroke_mix.py",  # every character's body is strokes, dabs a minority
+        "tools/teng-chou/lexicon_check.py",  # every Tantsou root with a native writing names its character
     ],
     "PirzathCarved": [
         "tools/pirzath/check_font.py",

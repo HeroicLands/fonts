@@ -413,7 +413,7 @@ define("child", "child, offspring", "meaning", "zhei", positions="L B", lookalik
     ]},
 })
 
-define("hand", "hand, handling", "meaning", "huo", positions="L B", lookalike="手, 扌", forms={
+define("hand", "hand, handling", "meaning", "hwo", positions="L B", lookalike="手, 扌", forms={
     "S": {"strokes": [
         "sweep-short 494 940 l=200 a=-145",
         "turn-spur 280 790 l1=460 l2=660 spur=100",
@@ -741,7 +741,7 @@ define("crawler", "crawling thing: serpent, insect", "meaning", None, positions=
 
 # -- the house, the office and the altar ----------------------------------------------------
 
-define("roof", "roof, house", "meaning", "zhuen", positions="T", lookalike="宀, 冖", forms={
+define("roof", "roof, house", "meaning", "zhwen", positions="T", lookalike="宀, 冖", forms={
     "S": {"strokes": [
         "sweep-short 544 920 l=200 a=-145",
         "sweep-turn 230 780 l1=120 l2=160 rise=30",
@@ -1002,7 +1002,7 @@ def compound(cid, gloss, idc, parts=(), strokes=(), lookalike=""):
 
 
 compound("zhen", "snow", "⿱{rain}{ice}", [("rain", "T", (M, 520, 1000 - M, 960)), ("ice", "B", (M, 60, 1000 - M, 500))])
-compound("rao", "thunder", "⿱{rain}{field}", [("rain", "T", (M, 560, 1000 - M, 960)), ("field", "B", (M, 60, 1000 - M, 540))])
+compound("rau", "thunder", "⿱{rain}{field}", [("rain", "T", (M, 560, 1000 - M, 960)), ("field", "B", (M, 60, 1000 - M, 540))])
 compound("tan", "celestial", "⿱{sky}{sun}", [("sky", "T", (M, 520, 1000 - M, 960)), ("sun", "B", (120, 60, 880, 500))])
 compound("rin", "red", "⿱{sun}{fire}", [("sun", "T", (120, 470, 880, 960)), ("fire", "B", (M, 60, 1000 - M, 440))])
 compound("ha", "dark", "⿱{cover}{sun}", [("cover", "T", (M, 620, 1000 - M, 960)), ("sun", "B", (100, 60, 900, 600))])
@@ -1022,14 +1022,14 @@ compound("dou", "path", "⿺{motion}{foot}", [("motion", "⿺", (M, M, 1000 - M,
 compound("hou", "balance", "⿰{person}{person}", [("person", "L", (M, 60, 420, 960)), ("person", "S", (440, 60, 1000 - M, 960))])
 compound("sing", "death", "⿰{death}{person}", [("death", "L", (M, 60, 420, 960)), ("person", "S", (440, 60, 1000 - M, 960))])
 compound("zha", "life", "⿱{plant}{earth}", [("plant", "T", (M, 560, 1000 - M, 960)), ("earth", "B", (M, 60, 1000 - M, 520))])
-compound("chiao", "to freeze", "⿰{ice}{water}", [("ice", "L", (M, 60, 330, 960)), ("water", "S", (360, 60, 1000 - M, 960))])
-compound("dao", "great", "⿱{one}{person}", [("one", "T", (M, 640, 1000 - M, 960)), ("person", "S", (120, 40, 880, 640))])
-compound("shui", "new, small", "⿱{small}{mark}", [("small", "T", (M, 400, 1000 - M, 960)), ("mark", "B", (M, 60, 1000 - M, 420))])
+compound("chyau", "to freeze", "⿰{ice}{water}", [("ice", "L", (M, 60, 330, 960)), ("water", "S", (360, 60, 1000 - M, 960))])
+compound("dau", "great", "⿱{one}{person}", [("one", "T", (M, 640, 1000 - M, 960)), ("person", "S", (120, 40, 880, 640))])
+compound("shwi", "new, small", "⿱{small}{mark}", [("small", "T", (M, 400, 1000 - M, 960)), ("mark", "B", (M, 60, 1000 - M, 420))])
 compound("hin", "love", "⿰{heart}{hand}", [("heart", "L", (M, 60, 400, 960)), ("hand", "S", (440, 60, 1000 - M, 960))])
 compound("mei", "dream", "⿱{moon}{eye}", [("moon", "S", (160, 470, 840, 960)), ("eye", "T", (M, 60, 1000 - M, 460))])
-compound("nie", "year", "⿱{grain}{person}", [("grain", "T", (M, 540, 1000 - M, 960)), ("person", "S", (140, 40, 860, 540))])
+compound("nye", "year", "⿱{grain}{person}", [("grain", "T", (M, 540, 1000 - M, 960)), ("person", "S", (140, 40, 860, 540))])
 compound("len", "two", "⿱{one}{one}", [("one", "T", (M, 520, 1000 - M, 900)), ("one", "B", (M, 100, 1000 - M, 480))])
-compound("tao", "three", "⿳{one}{one}{one}", [
+compound("tau", "three", "⿳{one}{one}{one}", [
     ("one", "T", (M, 680, 1000 - M, 960)), ("one", "T", (M, 390, 1000 - M, 670)), ("one", "B", (M, 60, 1000 - M, 380))])
 compound("mong", "none, not", "⿱{cover}{person}", [("cover", "T", (M, 620, 1000 - M, 960)), ("person", "S", (140, 40, 860, 620))])
 

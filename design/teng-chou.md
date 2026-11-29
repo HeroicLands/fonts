@@ -170,7 +170,7 @@ need a stroke Chinese lacks, and a fourth that wants one. Each is covered:
 | --------- | ---------- | ----------------------------------------------------------------------------------- |
 | `count`   | `rods`     | the counting-rod bundle; a short doubled horizontal from one press                  |
 | `wind`    | `coil`     | the enclosure's right side curls inward, so the frame is not the Chinese wind frame |
-| `mark`    | `barb-dot` | a hooked dot, so the indicatives (_shui_, small) are not a Chinese dot              |
+| `mark`    | `barb-dot` | a hooked dot, so the indicatives (_shwi_, small) are not a Chinese dot              |
 | `dragon`  | `scale`    | the scale-hook the commonest beast component wants                                  |
 
 The `tally` is the fifth: the ledger bead, one in each of `step`, `thread` and
@@ -231,7 +231,7 @@ The meaning and structural components. _Root_ is the morpheme the component writ
 | `person`    | person, human act                | meaning    | _nong_  | standalone, left, top         |       3 |        3.1 | —             | 人, 亻          |
 | `woman`     | woman, female                    | meaning    | _mi_    | standalone, left, bottom      |       4 |        4.1 | —             | 女              |
 | `child`     | child, offspring                 | meaning    | _zhei_  | standalone, left, bottom      |       4 |        4.1 | —             | 子              |
-| `hand`      | hand, handling                   | meaning    | _huo_   | standalone, left, bottom      |       4 |        4.0 | —             | 手, 扌          |
+| `hand`      | hand, handling                   | meaning    | _hwo_   | standalone, left, bottom      |       4 |        4.0 | —             | 手, 扌          |
 | `foot`      | foot, standing, stepping         | meaning    | _dai_   | standalone, left, bottom      |       4 |        4.4 | —             | 足, 止          |
 | `heart`     | heart, feeling, thought          | meaning    | _tsen_  | standalone, left, bottom      |       4 |        3.8 | `scale`       | 心, 忄          |
 | `eye`       | eye, seeing                      | meaning    | _ching_ | standalone, left, top         |       5 |        5.2 | —             | 目, 罒          |
@@ -252,7 +252,7 @@ The meaning and structural components. _Root_ is the morpheme the component writ
 | `dragon`    | dragon, scaled power             | meaning    | _zho_   | standalone, left, right       |       6 |        4.8 | `scale`       | 龍              |
 | `horse`     | horse, riding                    | meaning    | _mai_   | standalone, left              |       5 |        5.4 | —             | 馬              |
 | `crawler`   | crawling thing: serpent, insect  | meaning    | —       | left                          |       4 |        2.8 | `scale`       | 虫              |
-| `roof`      | roof, house                      | meaning    | _zhuen_ | standalone, top               |       6 |        5.9 | —             | 宀, 冖          |
+| `roof`      | roof, house                      | meaning    | _zhwen_ | standalone, top               |       6 |        5.9 | —             | 宀, 冖          |
 | `shelter`   | lean-to, office, sheltered place | meaning    | —       | frame, upper left             |       3 |        2.8 | —             | 广, 厂          |
 | `sickness`  | sickness, healing                | meaning    | —       | frame, upper left             |       4 |        4.0 | —             | 疒              |
 | `enclosure` | enclosure, bounds                | meaning    | —       | frame, all round              |       3 |        3.4 | —             | 囗              |
@@ -281,7 +281,7 @@ The sound components that are meaning compounds, with the layout the proposal gi
 | Id      | Gloss        | Layout                       | Strokes | Complexity |
 | ------- | ------------ | ---------------------------- | ------: | ---------: |
 | _zhen_  | snow         | `⿱{rain}{ice}`              |       9 |        8.2 |
-| _rao_   | thunder      | `⿱{rain}{field}`            |      10 |       10.2 |
+| _rau_   | thunder      | `⿱{rain}{field}`            |      10 |       10.2 |
 | _tan_   | celestial    | `⿱{sky}{sun}`               |       9 |        9.6 |
 | _rin_   | red          | `⿱{sun}{fire}`              |       9 |        9.0 |
 | _ha_    | dark         | `⿱{cover}{sun}`             |       7 |        7.0 |
@@ -293,14 +293,14 @@ The sound components that are meaning compounds, with the layout the proposal gi
 | _hou_   | balance      | `⿰{person}{person}`         |       6 |        6.4 |
 | _sing_  | death        | `⿰{death}{person}`          |       8 |        7.5 |
 | _zha_   | life         | `⿱{plant}{earth}`           |       8 |        7.4 |
-| _chiao_ | to freeze    | `⿰{ice}{water}`             |       8 |        7.6 |
-| _dao_   | great        | `⿱{one}{person}`            |       5 |        4.8 |
-| _shui_  | new, small   | `⿱{small}{mark}`            |       4 |        3.5 |
+| _chyau_ | to freeze    | `⿰{ice}{water}`             |       8 |        7.6 |
+| _dau_   | great        | `⿱{one}{person}`            |       5 |        4.8 |
+| _shwi_  | new, small   | `⿱{small}{mark}`            |       4 |        3.5 |
 | _hin_   | love         | `⿰{heart}{hand}`            |       8 |        7.6 |
 | _mei_   | dream        | `⿱{moon}{eye}`              |       9 |        8.2 |
-| _nie_   | year         | `⿱{grain}{person}`          |       8 |        7.7 |
+| _nye_   | year         | `⿱{grain}{person}`          |       8 |        7.7 |
 | _len_   | two          | `⿱{one}{one}`               |       4 |        3.4 |
-| _tao_   | three        | `⿳{one}{one}{one}`          |       6 |        5.1 |
+| _tau_   | three        | `⿳{one}{one}{one}`          |       6 |        5.1 |
 | _mong_  | none, not    | `⿱{cover}{person}`          |       5 |        4.9 |
 
 ### How a component is defined
@@ -424,8 +424,8 @@ character. The rules that came out of it:
   sweep (ア), three falls in a column (ミ).
 
 Two shapes in the proposal's own compounds stay close to Chinese: `len` and
-`tao` are two and three marked lines, 二 and 三 with a hooked dot on each, and
-`chiao`, `⿰{ice}{water}`, is built as 冰 is.
+`tau` are two and three marked lines, 二 and 三 with a hooked dot on each, and
+`chyau`, `⿰{ice}{water}`, is built as 冰 is.
 
 ### Using the assembler and the sheets
 
@@ -567,18 +567,18 @@ enlargement for one part. Five characters carry one:
 
 | Character      | Override                                                                         | Why                                                                      |
 | -------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| _chiao_ freeze | the left share 0.30                                                              | ice's three short strokes take a narrow column, so water has the room    |
+| _chyau_ freeze | the left share 0.30                                                              | ice's three short strokes take a narrow column, so water has the room    |
 | _ken_ hearth   | the door 0.64 of the height; the fire's bottom form in a narrower slot, enlarged | keeps the fire's four strokes close under the narrow door frame          |
-| _kui_ grey     | _shui_ 0.62 of the height; the fire's bottom form narrower, enlarged             | keeps the fire close under the small sound component                     |
-| _chao_ begin   | the left share 0.28                                                              | _chiao_, itself two columns, has the room to keep its strokes as strokes |
+| _kwi_ grey     | _shwi_ 0.62 of the height; the fire's bottom form narrower, enlarged             | keeps the fire close under the small sound component                     |
+| _chau_ begin   | the left share 0.28                                                              | _chyau_, itself two columns, has the room to keep its strokes as strokes |
 | _jin_ warmth   | _hin_ 0.64 of the height; the fire's bottom form narrower, enlarged              | as _ken_                                                                 |
 
 Two characters are set by their data rather than by an override:
 
-- **_chiao_, to freeze**, is `⿰{ice}{water}`, and ice's left form is compact: two
+- **_chyau_, to freeze**, is `⿰{ice}{water}`, and ice's left form is compact: two
   short falls over a rise, in a narrow column beside the whole of water. Frost
-  (_chuen_) takes the same left form; snow (_zhen_) takes ice's bottom form.
-  `specimens/teng-chou/chiao-options.png` sets the arrangements weighed.
+  (_chwen_) takes the same left form; snow (_zhen_) takes ice's bottom form.
+  `specimens/teng-chou/chyau-options.png` sets the arrangements weighed.
 - **_hin_, love**, is `⿰{heart}{hand}`, the heart's left form beside the whole
   hand: love is a feeling, so the heart stands as its radical. Tiger (_hen_), lock
   (_kin_) and warmth (_jin_) take _hin_ as their sound component.
@@ -595,6 +595,51 @@ and in columns, and fails a character with no code point or a line that does not
 shape to exactly its characters. No two characters share a formula, and
 `tools/teng-chou/character_distinct.py` fails two characters whose forms are alike
 at body size.
+
+`tools/teng-chou/lexicon_check.py` fails a character whose name differs from the
+form of the Tantsou lexicon's root that it writes. The lexicon is the thalorna
+repository's `assets/content/Skills/Languages/Tantsou_Language.md`: each root with a
+native writing in the Teng Chou encoding names a code point, and the character at that
+code point in `characters.py` carries the root's form as its morpheme. The one
+character without a root is `wuo` (U+F1024), the Jurthati warrior character. The check
+reads `tools/teng-chou/lexicon_forms.json`, a snapshot of the lexicon's pairs
+(`"U+F100A": "lwo"`), so it runs without a thalorna checkout. From the repository root:
+
+```sh
+.venv/bin/python -I tools/teng-chou/lexicon_check.py
+```
+
+It prints `lexicon: <n> roots name the characters that write them` and exits 0, or
+prints one `lexicon_forms.json: error: ...` line for each mismatch, such as
+`U+F100A is the lexicon root luo, the character there is lwo`, and exits 1. It fails
+when a pair names a different character than `characters.py` has at that code point,
+when a form stands at two code points, and when any character below the tally other than
+`wuo` has no pair. `tools/check.py` runs it with the Teng Chou checks.
+
+`--thalorna <checkout>` also compares the snapshot with the lexicon at that
+checkout's `origin/main`, which it reads with `git show`, so the checkout is fetched
+first:
+
+```sh
+git -C ~/dev/HeroicLands/thalorna fetch origin main
+.venv/bin/python -I tools/teng-chou/lexicon_check.py --thalorna ~/dev/HeroicLands/thalorna
+```
+
+A snapshot that differs from the lexicon fails with
+`lexicon_forms.json: error: the table differs from the lexicon at <checkout>`. Two
+things resolve it. When the lexicon changed a root's form, a new root or a new
+native writing, rename or add the character in `characters.py` (and everything that
+names it) and refresh the snapshot. When the lexicon is the side that is wrong, correct
+it in thalorna first. `--write`, given with `--thalorna`, rewrites only
+`tools/teng-chou/lexicon_forms.json` from the lexicon and then runs the same checks:
+
+```sh
+.venv/bin/python -I tools/teng-chou/lexicon_check.py --thalorna ~/dev/HeroicLands/thalorna --write
+```
+
+Run it after thalorna's lexicon changes a root with a Teng Chou writing, with the
+characters already updated, and commit the snapshot with the character change. It exits
+1 and leaves the file as written when the characters do not yet match the lexicon.
 
 `tools/teng-chou/character_specimens.py` writes `specimens/teng-chou/characters.png`,
 every character large with its morpheme, gloss, formula and stroke count.
@@ -683,6 +728,7 @@ ruled grid of one-em cells.
 PATH=.venv/bin:$PATH ./build.sh
 .venv/bin/python tools/teng-chou/check_font.py
 .venv/bin/python tools/teng-chou/guard.py
+.venv/bin/python tools/teng-chou/lexicon_check.py
 .venv/bin/python tools/teng-chou/syllabary_distinct.py
 .venv/bin/python tools/teng-chou/character_specimens.py
 .venv/bin/python tools/teng-chou/character_specimens.py --name syllabary.png
