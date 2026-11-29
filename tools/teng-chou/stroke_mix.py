@@ -12,7 +12,8 @@ Every stroke of a laid-out character is measured along its brush path, in the
 - **long** when its path is ``LONG`` (0.35 em) or longer;
 - **short** otherwise: a real stroke of modest length, between a dab and a long stroke.
 
-A character fails when it has more than ``MAX_DABS`` (5) dabs, or more dabs than
+A character fails when it has more than ``MAX_DABS`` (5) dabs, unless it is listed
+in ``DAB_EXCEPTIONS`` with a higher limit and a reason, or more dabs than
 long and short strokes together. A sign of the Jurthati syllabary fails when it
 has more dabs than long and short strokes together, or fewer than two strokes that
 are not dabs. The tally of five (``tally.py``) fails on any dab. ``--report`` prints the mix of every character and sign, the means
@@ -38,6 +39,12 @@ DAB = 150  # units of the 1000-unit em
 LONG = 350
 MAX_DABS = 5
 BEADS = {"dot", "dot-left", "barb-dot", "tally"}
+
+# Characters allowed more than ``MAX_DABS`` dabs, each with the dab count it may
+# reach and the reason. Every other rule still applies to them.
+DAB_EXCEPTIONS = {
+    "zhyau": (6, "the approved sheet fixes its formula, and the six dabs read clearly in it"),
+}
 
 
 def length(tracks) -> float:
@@ -73,10 +80,11 @@ def sign_mix(sign: J.Sign) -> dict[str, int]:
     return mix(J.chosen(sign))
 
 
-def character_problems(m: dict[str, int]) -> list[str]:
+def character_problems(m: dict[str, int], morpheme: str = "") -> list[str]:
     out = []
-    if m["dab"] > MAX_DABS:
-        out.append(f"{m['dab']} dabs, more than {MAX_DABS}")
+    limit = DAB_EXCEPTIONS.get(morpheme, (MAX_DABS, ""))[0]
+    if m["dab"] > limit:
+        out.append(f"{m['dab']} dabs, more than {limit}")
     if m["dab"] > m["long"] + m["short"]:
         out.append(f"{m['dab']} dabs against {m['long'] + m['short']} long and short strokes")
     return out
@@ -97,7 +105,7 @@ def run(characters=None, signs=None) -> list[str]:
     out = []
     for ch in characters:
         m = character_mix(ch)
-        out += [f"tools/teng-chou/characters.py: error: {ch.morpheme}: {p} ({fmt(m)})" for p in character_problems(m)]
+        out += [f"tools/teng-chou/characters.py: error: {ch.morpheme}: {p} ({fmt(m)})" for p in character_problems(m, ch.morpheme)]
     for stage in T.STAGES.values():
         m = mix(T.strokes_of(stage.count))
         if stage.count == 5:

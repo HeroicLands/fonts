@@ -190,18 +190,28 @@
     <string>tc.ba.glif</string>
     <key>tc.ban</key>
     <string>tc.ban.glif</string>
+    <key>tc.bau</key>
+    <string>tc.bau.glif</string>
     <key>tc.bei</key>
     <string>tc.bei.glif</string>
+    <key>tc.ben</key>
+    <string>tc.ben.glif</string>
     <key>tc.beng</key>
     <string>tc.beng.glif</string>
     <key>tc.bin</key>
     <string>tc.bin.glif</string>
+    <key>tc.bing</key>
+    <string>tc.bing.glif</string>
     <key>tc.bo</key>
     <string>tc.bo.glif</string>
     <key>tc.bou</key>
     <string>tc.bou.glif</string>
+    <key>tc.bwen</key>
+    <string>tc.bwen.glif</string>
     <key>tc.bwi</key>
     <string>tc.bwi.glif</string>
+    <key>tc.bwo</key>
+    <string>tc.bwo.glif</string>
     <key>tc.chai</key>
     <string>tc.chai.glif</string>
     <key>tc.chan</key>
@@ -216,6 +226,8 @@
     <string>tc.cheng.glif</string>
     <key>tc.chi</key>
     <string>tc.chi.glif</string>
+    <key>tc.chin</key>
+    <string>tc.chin.glif</string>
     <key>tc.ching</key>
     <string>tc.ching.glif</string>
     <key>tc.chong</key>
@@ -248,6 +260,8 @@
     <string>tc.dong.glif</string>
     <key>tc.dou</key>
     <string>tc.dou.glif</string>
+    <key>tc.dwen</key>
+    <string>tc.dwen.glif</string>
     <key>tc.dwi</key>
     <string>tc.dwi.glif</string>
     <key>tc.dwo</key>
@@ -272,10 +286,16 @@
     <string>tc.gan.glif</string>
     <key>tc.gen</key>
     <string>tc.gen.glif</string>
+    <key>tc.gi</key>
+    <string>tc.gi.glif</string>
+    <key>tc.ging</key>
+    <string>tc.ging.glif</string>
     <key>tc.go</key>
     <string>tc.go.glif</string>
     <key>tc.gou</key>
     <string>tc.gou.glif</string>
+    <key>tc.gwen</key>
+    <string>tc.gwen.glif</string>
     <key>tc.gwi</key>
     <string>tc.gwi.glif</string>
     <key>tc.gwin</key>
@@ -290,10 +310,16 @@
     <string>tc.ha.glif</string>
     <key>tc.hai</key>
     <string>tc.hai.glif</string>
+    <key>tc.han</key>
+    <string>tc.han.glif</string>
     <key>tc.hau</key>
     <string>tc.hau.glif</string>
     <key>tc.hen</key>
     <string>tc.hen.glif</string>
+    <key>tc.heng</key>
+    <string>tc.heng.glif</string>
+    <key>tc.hi</key>
+    <string>tc.hi.glif</string>
     <key>tc.hin</key>
     <string>tc.hin.glif</string>
     <key>tc.hing</key>
@@ -310,6 +336,8 @@
     <string>tc.hwi.glif</string>
     <key>tc.hwo</key>
     <string>tc.hwo.glif</string>
+    <key>tc.hye</key>
+    <string>tc.hye.glif</string>
     <key>tc.ja</key>
     <string>tc.ja.glif</string>
     <key>tc.jan</key>
@@ -332,14 +360,22 @@
     <string>tc.jong.glif</string>
     <key>tc.jou</key>
     <string>tc.jou.glif</string>
+    <key>tc.jwen</key>
+    <string>tc.jwen.glif</string>
     <key>tc.jwi</key>
     <string>tc.jwi.glif</string>
+    <key>tc.jwo</key>
+    <string>tc.jwo.glif</string>
+    <key>tc.jyau</key>
+    <string>tc.jyau.glif</string>
     <key>tc.jye</key>
     <string>tc.jye.glif</string>
     <key>tc.ka</key>
     <string>tc.ka.glif</string>
     <key>tc.kai</key>
     <string>tc.kai.glif</string>
+    <key>tc.kau</key>
+    <string>tc.kau.glif</string>
     <key>tc.ken</key>
     <string>tc.ken.glif</string>
     <key>tc.keng</key>
@@ -350,16 +386,24 @@
     <string>tc.ko.glif</string>
     <key>tc.kong</key>
     <string>tc.kong.glif</string>
+    <key>tc.kou</key>
+    <string>tc.kou.glif</string>
     <key>tc.kwen</key>
     <string>tc.kwen.glif</string>
     <key>tc.kwi</key>
     <string>tc.kwi.glif</string>
     <key>tc.kwo</key>
     <string>tc.kwo.glif</string>
+    <key>tc.kye</key>
+    <string>tc.kye.glif</string>
     <key>tc.la</key>
     <string>tc.la.glif</string>
+    <key>tc.lai</key>
+    <string>tc.lai.glif</string>
     <key>tc.lan</key>
     <string>tc.lan.glif</string>
+    <key>tc.lau</key>
+    <string>tc.lau.glif</string>
     <key>tc.lei</key>
     <string>tc.lei.glif</string>
     <key>tc.len</key>
@@ -368,10 +412,14 @@
     <string>tc.leng.glif</string>
     <key>tc.li</key>
     <string>tc.li.glif</string>
+    <key>tc.lin</key>
+    <string>tc.lin.glif</string>
     <key>tc.ling</key>
     <string>tc.ling.glif</string>
     <key>tc.lo</key>
     <string>tc.lo.glif</string>
+    <key>tc.long</key>
+    <string>tc.long.glif</string>
     <key>tc.lou</key>
     <string>tc.lou.glif</string>
     <key>tc.lwen</key>
@@ -390,10 +438,16 @@
     <string>tc.mai.glif</string>
     <key>tc.mei</key>
     <string>tc.mei.glif</string>
+    <key>tc.men</key>
+    <string>tc.men.glif</string>
+    <key>tc.meng</key>
+    <string>tc.meng.glif</string>
     <key>tc.mi</key>
     <string>tc.mi.glif</string>
     <key>tc.min</key>
     <string>tc.min.glif</string>
+    <key>tc.ming</key>
+    <string>tc.ming.glif</string>
     <key>tc.mo</key>
     <string>tc.mo.glif</string>
     <key>tc.mong</key>
@@ -406,16 +460,24 @@
     <string>tc.mwo.glif</string>
     <key>tc.na</key>
     <string>tc.na.glif</string>
+    <key>tc.nai</key>
+    <string>tc.nai.glif</string>
+    <key>tc.nan</key>
+    <string>tc.nan.glif</string>
     <key>tc.nau</key>
     <string>tc.nau.glif</string>
     <key>tc.nei</key>
     <string>tc.nei.glif</string>
     <key>tc.nen</key>
     <string>tc.nen.glif</string>
+    <key>tc.neng</key>
+    <string>tc.neng.glif</string>
     <key>tc.ni</key>
     <string>tc.ni.glif</string>
     <key>tc.nin</key>
     <string>tc.nin.glif</string>
+    <key>tc.ning</key>
+    <string>tc.ning.glif</string>
     <key>tc.no</key>
     <string>tc.no.glif</string>
     <key>tc.nong</key>
@@ -438,10 +500,16 @@
     <string>tc.rau.glif</string>
     <key>tc.rei</key>
     <string>tc.rei.glif</string>
+    <key>tc.ren</key>
+    <string>tc.ren.glif</string>
+    <key>tc.reng</key>
+    <string>tc.reng.glif</string>
     <key>tc.ri</key>
     <string>tc.ri.glif</string>
     <key>tc.rin</key>
     <string>tc.rin.glif</string>
+    <key>tc.ring</key>
+    <string>tc.ring.glif</string>
     <key>tc.ro</key>
     <string>tc.ro.glif</string>
     <key>tc.rong</key>
@@ -454,10 +522,14 @@
     <string>tc.rwi.glif</string>
     <key>tc.rwo</key>
     <string>tc.rwo.glif</string>
+    <key>tc.ryau</key>
+    <string>tc.ryau.glif</string>
     <key>tc.sa</key>
     <string>tc.sa.glif</string>
     <key>tc.sai</key>
     <string>tc.sai.glif</string>
+    <key>tc.san</key>
+    <string>tc.san.glif</string>
     <key>tc.sau</key>
     <string>tc.sau.glif</string>
     <key>tc.sei</key>
@@ -466,14 +538,20 @@
     <string>tc.sen.glif</string>
     <key>tc.seng</key>
     <string>tc.seng.glif</string>
+    <key>tc.sha</key>
+    <string>tc.sha.glif</string>
     <key>tc.shai</key>
     <string>tc.shai.glif</string>
     <key>tc.shan</key>
     <string>tc.shan.glif</string>
     <key>tc.shau</key>
     <string>tc.shau.glif</string>
+    <key>tc.shei</key>
+    <string>tc.shei.glif</string>
     <key>tc.shen</key>
     <string>tc.shen.glif</string>
+    <key>tc.sheng</key>
+    <string>tc.sheng.glif</string>
     <key>tc.shi</key>
     <string>tc.shi.glif</string>
     <key>tc.shin</key>
@@ -482,18 +560,34 @@
     <string>tc.sho.glif</string>
     <key>tc.shou</key>
     <string>tc.shou.glif</string>
+    <key>tc.shwen</key>
+    <string>tc.shwen.glif</string>
     <key>tc.shwi</key>
     <string>tc.shwi.glif</string>
     <key>tc.shwo</key>
     <string>tc.shwo.glif</string>
+    <key>tc.shyau</key>
+    <string>tc.shyau.glif</string>
+    <key>tc.shye</key>
+    <string>tc.shye.glif</string>
     <key>tc.si</key>
     <string>tc.si.glif</string>
     <key>tc.sin</key>
     <string>tc.sin.glif</string>
     <key>tc.sing</key>
     <string>tc.sing.glif</string>
+    <key>tc.so</key>
+    <string>tc.so.glif</string>
     <key>tc.sou</key>
     <string>tc.sou.glif</string>
+    <key>tc.swen</key>
+    <string>tc.swen.glif</string>
+    <key>tc.swi</key>
+    <string>tc.swi.glif</string>
+    <key>tc.syau</key>
+    <string>tc.syau.glif</string>
+    <key>tc.sye</key>
+    <string>tc.sye.glif</string>
     <key>tc.ta</key>
     <string>tc.ta.glif</string>
     <key>tc.tai</key>
@@ -520,6 +614,8 @@
     <string>tc.teng.glif</string>
     <key>tc.ti</key>
     <string>tc.ti.glif</string>
+    <key>tc.tin</key>
+    <string>tc.tin.glif</string>
     <key>tc.ting</key>
     <string>tc.ting.glif</string>
     <key>tc.to</key>
@@ -528,24 +624,38 @@
     <string>tc.tong.glif</string>
     <key>tc.tou</key>
     <string>tc.tou.glif</string>
+    <key>tc.tsa</key>
+    <string>tc.tsa.glif</string>
     <key>tc.tsai</key>
     <string>tc.tsai.glif</string>
     <key>tc.tsan</key>
     <string>tc.tsan.glif</string>
+    <key>tc.tsau</key>
+    <string>tc.tsau.glif</string>
     <key>tc.tsei</key>
     <string>tc.tsei.glif</string>
     <key>tc.tsen</key>
     <string>tc.tsen.glif</string>
+    <key>tc.tseng</key>
+    <string>tc.tseng.glif</string>
     <key>tc.tsi</key>
     <string>tc.tsi.glif</string>
+    <key>tc.tsin</key>
+    <string>tc.tsin.glif</string>
     <key>tc.tsing</key>
     <string>tc.tsing.glif</string>
+    <key>tc.tso</key>
+    <string>tc.tso.glif</string>
     <key>tc.tsong</key>
     <string>tc.tsong.glif</string>
     <key>tc.tsou</key>
     <string>tc.tsou.glif</string>
     <key>tc.tswen</key>
     <string>tc.tswen.glif</string>
+    <key>tc.tswi</key>
+    <string>tc.tswi.glif</string>
+    <key>tc.tswo</key>
+    <string>tc.tswo.glif</string>
     <key>tc.tsyau</key>
     <string>tc.tsyau.glif</string>
     <key>tc.tsye</key>
@@ -564,34 +674,54 @@
     <string>tc.wai.glif</string>
     <key>tc.wan</key>
     <string>tc.wan.glif</string>
+    <key>tc.wau</key>
+    <string>tc.wau.glif</string>
     <key>tc.wei</key>
     <string>tc.wei.glif</string>
     <key>tc.wen</key>
     <string>tc.wen.glif</string>
     <key>tc.weng</key>
     <string>tc.weng.glif</string>
+    <key>tc.wi</key>
+    <string>tc.wi.glif</string>
+    <key>tc.win</key>
+    <string>tc.win.glif</string>
+    <key>tc.wing</key>
+    <string>tc.wing.glif</string>
     <key>tc.wo</key>
     <string>tc.wo.glif</string>
     <key>tc.wong</key>
     <string>tc.wong.glif</string>
     <key>tc.wou</key>
     <string>tc.wou.glif</string>
+    <key>tc.wui</key>
+    <string>tc.wui.glif</string>
     <key>tc.wuo</key>
     <string>tc.wuo.glif</string>
+    <key>tc.wye</key>
+    <string>tc.wye.glif</string>
     <key>tc.ya</key>
     <string>tc.ya.glif</string>
     <key>tc.yai</key>
     <string>tc.yai.glif</string>
     <key>tc.yan</key>
     <string>tc.yan.glif</string>
+    <key>tc.yau</key>
+    <string>tc.yau.glif</string>
     <key>tc.yei</key>
     <string>tc.yei.glif</string>
+    <key>tc.yen</key>
+    <string>tc.yen.glif</string>
+    <key>tc.yeng</key>
+    <string>tc.yeng.glif</string>
     <key>tc.yo</key>
     <string>tc.yo.glif</string>
     <key>tc.yong</key>
     <string>tc.yong.glif</string>
     <key>tc.you</key>
     <string>tc.you.glif</string>
+    <key>tc.yui</key>
+    <string>tc.yui.glif</string>
     <key>tc.zha</key>
     <string>tc.zha.glif</string>
     <key>tc.zhai</key>
@@ -622,5 +752,9 @@
     <string>tc.zhwen.glif</string>
     <key>tc.zhwo</key>
     <string>tc.zhwo.glif</string>
+    <key>tc.zhyau</key>
+    <string>tc.zhyau.glif</string>
+    <key>tc.zhye</key>
+    <string>tc.zhye.glif</string>
   </dict>
 </plist>

@@ -11,7 +11,9 @@ creates from the pinned requirements, on Python 3.13::
     .venv/bin/pip install -r requirements.txt
 
 No other checkout's environment is used. ``tools/teng-chou/ufo_guard.py`` fails when the
-committed UFO or ``tools/names/tengchou.json`` differs from what this script writes.
+committed UFO or ``tools/names/tengchou.json`` differs from what this script writes. The
+bytes differ between platforms, so the committed files are the ones the CI image writes,
+which the guard keeps and CI uploads as the ``teng-chou-ufo`` artifact.
 
 Every character of ``characters.py`` is laid out by ``layout.py``, and every stage
 of the tally (``tally.py``) and every sign of ``syllabary.py`` drawn, outlined with the brush, fitted with cubic curves

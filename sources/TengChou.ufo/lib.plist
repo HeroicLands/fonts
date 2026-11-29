@@ -227,6 +227,73 @@
       <string>tc.tally3</string>
       <string>tc.tally4</string>
       <string>tc.tally5</string>
+      <string>tc.yen</string>
+      <string>tc.jwo</string>
+      <string>tc.yau</string>
+      <string>tc.long</string>
+      <string>tc.men</string>
+      <string>tc.ren</string>
+      <string>tc.ning</string>
+      <string>tc.lai</string>
+      <string>tc.zhye</string>
+      <string>tc.nai</string>
+      <string>tc.heng</string>
+      <string>tc.lin</string>
+      <string>tc.so</string>
+      <string>tc.gi</string>
+      <string>tc.yui</string>
+      <string>tc.han</string>
+      <string>tc.lau</string>
+      <string>tc.neng</string>
+      <string>tc.reng</string>
+      <string>tc.ring</string>
+      <string>tc.yeng</string>
+      <string>tc.sheng</string>
+      <string>tc.bwen</string>
+      <string>tc.jwen</string>
+      <string>tc.jyau</string>
+      <string>tc.sha</string>
+      <string>tc.swi</string>
+      <string>tc.hi</string>
+      <string>tc.hye</string>
+      <string>tc.ben</string>
+      <string>tc.ging</string>
+      <string>tc.kau</string>
+      <string>tc.kou</string>
+      <string>tc.kye</string>
+      <string>tc.ming</string>
+      <string>tc.nan</string>
+      <string>tc.ryau</string>
+      <string>tc.shyau</string>
+      <string>tc.bing</string>
+      <string>tc.bwo</string>
+      <string>tc.dwen</string>
+      <string>tc.gwen</string>
+      <string>tc.meng</string>
+      <string>tc.shwen</string>
+      <string>tc.sye</string>
+      <string>tc.tin</string>
+      <string>tc.zhyau</string>
+      <string>tc.chin</string>
+      <string>tc.san</string>
+      <string>tc.shei</string>
+      <string>tc.tsin</string>
+      <string>tc.wye</string>
+      <string>tc.tswo</string>
+      <string>tc.tswi</string>
+      <string>tc.tseng</string>
+      <string>tc.wau</string>
+      <string>tc.swen</string>
+      <string>tc.tsa</string>
+      <string>tc.wi</string>
+      <string>tc.shye</string>
+      <string>tc.tsau</string>
+      <string>tc.wing</string>
+      <string>tc.wui</string>
+      <string>tc.syau</string>
+      <string>tc.win</string>
+      <string>tc.bau</string>
+      <string>tc.tso</string>
       <string>js.a</string>
       <string>js.i</string>
       <string>js.u</string>

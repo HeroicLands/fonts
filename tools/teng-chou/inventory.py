@@ -170,7 +170,7 @@ define("sky", "heaven, the vault of the sky", "meaning", "teng", positions="T", 
     ]},
 })
 
-define("sun", "sun, day, light of day", "meaning", None, positions="L T B", lookalike="日", forms={
+define("sun", "sun, day, light of day", "meaning", "sha", positions="L T B", lookalike="日", forms={
     "B": {"box": B, "strokes": [
         "vertical 320 410 l=300",
         "turn-spur 320 420 l1=380 l2=330 spur=80",

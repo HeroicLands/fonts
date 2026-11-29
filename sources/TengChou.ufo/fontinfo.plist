@@ -5,7 +5,7 @@
     <key>ascender</key>
     <integer>945</integer>
     <key>capHeight</key>
-    <integer>730</integer>
+    <integer>729</integer>
     <key>copyright</key>
     <string>Copyright (c) 2026 Tom Rodriguez ("Toasty") — &lt;toasty@heroiclands.org&gt;</string>
     <key>descender</key>
@@ -84,6 +84,6 @@
     <key>versionMinor</key>
     <integer>100</integer>
     <key>xHeight</key>
-    <integer>730</integer>
+    <integer>729</integer>
   </dict>
 </plist>

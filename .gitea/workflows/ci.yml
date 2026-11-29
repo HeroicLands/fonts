@@ -106,8 +106,21 @@ jobs:
               run: HL_LAYOUT_EVIDENCE_DIR="$RUNNER_TEMP/rebuilt-fonts/layout" PATH="$PWD/.venv/bin:$PATH" ./build.sh
               if: ${{ !startsWith(github.event.pull_request.title, 'WIP:') && steps.ready.outcome == 'success' && (success()) }}
             - name: Check the fonts
+              id: check
+              env:
+                  TENG_CHOU_UFO_KEEP: ${{ runner.temp }}/teng-chou-ufo
               run: .venv/bin/python tools/check.py
               if: ${{ !startsWith(github.event.pull_request.title, 'WIP:') && steps.ready.outcome == 'success' && (success()) }}
+            # The Teng Chou UFO as this image generates it, kept by ufo_guard.py when the
+            # committed one differs; its bytes are the ones to commit.
+            - name: Retain the generated Teng Chou UFO
+              if: ${{ !cancelled() && !startsWith(github.event.pull_request.title, 'WIP:') && steps.ready.outcome == 'success' && steps.check.outcome == 'failure' }}
+              uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+              with:
+                  name: teng-chou-ufo
+                  path: ${{ runner.temp }}/teng-chou-ufo/
+                  if-no-files-found: ignore
+                  retention-days: 30
             - name: Committed fonts, stylesheet, manifest and specimen pages match the build
               run: |
                   git diff --exit-code -- fonts/ fonts.css fonts.json specimens/pages/ specimens/*.md README.md

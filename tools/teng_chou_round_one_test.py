@@ -49,6 +49,14 @@ def inventory_formula(formula: str, old: bool) -> str:
     return SOUND.sub(lambda m: f"‹{to_inventory(m.group(1), old)}›", formula)
 
 
+ROUND_NAMES = {r["form"] for r in ROWS}
+
+
+def earlier_characters():
+    """The characters that stand before the round's own rows."""
+    return [c for c in characters.CHARACTERS if c.morpheme not in ROUND_NAMES]
+
+
 INVENTORY_SOUNDS = {c.sound for c in components.COMPONENTS.values() if c.sound}
 OLD = old_names_in_use(INVENTORY_SOUNDS)
 
@@ -72,8 +80,11 @@ class ProposalTest(unittest.TestCase):
     def test_no_formula_repeats_among_proposed_or_existing_rows(self):
         formulas = [r["formula"] for r in ROWS]
         self.assertEqual(len(formulas), len(set(formulas)))
-        existing = {proposal_formula(c.formula, OLD) for c in characters.CHARACTERS}
+        existing = {proposal_formula(c.formula, OLD) for c in earlier_characters()}
         self.assertEqual(set(formulas) & existing, set())
+        by_name = {c.morpheme: c.formula for c in characters.CHARACTERS}
+        for r in ROWS:
+            self.assertEqual(proposal_formula(by_name[r["form"]], OLD), r["formula"], r["form"])
 
     def test_every_formula_parses_and_uses_known_components(self):
         for r in ROWS:
@@ -92,7 +103,7 @@ class ProposalTest(unittest.TestCase):
     def test_names_are_unique_and_do_not_meet_an_existing_character(self):
         names = [r["form"] for r in ROWS]
         self.assertEqual(len(names), len(set(names)))
-        existing = {to_proposal(c.morpheme, OLD) for c in characters.CHARACTERS}
+        existing = {to_proposal(c.morpheme, OLD) for c in earlier_characters()}
         self.assertEqual(set(names) & existing, set())
 
     def test_the_renames_are_distinct_and_free_of_chains(self):
@@ -103,7 +114,7 @@ class ProposalTest(unittest.TestCase):
     def test_a_reused_meaning_and_sound_pair_is_listed(self):
         listed = {entry["form"] for entry in PROPOSAL["sameMeaningSoundPairs"]}
         existing = {}
-        for c in characters.CHARACTERS:
+        for c in earlier_characters():
             existing.setdefault(pair(proposal_formula(c.formula, OLD)), []).append(to_proposal(c.morpheme, OLD))
         seen: dict = {}
         found = set()
@@ -170,6 +181,16 @@ class RenameStateTest(unittest.TestCase):
             if r["sound"]:
                 self.assertEqual(to_proposal(to_inventory(r["sound"], True), True), r["sound"])
                 self.assertEqual(to_inventory(r["sound"], False), r["sound"])
+
+
+class PassageTests(unittest.TestCase):
+    def test_the_passages_set_new_content_roots_and_grammar_characters(self):
+        import texts
+
+        used = {t for line in texts.TANTSOU + texts.JURTHATI for t in line}
+        self.assertTrue(texts.ROUND_ONE_TOKENS <= used)
+        round_names = {r["form"] for r in ROWS}
+        self.assertTrue(texts.ROUND_ONE_TOKENS <= round_names)
 
 
 if __name__ == "__main__":

@@ -31,8 +31,14 @@ class PinningTest(unittest.TestCase):
         before = table()
         after = table([("zz1", "{fire}"), ("zz2", "{water}")])
         self.assertEqual({g: cp for g, cp in after.items() if g in before}, before)
-        self.assertEqual(after["tc.zz1"], 0xF10DA)
-        self.assertEqual(after["tc.zz2"], 0xF10DB)
+        first_free = 0xF10DA + len(characters.CHARACTERS) - (0xF10D5 - 0xF1000)
+        self.assertEqual(after["tc.zz1"], first_free)
+        self.assertEqual(after["tc.zz2"], first_free + 1)
+
+    def test_the_characters_after_the_tally_take_consecutive_code_points(self):
+        rows = table()
+        later = characters.CHARACTERS[0xF10D5 - 0xF1000 :]
+        self.assertEqual([rows[c.glyph] for c in later], list(range(0xF10DA, 0xF10DA + len(later))))
 
     def test_characters_before_the_tally_keep_their_order(self):
         rows = table()

@@ -197,11 +197,11 @@ structural one (the single line, the mark). Teng Chou has 87 components:
 
 | Role       | Count | What it is                                                                           |
 | ---------- | ----: | ------------------------------------------------------------------------------------ |
-| meaning    |    63 | a component that carries a sense; 24 of them are also characters on their own        |
+| meaning    |    63 | a component that carries a sense; 25 of them are also characters on their own        |
 | structural |     2 | `one`, the single line of the numbers, and `mark`, the hooked dot of the indicatives |
 | sound      |    22 | a meaning compound (two or three components) used whole for its reading              |
 
-The 25 pictographs and the 22 meaning compounds are the 47 sound components:
+The 26 pictographs and the 22 meaning compounds are the 48 sound components:
 each gives its own reading to the meaning-and-sound characters that take it.
 
 ### The inventory
@@ -217,7 +217,7 @@ The meaning and structural components. _Root_ is the morpheme the component writ
 | `metal`     | metal, gold                      | meaning    | _jing_  | standalone, left, bottom      |       6 |        6.0 | —             | 金              |
 | `mountain`  | mountain, height                 | meaning    | _chai_  | standalone, left, top         |       4 |        3.8 | —             | 山              |
 | `sky`       | heaven, the vault of the sky     | meaning    | _teng_  | standalone, top               |       4 |        4.4 | —             | 天              |
-| `sun`       | sun, day, light of day           | meaning    | —       | standalone, left, top, bottom |       5 |        5.2 | —             | 日              |
+| `sun`       | sun, day, light of day           | meaning    | _sha_   | standalone, left, top, bottom |       5 |        5.2 | —             | 日              |
 | `moon`      | moon, month, night               | meaning    | _you_   | standalone, left, right       |       4 |        3.0 | `scale`       | 月              |
 | `cloud`     | cloud, vapour                    | meaning    | _yan_   | standalone, top               |       4 |        4.0 | —             | 云              |
 | `rain`      | rain, weather                    | meaning    | —       | top                           |       6 |        5.8 | —             | 雨              |
@@ -455,7 +455,7 @@ components: `{fire}` is a pictograph, `⿰{sun}{moon}` a meaning compound,
 `⿰{water}‹mong›` a meaning component beside a sound component. The layout engine,
 `tools/teng-chou/layout.py`, reads the formula, divides the square between its
 parts, fits each part to its share, applies the contextual stroke rules and lays
-the brush along the result. `tools/teng-chou/characters.py` holds the 213
+the brush along the result. `tools/teng-chou/characters.py` holds the 280
 characters as formulas, with the Tantsou lexicon's gloss for each, in the order of
 their code points.
 
@@ -484,9 +484,9 @@ A formula that is a meaning compound's own formula is that compound, so _leng_ i
 drawn the same alone and inside _seng_ and _re_. A compound drawn stroke by stroke,
 _wai_ (ten), stands as its own drawing.
 
-The 213 characters use these layouts: ⿰ 129 (124 meaning and sound, 5 meaning
-compounds), ⿱ 45, a single component 25, ⿺ 5, ⿵ 3, ⿳ 2, ⿸ 2, ⿴ 1 and ⿻ 1.
-Left-right and top-bottom carry 82% of the set, and every enclosure is rare.
+The 280 characters use these layouts: ⿰ 180 (174 meaning and sound, 6 meaning
+compounds), ⿱ 56, a single component 26, ⿺ 6, ⿵ 4, ⿸ 3, ⿳ 2, ⿴ 2 and ⿻ 1.
+Left-right and top-bottom carry 84% of the set, and every enclosure is rare.
 
 ### Boxes
 
@@ -586,9 +586,10 @@ Two characters are set by their data rather than by an override:
 
 ### The character set
 
-213 characters: the 87 roots Tantsou had, the 109 roots of the core vocabulary
-and 17 roots that exist to write foreign names. By kind, 25 are pictographs, 22
-meaning compounds and 166 a meaning component with a sound component. A
+280 characters: the 87 roots Tantsou had, the 109 roots of the core vocabulary,
+17 roots that exist to write foreign names, and the 67 roots of the extended
+vocabulary, 48 content roots and 19 grammar words. By kind, 26 are pictographs,
+26 meaning compounds and 228 a meaning component with a sound component. A
 character carries 2 to 15 strokes, 9 at the median. `tools/teng-chou/guard.py`
 sets the passages of `tools/teng-chou/texts.py` through the built font, horizontally
 and in columns, and fails a character with no code point or a line that does not
@@ -703,7 +704,7 @@ to a unit; the whole UFO, and the font built from it, is regenerated together.
   within 1.2 units, about a fifth of the points the polygon had.
 - **Code points.** The first 213 characters stand at U+F1000 to U+F10D4, the five
   stages of the tally at U+F10D5 to U+F10D9, and every later character from
-  U+F10DA; the syllabary starts at U+F2000. Each follows the order of its data
+  U+F10DA (the 67 of the extended vocabulary fill U+F10DA to U+F111C); the syllabary starts at U+F2000. Each follows the order of its data
   file, so a new character or sign is added at the end of its file and none is
   renumbered. Glyphs are
   `tc.<morpheme>`, `tc.tally1` to `tc.tally5` and `js.<syllable>`; names are
@@ -760,11 +761,13 @@ path on the 1000-unit em:
 A character fails with more than five dabs, or with more dabs than long and short
 strokes together. A syllabary sign fails with more dabs than strokes, or with
 fewer than two strokes that are not dabs. The tally of five fails on any dab.
+`DAB_EXCEPTIONS` in the guard lists a character allowed more dabs, with its limit and
+its reason; `zhyau`, whose approved formula carries six, is the one entry.
 Measured on the laid-out character, so a component's short stroke that a layout
 narrows below 150 units counts as a dab there: a sound component drawn small
 must still be written in strokes.
 
-Across the 213 characters the mean is 3.4 long, 4.8 short and 0.5 dabs; across
+Across the first 213 characters the mean is 3.4 long, 4.8 short and 0.5 dabs; across
 the syllabary, 2.5 long, 0.9 short and under 0.1 dabs.
 
 ## Spaces
