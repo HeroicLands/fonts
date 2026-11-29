@@ -114,6 +114,25 @@ npm run check:package
 npm run format:check
 ```
 
+`npm run check:package` runs `node tools/package_check.mjs`. `npm run format` writes the formatting, and `npm run format -- <files>` limits it to the named files. `npm run format:check` reports every file whose formatting differs and writes nothing.
+
+Run the tests:
+
+```sh
+npm test
+PATH=.venv/bin:$PATH npm run test:python
+```
+
+`npm test` runs `node --test tools/package_check.test.mjs`, the tests of the package check. `npm run test:python` runs the Python unit tests of the Teng Chou tools, the files `tools/teng_chou_*_test.py`, through the `python` on the `PATH`, which the line above makes the virtual environment's.
+
+Prepare a release:
+
+```sh
+npm run changeset:version
+```
+
+`npm run changeset:version` consumes the pending changesets: it raises the version in `package.json`, writes the release's section of `CHANGELOG.md` through `changeset version`, merges the entries that share a label with `package-build changelog group`, and refreshes `package-lock.json` with `npm install --package-lock-only`.
+
 Check the built fonts and prove that each guard fails a broken font:
 
 ```sh

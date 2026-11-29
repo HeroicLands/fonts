@@ -213,7 +213,7 @@ independent vowels _a i u e o ai au_. _f_ is _pa_ with the soft dot, and is not
 counted.
 
 **The fused clusters are the 19 commonest consonant pairs** of the Vedyari note,
-counted by `tools/vedyakshara/census.py` over the words, affixes, names,
+counted by `contrib/vedyakshara_census.py` over the words, affixes, names,
 elements and Vedyari register entries, with the vowel _r_ written _ri_:
 
 | Sign   | Count | Sign   | Count | Sign   | Count | Sign   | Count |

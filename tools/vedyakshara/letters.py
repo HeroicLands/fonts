@@ -186,8 +186,8 @@ VOWEL_SIGNS = ("i", "e", "ai", "u", "o", "au")
 INDEPENDENT = ("a", "i", "u", "e", "o", "ai", "au")
 
 # The nineteen fused clusters: the commonest consonant pairs of the Vedyari note,
-# by the census in ``census.py``, the ties at the foot of the list broken by the
-# lexicon's own words.
+# by the census in ``contrib/vedyakshara_census.py``, the ties at the foot of the
+# list broken by the lexicon's own words.
 FUSED = ["nda", "dra", "tra", "ksha", "pra", "rta", "rsha", "vra", "sta", "rna", "gra", "dya", "shta",
          "mra", "nta", "shra", "rma", "tka", "rka"]
 

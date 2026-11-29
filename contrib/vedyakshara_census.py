@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: OFL-1.1
 """Count the consonant pairs of Vedyari, to choose the fused signs.
 
-    .venv/bin/python tools/vedyakshara/census.py PATH/TO/Skills/Languages/Vedyari.md
+    .venv/bin/python contrib/vedyakshara_census.py PATH/TO/Skills/Languages/Vedyari.md
 
 Reads the note's frontmatter: the words, the affixes, the given and clan names,
 the elements and the register entries tagged ``vedyari``. A digraph (ch sh kh gh
