@@ -2,7 +2,16 @@
 # SPDX-License-Identifier: OFL-1.1
 """Write sources/TengChou.ufo from the Teng Chou data.
 
-    .venv/bin/python tools/teng-chou/build_ufo.py [--out sources/TengChou.ufo]
+    .venv/bin/python -I tools/teng-chou/build_ufo.py [--out sources/TengChou.ufo]
+
+The script runs in the checkout's own ``.venv``, which a fresh checkout or worktree
+creates from the pinned requirements, on Python 3.13::
+
+    python3.13 -m venv .venv
+    .venv/bin/pip install -r requirements.txt
+
+No other checkout's environment is used. ``tools/teng-chou/ufo_guard.py`` fails when the
+committed UFO or ``tools/names/tengchou.json`` differs from what this script writes.
 
 Every character of ``characters.py`` is laid out by ``layout.py``, and every stage
 of the tally (``tally.py``) and every sign of ``syllabary.py`` drawn, outlined with the brush, fitted with cubic curves

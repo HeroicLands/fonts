@@ -689,6 +689,13 @@ strokes.
 `tools/teng-chou/build_ufo.py` writes `sources/TengChou.ufo` from the data, and
 `build.sh` compiles it as it compiles every face. The UFO is generated and
 committed: an edit belongs in `tools/teng-chou/`, and the script is run after it.
+`tools/teng-chou/ufo_guard.py` builds the UFO into a temporary directory and fails
+when any committed file of `sources/TengChou.ufo`, or `tools/names/tengchou.json`,
+differs from it. The script runs in the checkout's own `.venv`, created with
+`python3.13 -m venv .venv` and `.venv/bin/pip install -r requirements.txt`, so a
+fresh worktree needs no other checkout's environment. Every outline scales with the
+median character height, so adding or redrawing a character moves every glyph by up
+to a unit; the whole UFO, and the font built from it, is regenerated together.
 
 - **Curves.** A brush outline is a union of footprint hulls, a polygon with a
   point every few units. `tools/teng-chou/fit.py` cuts each contour at its corners
@@ -724,8 +731,9 @@ and body sizes, and `text-vertical.png` in columns of ten, read from the right, 
 ruled grid of one-em cells.
 
 ```sh
-.venv/bin/python tools/teng-chou/build_ufo.py
+.venv/bin/python -I tools/teng-chou/build_ufo.py
 PATH=.venv/bin:$PATH ./build.sh
+.venv/bin/python tools/teng-chou/ufo_guard.py
 .venv/bin/python tools/teng-chou/check_font.py
 .venv/bin/python tools/teng-chou/guard.py
 .venv/bin/python tools/teng-chou/lexicon_check.py
