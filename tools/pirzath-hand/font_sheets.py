@@ -16,13 +16,13 @@ import importlib.util
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE.parent))
 from codes import Written, WrittenRenderer  # noqa: E402
-from render import Renderer, latin_font  # noqa: E402
+from render import Renderer, label_font, latin_font  # noqa: E402
 
 PAPER = (243, 239, 228)
 INK = (28, 34, 40)
@@ -30,7 +30,6 @@ GREY = (118, 112, 100)
 BLUE = (40, 90, 170)
 FAINT = (222, 212, 192)
 X_HEIGHT, CAP_HEIGHT = 0.5135, 0.73
-LABEL_FONT = "/System/Library/Fonts/Supplemental/Arial Unicode.ttf"
 
 WORDS = ["dalk", "dulák", "dullák", "durákh", "tanv", "bant", "gazn", "narv", "zuvák", "dubáz", "thumár",
          "zummád", "galdod", "thufár", "mardh", "putthák", "ramk-sumád"]
@@ -43,21 +42,14 @@ def _carved_texts() -> list[str]:
     return [line for _, lines in module.TEXTS for line in lines]
 
 
-def font(size, path=LABEL_FONT):
-    try:
-        return ImageFont.truetype(str(path), size)
-    except OSError:
-        return ImageFont.load_default()
-
-
 def sheet(out: Path, r: WrittenRenderer) -> Path:
     W = 2400
     img = Image.new("RGB", (W, 9000), PAPER)
     d = ImageDraw.Draw(img)
-    d.text((40, 30), "Pirzath Hand — the built font", fill=INK, font=font(46))
+    d.text((40, 30), "Pirzath Hand — the built font", fill=INK, font=label_font(46))
     d.text((40, 94), "Khazari words and texts, written in glyph codes and shaped by HarfBuzz from "
            "fonts/PirzathHand-Regular.ttf, after Liberation Mono at the same size; faint rules: the shared x-height and "
-           "cap height.", fill=GREY, font=font(22))
+           "cap height.", fill=GREY, font=label_font(22))
     texts = _carved_texts()
     y = 170
     size = 96
@@ -67,7 +59,7 @@ def sheet(out: Path, r: WrittenRenderer) -> Path:
         if x + width > W - 60:
             x, y = 60, y + 200
         r.text(img, x, y + size, w, size, INK, direction="ltr")
-        d.text((x, y + size + 50), w, fill=GREY, font=font(20))
+        d.text((x, y + size + 50), w, fill=GREY, font=label_font(20))
         x += width + 80
     y += 250
     for px in (48, 24, 20):
@@ -84,7 +76,7 @@ def sheet(out: Path, r: WrittenRenderer) -> Path:
                 x = 60
             r.text(img, x, base, t, px, INK, direction="ltr")
             y += px * 2.0
-        d.text((40, y), f"{px} px", fill=GREY, font=font(18))
+        d.text((40, y), f"{px} px", fill=GREY, font=label_font(18))
         y += 50
     img = img.crop((0, 0, W, int(y + 20)))
     out.parent.mkdir(parents=True, exist_ok=True)

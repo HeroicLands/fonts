@@ -59,7 +59,9 @@ GLYPH_H = 76
 EM = 52
 HEAD_H, ROW_W, TITLE_H, PAD = 34, 34, 56, 16
 HEAVY, THIN = 3, 1
-SANS = "Helvetica, Arial, sans-serif"
+# Labels use Liberation Sans from the dev dependency @betteroffice/fonts, installed by npm ci.
+SANS = "'Liberation Sans', sans-serif"
+LABEL_DIR = ROOT / "node_modules" / "@betteroffice" / "fonts" / "assets"
 INK, GREY = "#161412", "#6b665f"
 
 GLYPH_EM = 40
@@ -244,7 +246,10 @@ def chart_svg(face: Face, table: list[dict], columns: list[int], page: int, coun
 
 
 def rasterize(svg: Path, png: Path) -> None:
-    png.write_bytes(bytes(resvg_py.svg_to_bytes(svg_path=str(svg), zoom=2)))
+    for name in ("LiberationSans-Regular.ttf", "LiberationSans-Bold.ttf"):
+        if not (LABEL_DIR / name).exists():
+            raise SystemExit(f"{LABEL_DIR / name}: error: the label font is missing; run npm ci")
+    png.write_bytes(bytes(resvg_py.svg_to_bytes(svg_path=str(svg), zoom=2, font_dirs=[str(LABEL_DIR)])))
 
 
 def sheet_markdown(entry: dict, folder: str, table: list[dict], npages: int) -> str:

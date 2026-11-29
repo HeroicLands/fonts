@@ -16,12 +16,14 @@ import random
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageChops, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent))
 import strokes as S  # noqa: E402
+from render import label_font  # noqa: E402
 import tests as T  # noqa: E402
 
 PAPER = (244, 238, 224)
@@ -30,14 +32,6 @@ GREY = (118, 110, 98)
 RULE = (205, 192, 165)
 RED = (168, 40, 30)
 SS = 3
-LABEL_FONT = "/System/Library/Fonts/Supplemental/Arial Unicode.ttf"
-
-
-def font(size):
-    try:
-        return ImageFont.truetype(LABEL_FONT, size)
-    except OSError:
-        return ImageFont.load_default()
 
 
 def draw_path(img: Image.Image, path, ox, oy, scale, color=INK):
@@ -83,9 +77,9 @@ def sheet(out: Path):
     H = 150 + inv_rows * (cell + 70) + 80 + len(ids) * row_h + test_h
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
-    d.text((40, 30), "Teng Chou — layer 1: the strokes", fill=INK, font=font(46))
+    d.text((40, 30), "Teng Chou — layer 1: the strokes", fill=INK, font=label_font(46))
     d.text((40, 92), f"{len(ids)} strokes. Red ids are the strokes Chinese lacks. "
-           "Drawn from tools/teng-chou/strokes.py; each square is one em.", fill=GREY, font=font(24))
+           "Drawn from tools/teng-chou/strokes.py; each square is one em.", fill=GREY, font=label_font(24))
 
     # -- part 1: the inventory, large
     y = 150
@@ -100,31 +94,31 @@ def sheet(out: Path):
         ox, oy = centred(path, cx + cell / 2, cy + (cell - 40) / 2, scale)
         draw_path(img, path, ox, oy, scale)
         colour = RED if st.novel else INK
-        d.text((cx + 20, cy + cell - 32), sid, fill=colour, font=font(22))
-        d.text((cx + 20, cy + cell - 6), st.name, fill=GREY, font=font(19))
+        d.text((cx + 20, cy + cell - 32), sid, fill=colour, font=label_font(22))
+        d.text((cx + 20, cy + cell - 6), st.name, fill=GREY, font=label_font(19))
     y += inv_rows * (cell + 70) + 40
 
     # -- part 2: each stroke across its range
-    d.text((40, y), "Each stroke across its permitted lengths and angles", fill=INK, font=font(32))
+    d.text((40, y), "Each stroke across its permitted lengths and angles", fill=INK, font=label_font(32))
     y += 50
     rs = 0.2
     for sid in ids:
         st = S.STROKES[sid]
         d.line([(40, y + row_h - 8), (W - 40, y + row_h - 8)], fill=RULE)
-        d.text((40, y + 80), sid, fill=RED if st.novel else INK, font=font(22))
+        d.text((40, y + 80), sid, fill=RED if st.novel else INK, font=label_font(22))
         x = 250
         for label, params in variants(st):
             path = S.stroke(sid, 0, 0, **params)
             ox, oy = centred(path, x + 90, y + row_h / 2 - 18, rs)
             draw_path(img, path, ox, oy, rs)
-            d.text((x + 10, y + row_h - 36), label, fill=GREY, font=font(16))
+            d.text((x + 10, y + row_h - 36), label, fill=GREY, font=label_font(16))
             x += 192
         y += row_h
 
     # -- part 3: the tests
     y += 30
     d.text((40, y), "Test set — made-up characters assembled by hand to test the strokes; "
-           "they are not characters of the script", fill=INK, font=font(30))
+           "they are not characters of the script", fill=INK, font=label_font(30))
     y += 56
     tests = T.TESTS
     big = 300
@@ -133,12 +127,12 @@ def sheet(out: Path):
         em_box(d, x, y, big)
         path = T.assemble(parts)
         draw_path(img, path, x, y + big, big / 1000)
-        d.text((x, y + big + 8), f"{name} · {T.count(parts)} strokes", fill=GREY, font=font(20))
+        d.text((x, y + big + 8), f"{name} · {T.count(parts)} strokes", fill=GREY, font=label_font(20))
     y += big + 70
     shapes = [T.assemble(parts) for _, parts in tests]
     order = random.Random(12)
     for px, lines in ((64, 1), (32, 2), (20, 3), (14, 3)):
-        d.text((40, y + px * 0.3), f"{px} px", fill=GREY, font=font(18))
+        d.text((40, y + px * 0.3), f"{px} px", fill=GREY, font=label_font(18))
         for _ in range(lines):
             x = 130
             while x + px < W - 40:

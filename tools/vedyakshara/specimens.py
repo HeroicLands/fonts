@@ -15,14 +15,14 @@ import argparse
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageChops, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / "tools"))
 import strokes as S  # noqa: E402
-from render import latin_font  # noqa: E402
+from render import label_font, latin_font  # noqa: E402
 
 PAPER = (243, 239, 228)
 INK = (28, 34, 40)
@@ -33,14 +33,6 @@ FAINT = (228, 220, 202)
 RED = (176, 48, 36)
 BLUE = (40, 90, 170)
 SS = 3
-LABEL_FONT = "/System/Library/Fonts/Supplemental/Arial Unicode.ttf"
-
-
-def font(size, path=LABEL_FONT):
-    try:
-        return ImageFont.truetype(str(path), size)
-    except OSError:
-        return ImageFont.load_default()
 
 
 def draw_path(img, path, ox, oy, scale, color=INK):
@@ -173,15 +165,15 @@ def sheet(out: Path):
     H = 260 + rows * (cell + 80) + 360 + 2 * 820 + 220 + 1400
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
-    d.text((40, 30), "Vedyakshara — layer 1: the reed strokes", fill=INK, font=font(46))
+    d.text((40, 30), "Vedyakshara — layer 1: the reed strokes", fill=INK, font=label_font(46))
     d.text((40, 94), f"Written left to right with a broad reed cut square, its edge held steep at {S.HAND.nib.angle:g}°, "
            f"upright. The headline, a level pull, is the heaviest stroke ({S.HEAD_W} units); a stem is "
-           f"{round(S._extent(S.HAND.nib, 90))}.", fill=GREY, font=font(22))
+           f"{round(S._extent(S.HAND.nib, 90))}.", fill=GREY, font=label_font(22))
     d.text((40, 126), "Drawn from tools/vedyakshara/strokes.py. Guides in the stroke cells: the line, the x-height "
            "(the headline's underside), and faint, the headline's top, the flag head and the hook foot. Grey: context.",
-           fill=GREY, font=font(22))
+           fill=GREY, font=label_font(22))
     d.text((40, 158), "The skeletons test how the strokes sit together. They are not signs of the script.",
-           fill=RED, font=font(22))
+           fill=RED, font=label_font(22))
 
     # -- part 1: every stroke large
     y = 210
@@ -201,12 +193,12 @@ def sheet(out: Path):
         if ctx:
             draw_path(img, S.outline(ctx), ox, oy, sc, color=GHOST)
         draw_path(img, S.outline(sh.tracks), ox, oy, sc)
-        d.text((cx + 12, cy + cell + 6), sid, fill=INK, font=font(22))
-        d.text((cx + 12, cy + cell + 34), f"{st.name} · {st.kind}", fill=GREY, font=font(18))
+        d.text((cx + 12, cy + cell + 6), sid, fill=INK, font=label_font(22))
+        d.text((cx + 12, cy + cell + 34), f"{st.name} · {st.kind}", fill=GREY, font=label_font(18))
     y += rows * (cell + 80) + 20
 
     # -- part 2: every stroke at 24 px, with its context in ink, as it will meet the eye
-    d.text((40, y), "Every stroke at 24 and 48 px to the em, after Liberation Mono at the same size", fill=INK, font=font(32))
+    d.text((40, y), "Every stroke at 24 and 48 px to the em, after Liberation Mono at the same size", fill=INK, font=label_font(32))
     y += 60
     for px in (24, 48):
         scale = px / 1000
@@ -226,7 +218,7 @@ def sheet(out: Path):
 
     # -- part 3: the skeletons at display size
     d.text((40, y), "Rough sign skeletons hanging from the headline — strokes set together; not signs of the script",
-           fill=INK, font=font(32))
+           fill=INK, font=label_font(32))
     y += 60
     sc = 0.36
     per_row = 4
@@ -238,7 +230,7 @@ def sheet(out: Path):
             tr = sign_tracks(sk)
             guides(d, x - 10, x + sk[1] * sc + 10, oy, sc)
             draw_path(img, S.outline(tr), x, oy, sc)
-            d.text((x, y + 520), sk[0], fill=GREY, font=font(18))
+            d.text((x, y + 520), sk[0], fill=GREY, font=label_font(18))
             x += 560
         y += 580
     # one skeleton over its own track
@@ -246,7 +238,7 @@ def sheet(out: Path):
     tr = sign_tracks(sk)
     sc2 = 0.7
     oy = y + 560
-    d.text((40, y), f"“{sk[0]}” over its own skeleton (red)", fill=INK, font=font(26))
+    d.text((40, y), f"“{sk[0]}” over its own skeleton (red)", fill=INK, font=label_font(26))
     guides(d, 50, 60 + sk[1] * sc2 + 20, oy, sc2)
     draw_path(img, S.outline(tr), 60, oy, sc2)
     skeleton(d, tr, 60, oy, sc2)
@@ -254,7 +246,7 @@ def sheet(out: Path):
 
     # -- part 4: words at text size beside Latin
     d.text((40, y), "The skeletons run on as words at 48 and 24 px, after a line of Liberation Mono at the same size; "
-           "faint rule: the shared x-height", fill=INK, font=font(32))
+           "faint rule: the shared x-height", fill=INK, font=label_font(32))
     y += 70
     latin = "the rope with the words strung beneath it"
     for px in (48, 24, 20):
@@ -273,7 +265,7 @@ def sheet(out: Path):
                 x += wd * scale + px * 0.35
                 k += 1
             y += px * 1.8
-        d.text((40, y), f"{px} px", fill=GREY, font=font(18))
+        d.text((40, y), f"{px} px", fill=GREY, font=label_font(18))
         y += 40
 
     img = img.crop((0, 0, W, int(y + 30)))

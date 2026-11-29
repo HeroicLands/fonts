@@ -18,7 +18,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageChops, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
@@ -26,7 +26,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / "tools"))
 import strokes as S  # noqa: E402
 from codes import Written  # noqa: E402
-from render import Renderer, latin_font  # noqa: E402
+from render import Renderer, label_font, latin_font  # noqa: E402
 
 PAPER = (247, 243, 235)
 INK = (28, 24, 20)
@@ -37,15 +37,7 @@ FAINT = (230, 222, 206)
 RED = (176, 48, 36)
 BLUE = (40, 90, 170)
 SS = 3
-LABEL_FONT = "/System/Library/Fonts/Supplemental/Arial Unicode.ttf"
 CARVED_FONT = ROOT / "fonts/PirzathCarved-Regular.ttf"
-
-
-def font(size, path=LABEL_FONT):
-    try:
-        return ImageFont.truetype(str(path), size)
-    except OSError:
-        return ImageFont.load_default()
 
 
 def draw_path(img, path, ox, oy, scale, color=INK):
@@ -154,7 +146,7 @@ WORN = [
      [("roof", 0, 0, dict(heel=1))], 0.55 * B),
     ("Λ with a pole worn to Λ with a heel", [("tent", 0, 0, {}), ("stem", 0.27 * W + 22, 0, dict(top=0.42 * B))],
      [("tent", 0, 0, dict(heel=1))], W + S.HEEL),
-    ("◇ worn to the round", [("point", 0, 0, dict(w=0.3 * B, side=-1, at=0.5)), ("point", 0.3 * B - 2 * S.IN * S.HALF_W, 0,
+    ("A diamond worn to the round", [("point", 0, 0, dict(w=0.3 * B, side=-1, at=0.5)), ("point", 0.3 * B - 2 * S.IN * S.HALF_W, 0,
                                                                               dict(w=0.3 * B, at=0.5))],
      [("round", 0, 0, dict(w=0.5 * B, h=0.62 * B))], 0.5 * B),
     ("X worn to a fall crossed high by a full back cut", [("cross", 0, 0, {})],
@@ -243,17 +235,17 @@ def sheet(out: Path):
     run = 0.45 * S.BODY - 2 * S.IN * S.HALF_W  # the default cut's track, across and down
     drop = S.BODY - 2 * S.HALF_H
     fall, back = S.heading(run, -drop), S.heading(-run, -drop)
-    d.text((40, 30), "Pirzath Hand — layer 1: the strokes", fill=INK, font=font(46))
+    d.text((40, 30), "Pirzath Hand — layer 1: the strokes", fill=INK, font=label_font(46))
     d.text((40, 94), f"Written left to right with a blunt squared tool, chalk or a carpenter's pencil, {pen.width:g} by "
            f"{pen.thin:g} units, held at {pen.angle:g}°, upright. Across the stroke, a forward fall (\\) is "
            f"{round(S.extent(fall))} units, a stem {round(S.extent(S.heading(0, -1)))}, a back fall (/) "
            f"{round(S.extent(back))}, a level stroke {round(S.extent(0))} and a stroke at the tool's angle "
-           f"{round(S.extent(pen.angle))}.", fill=GREY, font=font(22))
+           f"{round(S.extent(pen.angle))}.", fill=GREY, font=label_font(22))
     d.text((40, 126), f"The body stands at Latin's cap height, {S.BODY:g} units; a vowel at {S.VOWEL:g}. Drawn from "
            "tools/pirzath-hand/strokes.py. Guides: the line and the body, and faint, the vowel height, the ascender and "
-           "the descender. Grey: context.", fill=GREY, font=font(22))
+           "the descender. Grey: context.", fill=GREY, font=label_font(22))
     d.text((40, 158), "The skeletons test how the strokes sit together. They are not letters of the script.",
-           fill=RED, font=font(22))
+           fill=RED, font=label_font(22))
 
     # -- part 1: every stroke large
     y = 210
@@ -273,13 +265,13 @@ def sheet(out: Path):
         if ctx:
             draw_path(img, S.outline(ctx), ox, oy, sc, color=GHOST)
         draw_path(img, S.outline(sh.tracks), ox, oy, sc)
-        d.text((cx + 12, cy + cell + 6), sid, fill=INK, font=font(22))
-        d.text((cx + 12, cy + cell + 34), f"{st.name} · {st.kind}", fill=GREY, font=font(18))
+        d.text((cx + 12, cy + cell + 6), sid, fill=INK, font=label_font(22))
+        d.text((cx + 12, cy + cell + 34), f"{st.name} · {st.kind}", fill=GREY, font=label_font(18))
     y += rows * (cell + 80) + 20
 
     # -- part 2: every stroke at 24 and 48 px, after xhn
     d.text((40, y), "Every stroke at 24 and 48 px to the em, after Liberation Mono's “xhn” at the same size",
-           fill=INK, font=font(32))
+           fill=INK, font=label_font(32))
     y += 60
     for px in (24, 48):
         scale = px / 1000
@@ -299,7 +291,7 @@ def sheet(out: Path):
 
     # -- part 3: the skeletons at display size
     d.text((40, y), "Rough skeletons built from the strokes — tests of how they sit together; not letters",
-           fill=INK, font=font(32))
+           fill=INK, font=label_font(32))
     y += 60
     sc = 0.42
     x = 60
@@ -313,11 +305,11 @@ def sheet(out: Path):
         guides(d, x - 6, x + wpx + 6, oy, sc)
         draw_path(img, S.outline(tracks_of(sk)), x, oy, sc)
         lab = sk[0]
-        d.text((x, oy + 100), lab, fill=GREY, font=font(18))
-        x += max(wpx, d.textlength(lab, font=font(18))) + 60
+        d.text((x, oy + 100), lab, fill=GREY, font=label_font(18))
+        x += max(wpx, d.textlength(lab, font=label_font(18))) + 60
     y += 560
     d.text((40, y), "Worn forms: a carved frame as the hand first wrote it (grey), and the settled form thousands of "
-           "years of daily writing leave — tests of economy; not letters", fill=INK, font=font(32))
+           "years of daily writing leave — tests of economy; not letters", fill=INK, font=label_font(32))
     y += 60
     sc4 = 0.3
     x = 60
@@ -335,13 +327,13 @@ def sheet(out: Path):
         draw_path(img, S.outline(old_tr), x - lo * sc4, oy, sc4, color=GHOST)
         x2 = x + (hi - lo) * sc4 + 40
         draw_path(img, S.outline(new_tr), x2, oy, sc4)
-        d.text((x, oy + 40), label, fill=GREY, font=font(18))
-        x += max(cell_w, d.textlength(label, font=font(18)) + 20) + 50
+        d.text((x, oy + 40), label, fill=GREY, font=label_font(18))
+        x += max(cell_w, d.textlength(label, font=label_font(18)) + 20) + 50
     y = oy + 110
 
     # numerals: the tally test, 0 to 15
     d.text((40, y), "The tally test: a short stem with up to four full-size strokes, 0 to 15, places only — "
-           "a test of the strokes; not the numerals", fill=INK, font=font(32))
+           "a test of the strokes; not the numerals", fill=INK, font=label_font(32))
     y += 50
     for px, gap in ((300, 10), (48, 6), (24, 4)):
         scale = px / 1000
@@ -352,13 +344,13 @@ def sheet(out: Path):
             tr, wd = numeral_tracks(v)
             draw_path(img, S.outline(tr), x, oy, scale)
             if px > 100:
-                d.text((x + 0.25 * B * scale, oy + 16), str(v), fill=GREY, font=font(18))
+                d.text((x + 0.25 * B * scale, oy + 16), str(v), fill=GREY, font=label_font(18))
             x += wd * scale + gap
         y = oy + (60 if px > 100 else 30)
     y += 20
     tr = tracks_of(SKELETONS[OVER])
     sc2 = 0.7
-    d.text((40, y), f"“{SKELETONS[OVER][0]}” over its own track (red)", fill=INK, font=font(26))
+    d.text((40, y), f"“{SKELETONS[OVER][0]}” over its own track (red)", fill=INK, font=label_font(26))
     oy = y + 60 + S.ASC * sc2
     guides(d, 50, 80 + SKELETONS[OVER][1] * sc2, oy, sc2)
     draw_path(img, S.outline(tr), 60, oy, sc2)
@@ -367,7 +359,7 @@ def sheet(out: Path):
 
     # -- part 4: the tool at four angles
     d.text((40, y), "The same skeletons written with the tool at four angles; the sheet's tool is at "
-           f"{pen.angle:g}°", fill=INK, font=font(32))
+           f"{pen.angle:g}°", fill=INK, font=label_font(32))
     y += 50
     sc3 = 0.18
     oy = y + 230
@@ -376,13 +368,13 @@ def sheet(out: Path):
         style = S.Style(f"{ang:g}", S.Pen(pen.width, pen.thin, ang, pen.flex, pen.square), S.HAND.slant)
         tr, wd = word([0, 1, 2, 3], gap=0)
         draw_path(img, S.outline(tr, style), x, oy, sc3)
-        d.text((x, oy + 70), f"{ang:g}°", fill=GREY, font=font(20))
+        d.text((x, oy + 70), f"{ang:g}°", fill=GREY, font=label_font(20))
         x += wd * sc3 + 60
     y = oy + 120
 
     # -- part 5: beside a mixed-case Latin sentence and Pirzath Carved, at one font size
     d.text((40, y), "Worn forms run on beside Liberation Mono in a mixed-case sentence and beside Pirzath Carved, all "
-           "three at one font size; faint rules: Latin's x-height and cap height", fill=INK, font=font(32))
+           "three at one font size; faint rules: Latin's x-height and cap height", fill=INK, font=label_font(32))
     y += 70
     latin = "Gaz Guruz, Tanv-guráz."
     for px in (96, 48, 24):
@@ -409,7 +401,7 @@ def sheet(out: Path):
                 x += wd * scale + px * WORD
                 k += 1
             y += px * 1.5
-        d.text((40, y - 4), f"{px} px", fill=GREY, font=font(18))
+        d.text((40, y - 4), f"{px} px", fill=GREY, font=label_font(18))
         y += 40
 
     img = img.crop((0, 0, WIDTH, int(y + 30)))

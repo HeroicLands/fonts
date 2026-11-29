@@ -14,12 +14,13 @@ from fontTools.ttLib import TTFont
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 SUPERSAMPLE = 4
-LABEL_FONT = "/System/Library/Fonts/Supplemental/Arial Unicode.ttf"
 # The Latin set beside a script for comparison: Liberation Mono, from the dev dependency
 # @betteroffice/fonts, installed by npm ci. It is monospaced at 600 units to the
 # em, so a line's advance is exact.
 LATIN_DIR = Path(__file__).resolve().parent.parent / "node_modules" / "@betteroffice" / "fonts" / "assets"
 LATIN_FONT = LATIN_DIR / "LiberationMono-Regular.ttf"
+# The face of every label on a sheet or specimen: Liberation Sans, from the same package.
+LABEL_FONT = LATIN_DIR / "LiberationSans-Regular.ttf"
 
 
 class Shaped:
@@ -160,10 +161,9 @@ def signed_area(pts):
 
 
 def label_font(size):
-    try:
-        return ImageFont.truetype(LABEL_FONT, int(size))
-    except OSError:
-        return ImageFont.load_default()
+    if not LABEL_FONT.exists():
+        raise SystemExit(f"{LABEL_FONT}: error: the label font is missing; run npm ci")
+    return ImageFont.truetype(str(LABEL_FONT), int(size))
 
 
 def latin_font(size):

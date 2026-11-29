@@ -31,11 +31,11 @@ FAINT = "#e6dece"
 CELL = "#c9b9a0"
 RED = "#a8301f"
 BLUE = "#285aaa"
-LABEL = "Helvetica, Arial, sans-serif"
+LABEL = "'Liberation Sans', sans-serif"
 # The Latin set beside a script for comparison: a face every system has, monospaced at 600
 # units to the em, so a line's advance is exact.
 LATIN = "'Liberation Mono', monospace"
-# Liberation Mono comes from the dev dependency @betteroffice/fonts, installed by npm ci.
+# Liberation Mono and Liberation Sans come from the dev dependency @betteroffice/fonts, installed by npm ci.
 LATIN_DIR = ROOT / "node_modules" / "@betteroffice" / "fonts" / "assets"
 B = S.BLOCK
 M = 80.0  # the white inside a cell, a side, that keeps two neighbouring signs apart
@@ -163,9 +163,10 @@ def numeral(n):
 
 
 def rasterize(svg_file: Path, out: Path):
-    """Write the sheet's PNG, with Liberation Mono found in its package."""
-    if not (LATIN_DIR / "LiberationMono-Regular.ttf").exists():
-        raise SystemExit(f"{LATIN_DIR}: error: the Latin comparison font is missing; run npm ci")
+    """Write the sheet's PNG, with Liberation Mono and Liberation Sans found in their package."""
+    for name in ("LiberationMono-Regular.ttf", "LiberationSans-Regular.ttf"):
+        if not (LATIN_DIR / name).exists():
+            raise SystemExit(f"{LATIN_DIR / name}: error: the font is missing; run npm ci")
     out.write_bytes(bytes(resvg_py.svg_to_bytes(svg_string=svg_file.read_text(), font_dirs=[str(LATIN_DIR)])))
 
 

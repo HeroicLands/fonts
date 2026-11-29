@@ -23,7 +23,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / "tools"))
 import sketches as K  # noqa: E402
 import strokes as S  # noqa: E402
-from render import latin_font  # noqa: E402
+from render import label_font, latin_font  # noqa: E402
 
 PAPER = (243, 239, 228)
 INK = (28, 34, 40)
@@ -34,16 +34,8 @@ GREEN = (40, 130, 80)
 BLUE = (40, 90, 170)
 RED = (176, 48, 36)
 SS = 3
-LABEL_FONT = "/System/Library/Fonts/Supplemental/Arial Unicode.ttf"
 SEMARON_FONT = ROOT / "fonts/SemaronKuriale-Regular.ttf"
 SEMARON_ORDER = "a b d e f g h i j k l m n o p r s t u v w y z".split()
-
-
-def font(size, path=LABEL_FONT):
-    try:
-        return ImageFont.truetype(str(path), size)
-    except OSError:
-        return ImageFont.load_default()
 
 
 def semaron(text):
@@ -131,15 +123,15 @@ def sheet(out: Path):
     H = 400 + inv_rows * (cell + 80) + 120 + len(ids) * row_h + 3000 + 2400
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
-    d.text((40, 30), "Helónika Book — layer 1: the pen strokes", fill=INK, font=font(46))
+    d.text((40, 30), "Helónika Book — layer 1: the pen strokes", fill=INK, font=label_font(46))
     d.text((40, 94), "Written left to right, upright, with a broad reed cut square and held nearly flat, edge at 10°: "
            "heavy uprights, hairline crossbars, about 3 : 1. Weight follows direction, never pressure.",
-           fill=GREY, font=font(22))
+           fill=GREY, font=label_font(22))
     d.text((40, 126), "Drawn from tools/helonika/strokes.py at the face's own size. Guides, in the stroke cells: the line, "
            "the body (513), the ascender (600, rose), the cap height (730) and the descender (−190), faint.",
-           fill=GREY, font=font(22))
+           fill=GREY, font=label_font(22))
     d.text((40, 158), "Green dot: where the pen enters. Blue dot: where it leaves. Skeletons are rough, to judge the hand; "
-           "tests are strokes set together, not letters of the script.", fill=RED, font=font(22))
+           "tests are strokes set together, not letters of the script.", fill=RED, font=label_font(22))
 
     # -- part 1: the inventory, large
     y = 220
@@ -164,18 +156,18 @@ def sheet(out: Path):
         draw_path(img, S.outline(sh.tracks), ox, oy, sc)
         dot(d, ox + sh.entry[0] * sc, oy - sh.entry[1] * sc, GREEN, 5)
         dot(d, ox + sh.exit[0] * sc, oy - sh.exit[1] * sc, BLUE, 4)
-        d.text((cx + 12, cy + cell + 6), sid, fill=INK, font=font(22))
-        d.text((cx + 12, cy + cell + 34), f"{st.name} · {st.kind}", fill=GREY, font=font(18))
+        d.text((cx + 12, cy + cell + 6), sid, fill=INK, font=label_font(22))
+        d.text((cx + 12, cy + cell + 34), f"{st.name} · {st.kind}", fill=GREY, font=label_font(18))
     y += inv_rows * (cell + 80) + 30
 
     # -- part 2: each stroke across its ranges
-    d.text((40, y), "Each stroke across its permitted ranges", fill=INK, font=font(32))
+    d.text((40, y), "Each stroke across its permitted ranges", fill=INK, font=label_font(32))
     y += 56
     sc = 0.2
     for sid in ids:
         st = S.STROKES[sid]
         d.line([(40, y + row_h - 6), (W - 40, y + row_h - 6)], fill=RULE)
-        d.text((40, y + 80), sid, fill=INK, font=font(22))
+        d.text((40, y + 80), sid, fill=INK, font=label_font(22))
         x = 230
         for label, params in variants(st):
             sh = S.shape(sid, 0, 0, **params)
@@ -183,13 +175,13 @@ def sheet(out: Path):
             ox = x + 95 - (lo + hi) / 2 * sc
             oy = y + row_h * 0.72
             draw_path(img, S.outline(sh.tracks), ox, oy, sc)
-            d.text((x + 6, y + row_h - 30), label, fill=GREY, font=font(16))
+            d.text((x + 6, y + row_h - 30), label, fill=GREY, font=label_font(16))
             x += 196
         y += row_h
 
     # -- part 3: every stroke at 24 px
     y += 30
-    d.text((40, y), "Every stroke at 24 px to the em, in inventory order", fill=INK, font=font(32))
+    d.text((40, y), "Every stroke at 24 px to the em, in inventory order", fill=INK, font=label_font(32))
     y += 60
     px = 24
     sc = px / 1000
@@ -205,7 +197,7 @@ def sheet(out: Path):
     # -- part 4: skeletons and tests at display size
     y += 20
     d.text((40, y), "Rough skeletons of the six letters that echo Greek: o, th, ō, p, d, l, and the raised dot",
-           fill=INK, font=font(32))
+           fill=INK, font=label_font(32))
     y += 60
     for row, sc in ((K.CAPITALS, 0.42), (K.MINUSCULES + ["·"], 0.42)):
         oy = y + 400
@@ -216,11 +208,11 @@ def sheet(out: Path):
             lo, hi = bounds_x(trs)
             ox = x + S.BEARING * sc - lo * sc
             draw_path(img, S.outline(trs), ox, oy, sc)
-            d.text((x + 10, oy + 100), name, fill=GREY, font=font(20))
+            d.text((x + 10, oy + 100), name, fill=GREY, font=label_font(20))
             x += (hi - lo + 2 * S.BEARING) * sc + 60
         y += 520
 
-    d.text((40, y), "Tests — strokes set together; not letters of the script", fill=INK, font=font(32))
+    d.text((40, y), "Tests — strokes set together; not letters of the script", fill=INK, font=label_font(32))
     y += 60
     sc = 0.36
     oy = y + 300
@@ -231,12 +223,12 @@ def sheet(out: Path):
         lo, hi = bounds_x(trs)
         ox = x - lo * sc
         draw_path(img, S.outline(trs), ox, oy, sc)
-        d.text((x, oy + 90), name, fill=GREY, font=font(16))
+        d.text((x, oy + 90), name, fill=GREY, font=label_font(16))
         x += max((hi - lo) * sc, 170) + 100
     y += 420
 
     # -- part 5: body sizes
-    d.text((40, y), "The skeletons run on as lines at 48, 24 and 18 px to the em", fill=INK, font=font(32))
+    d.text((40, y), "The skeletons run on as lines at 48, 24 and 18 px to the em", fill=INK, font=label_font(32))
     y += 60
     lines = [
         ["O", "TH", "Ō", " ", "P", "D", "L", "·", " ", "th", "o", "d", " ", "p", "ō", "l", " ", "l", "o", "p", "·"],
@@ -246,7 +238,7 @@ def sheet(out: Path):
     runs = [K.setting(line) for line in lines]
     for px in (48, 24, 18):
         sc = px / 1000
-        d.text((40, y), f"{px} px", fill=GREY, font=font(18))
+        d.text((40, y), f"{px} px", fill=GREY, font=label_font(18))
         for k in range(2):
             oy = y + px + 6
             x = 120
@@ -262,7 +254,7 @@ def sheet(out: Path):
     # -- part 6: beside Semaron Kuriale and Latin
     y += 20
     d.text((40, y), "One x-height: Helónika, Semaron Kuriale and Latin (Liberation Mono) at the same size, on one line",
-           fill=INK, font=font(32))
+           fill=INK, font=label_font(32))
     y += 60
     words = ["o", "d", "o", "l", " ", "p", "o", "th", "o", "l", " ", "ō", "p", "o", "d", "·"]
     for px in (120, 24):
@@ -276,17 +268,17 @@ def sheet(out: Path):
         run_line(img, placed, x, oy, sc)
         x += adv * sc + 60 * px / 120
         for word in ("selan", "vyra", "tolde"):
-            d.text((x, oy), semaron(word), fill=INK, font=font(px, SEMARON_FONT), anchor="ls")
-            x += d.textlength(semaron(word), font=font(px, SEMARON_FONT)) + S.SPACE * sc
+            d.text((x, oy), semaron(word), fill=INK, font=ImageFont.truetype(str(SEMARON_FONT), px), anchor="ls")
+            x += d.textlength(semaron(word), font=ImageFont.truetype(str(SEMARON_FONT), px)) + S.SPACE * sc
         x += 60 * px / 120
         d.text((x, oy), "the book hand", fill=INK, font=latin_font(px), anchor="ls")
         y += int(px * 1.3) + 30
     d.text((40, y), "Helónika skeletons, then Semaron Kuriale, then Latin. The rose rules are the line and 0.5135 em.",
-           fill=GREY, font=font(18))
+           fill=GREY, font=label_font(18))
     y += 60
 
     # -- part 7: the skeleton under the ink
-    d.text((40, y), "The minuscule d and th and the capital Ō over their own centrelines (red)", fill=INK, font=font(32))
+    d.text((40, y), "The minuscule d and th and the capital Ō over their own centrelines (red)", fill=INK, font=label_font(32))
     y += 50
     sc = 0.6
     oy = y + 480
