@@ -33,14 +33,14 @@ jobs:
         runs-on: light
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-            - uses: HeroicLands/.github/actions/githooks@37b1fa7cb6eb63fe6e54531e66a4d0ca61094442 # main
+            - uses: HeroicLands/.github/actions/githooks@e6ae1e7736d7e5857b15d3442b05b2312d0a18f9 # main
 
     todos:
         name: No TODO or FIXME markers
         runs-on: light
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-            - uses: HeroicLands/.github/actions/todos@37b1fa7cb6eb63fe6e54531e66a4d0ca61094442 # main
+            - uses: HeroicLands/.github/actions/todos@e6ae1e7736d7e5857b15d3442b05b2312d0a18f9 # main
               with:
                   paths: tools
                   extensions: .py
