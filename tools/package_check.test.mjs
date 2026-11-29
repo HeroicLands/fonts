@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { findings } from "./package_check.mjs";
+import { findings, packedPaths } from "./package_check.mjs";
 
 const css = readFileSync(new URL("../fonts.css", import.meta.url), "utf8");
 const manifest = JSON.parse(readFileSync(new URL("../fonts.json", import.meta.url), "utf8"));
@@ -38,4 +38,23 @@ test("a packed file that is not a font, a chart or the manifest is a finding", (
         exports: {},
     });
     assert.ok(messages.some((message) => message.includes("outside the font package")));
+});
+
+test("an array report yields its packed paths", () => {
+    assert.deepEqual(packedPaths([{ files: [{ path: "LICENSE" }, { path: "README.md" }] }]), [
+        "LICENSE",
+        "README.md",
+    ]);
+});
+
+test("a report keyed by package name yields its packed paths", () => {
+    assert.deepEqual(packedPaths({ "@heroiclands/fonts": { files: [{ path: "LICENSE" }] } }), [
+        "LICENSE",
+    ]);
+});
+
+test("an empty report yields no paths instead of throwing", () => {
+    for (const report of [[], {}, null, undefined, "x", [{}], { a: {} }]) {
+        assert.equal(packedPaths(report), undefined);
+    }
 });

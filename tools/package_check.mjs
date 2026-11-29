@@ -121,15 +121,49 @@ export function findings({ packed, files, css, fontFiles, manifest, exports = {}
     return found;
 }
 
+/**
+ * The packed file paths in the output of `npm pack --dry-run --json`.
+ *
+ * npm prints either an array with one entry per package or an object keyed by package
+ * name; both shapes are read.
+ *
+ * @param {unknown} report - The parsed JSON output.
+ * @returns {string[]|undefined} Every packed path, or undefined when the report holds no
+ *   package with a file list.
+ */
+export function packedPaths(report) {
+    const entries =
+        Array.isArray(report) ? report
+        : report && typeof report === "object" ? Object.values(report)
+        : [];
+    const entry = entries.find((item) => item && Array.isArray(item.files));
+    return entry ? entry.files.map((file) => file.path) : undefined;
+}
+
 function main() {
     const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
-    const report = JSON.parse(
-        execFileSync("npm", ["pack", "--dry-run", "--json"], {
-            cwd: ROOT,
-            encoding: "utf8",
-            stdio: ["ignore", "pipe", "ignore"],
-        }),
-    );
+    let report;
+    try {
+        report = JSON.parse(
+            execFileSync("npm", ["pack", "--dry-run", "--json"], {
+                cwd: ROOT,
+                encoding: "utf8",
+                stdio: ["ignore", "pipe", "ignore"],
+            }),
+        );
+    } catch (error) {
+        console.error(
+            `package.json:1:1: error: \`npm pack --dry-run --json\` failed: ${error.message}`,
+        );
+        process.exit(1);
+    }
+    const packed = packedPaths(report);
+    if (!packed) {
+        console.error(
+            "package.json:1:1: error: `npm pack --dry-run --json` reported no package files",
+        );
+        process.exit(1);
+    }
     let css;
     try {
         css = readFileSync(join(ROOT, "fonts.css"), "utf8");
@@ -145,14 +179,14 @@ function main() {
     const result = findings({
         manifest,
         exports: pkg.exports,
-        packed: report[0].files.map((file) => file.path),
+        packed,
         files: pkg.files,
         css,
         fontFiles: readdirSync(join(ROOT, "fonts")).filter((name) => /\.(woff2|ttf)$/.test(name)),
     });
     for (const message of result) console.error(`${message}`);
     if (result.length) process.exit(1);
-    console.log(`package ok: ${report[0].files.length} files`);
+    console.log(`package ok: ${packed.length} files`);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
