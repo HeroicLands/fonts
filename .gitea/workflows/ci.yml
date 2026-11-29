@@ -15,17 +15,29 @@ on:
 permissions:
     contents: read
 
+# A new push to a pull request cancels that pull request's older run; a run on
+# main always completes.
+concurrency:
+    group: ${{ github.repository }}-${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# Runner labels: `light` serves the seconds-long jobs that need only git and
+# Node, so they never wait behind a long build. `ubuntu-latest` serves the
+# package job's host tooling. `lint` serves the font build: it has the 60-minute
+# limit, Python 3.13 and the image tools the build needs, and it leaves the
+# single-slot `build` label to the content compiles that need its memory limits.
+
 jobs:
     githooks:
         name: Canonical git hooks
-        runs-on: ubuntu-latest
+        runs-on: light
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
             - uses: HeroicLands/.github/actions/githooks@37b1fa7cb6eb63fe6e54531e66a4d0ca61094442 # main
 
     todos:
         name: No TODO or FIXME markers
-        runs-on: ubuntu-latest
+        runs-on: light
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
             - uses: HeroicLands/.github/actions/todos@37b1fa7cb6eb63fe6e54531e66a4d0ca61094442 # main
@@ -53,8 +65,8 @@ jobs:
     fonts:
         name: Fonts build and pass the font check
         if: ${{ !cancelled() }}
-        # The build runner's 60-minute limit; the general runner's 30 is too short under load.
-        runs-on: build
+        # The lint runner's 60-minute limit; the general runner's 30 is too short under load.
+        runs-on: lint
         steps:
             - name: Require a ready pull request
               id: ready
