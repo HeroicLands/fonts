@@ -71,10 +71,14 @@ def compare(root):
                     print(f"{path}: image dimensions or mode differ")
                     failed = True
                     continue
-                diff = ImageChops.difference(baseline, image)
-                if diff.getbbox() is not None:
+                diff = ImageChops.difference(baseline.convert("RGBA"), image.convert("RGBA"))
+                bands = diff.split()
+                if any(band.getbbox() is not None for band in bands):
                     target = root / f"diff-{label}-{path.stem}.png"
-                    diff.save(target)
+                    visible = bands[0]
+                    for band in bands[1:]:
+                        visible = ImageChops.lighter(visible, band)
+                    visible.save(target)
                     print(f"{path}: pixels differ; saved {target}")
                     failed = True
     if failed:
