@@ -6,7 +6,7 @@ Tantsou (human) logographic script, written in columns, top to bottom.
 
 ## The letters
 
-A sample: the first 40 of the font's 218 characters and the first 16 of its 87 syllables, each under its reading; the [chart](../charts/teng-chou.md) has them all.
+A sample: the first 40 of the font's 285 characters and the first 16 of its 87 syllables, each under its reading; the [chart](../charts/teng-chou.md) has them all.
 
 ![The letters of Teng Chou](pages/hl-teng-chou-letters.png)
 
