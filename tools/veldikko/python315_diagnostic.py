@@ -42,33 +42,40 @@ def snapshot():
     return state
 
 
+def record_registry(out, filename, failure=False):
+    try:
+        evidence = {
+            "initialized": getattr(Image, "_initialized", None),
+            "sys_path": sys.path,
+            "loaded_pil_modules": sorted(name for name in sys.modules if name == "PIL" or name.startswith("PIL.")),
+            "extension": dict(Image.EXTENSION),
+            "save": sorted(Image.SAVE),
+            "open": sorted(Image.OPEN),
+            "id": list(Image.ID),
+        }
+        if failure:
+            evidence["traceback"] = traceback.format_exc()
+        (out / filename).write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
+    except Exception as evidence_error:
+        print(f"Could not record renderer state: {evidence_error}", file=sys.stderr)
+
+
 def render(out):
     out.mkdir(parents=True, exist_ok=True)
     before = snapshot()
     (out / "state-before.json").write_text(json.dumps(before, indent=2) + "\n", encoding="utf-8")
+    record_registry(out, "render-before-state.json")
     for index in range(3):
         try:
             specimens.sheet(out / f"sheet-{index + 1}.png")
         except Exception:
-            try:
-                evidence = {
-                    "initialized": Image._initialized,
-                    "sys_path": sys.path,
-                    "loaded_pil_modules": sorted(name for name in sys.modules if name == "PIL" or name.startswith("PIL.")),
-                    "extension": dict(Image.EXTENSION),
-                    "save": sorted(Image.SAVE),
-                    "open": sorted(Image.OPEN),
-                    "id": list(Image.ID),
-                    "traceback": traceback.format_exc(),
-                }
-                (out / "render-failure-state.json").write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
-            except Exception as evidence_error:
-                print(f"Could not record render failure state: {evidence_error}", file=sys.stderr)
+            record_registry(out, "render-failure-state.json", failure=True)
             raise
         after = snapshot()
         (out / f"state-after-{index + 1}.json").write_text(json.dumps(after, indent=2) + "\n", encoding="utf-8")
         if after != before:
             raise AssertionError(f"unit or assembly state changed after sheet {index + 1}")
+    record_registry(out, "render-after-state.json")
 
 
 def compare(root):
