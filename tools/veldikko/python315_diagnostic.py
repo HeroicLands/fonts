@@ -88,8 +88,8 @@ def compare(root):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("operation", choices=("render", "compare"))
-    parser.add_argument("output", type=Path)
+    parser.add_argument("operation", choices=("render", "compare"), help="render repeated sheets or compare the recorded sheets")
+    parser.add_argument("output", type=Path, help="evidence directory for the selected operation")
     args = parser.parse_args()
     if args.operation == "render":
         render(args.output)

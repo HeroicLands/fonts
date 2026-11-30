@@ -42,9 +42,19 @@ jobs:
                       cat "$dir/render.log"
                       exit "$code"
                   fi
+            - name: Verify the Python 3.15.0 release archive
+              id: archive3150
+              if: ${{ !cancelled() }}
+              run: |
+                  dir="$RUNNER_TEMP/veldikko-python315/python3150"
+                  archive="$RUNNER_TEMP/python-3.15.0.tar.gz"
+                  curl --fail --silent --show-error --location --max-time 300 -o "$archive" 'https://github.com/actions/python-versions/releases/download/3.15.0-38076878863/python-3.15.0-linux-24.04-x64.tar.gz'
+                  printf '%s  %s\n' '29cfca35b6fea4cd098c57fadf982d4c6a784b924fa102c6e16c6f94e27769c9' "$archive" | sha256sum -c -
+                  sha256sum "$archive" > "$dir/release-archive-sha256.txt"
+                  printf '%s\n' 'The verified release archive is checked independently of setup-python; it does not attest the cached installation.' > "$dir/archive-provenance.txt"
             - name: Set up Python 3.15.0
               id: python3150
-              if: ${{ !cancelled() }}
+              if: ${{ !cancelled() && steps.archive3150.outcome == 'success' }}
               uses: https://github.com/actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548 # v6.1.0
               with:
                   python-version: "3.15.0"
@@ -57,6 +67,8 @@ jobs:
               run: |
                   dir="$RUNNER_TEMP/veldikko-python315/python3150"
                   "$PYTHON" -VV > "$dir/python-version.txt"
+                  readlink -f "$PYTHON" > "$dir/runtime-path.txt"
+                  sha256sum "$PYTHON" > "$dir/runtime-sha256.txt"
                   "$PYTHON" -m venv "$dir/venv"
                   python="$dir/venv/bin/python"
                   trap '"$python" -m pip freeze > "$dir/python-packages.txt"' EXIT
@@ -69,9 +81,19 @@ jobs:
                       cat "$dir/render.log"
                       exit "$code"
                   fi
+            - name: Verify the Python 3.15.2 release archive
+              id: archive3152
+              if: ${{ !cancelled() }}
+              run: |
+                  dir="$RUNNER_TEMP/veldikko-python315/python3152"
+                  archive="$RUNNER_TEMP/python-3.15.2.tar.gz"
+                  curl --fail --silent --show-error --location --max-time 300 -o "$archive" 'https://github.com/actions/python-versions/releases/download/3.15.2-40340363276/python-3.15.2-linux-24.04-x64.tar.gz'
+                  printf '%s  %s\n' 'a945ca657bf4efeac7483c0c82381448d3b651a8d0e49be421c71fd53085cd01' "$archive" | sha256sum -c -
+                  sha256sum "$archive" > "$dir/release-archive-sha256.txt"
+                  printf '%s\n' 'The verified release archive is checked independently of setup-python; it does not attest the cached installation.' > "$dir/archive-provenance.txt"
             - name: Set up Python 3.15.2
               id: python3152
-              if: ${{ !cancelled() }}
+              if: ${{ !cancelled() && steps.archive3152.outcome == 'success' }}
               uses: https://github.com/actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548 # v6.1.0
               with:
                   python-version: "3.15.2"
@@ -84,6 +106,8 @@ jobs:
               run: |
                   dir="$RUNNER_TEMP/veldikko-python315/python3152"
                   "$PYTHON" -VV > "$dir/python-version.txt"
+                  readlink -f "$PYTHON" > "$dir/runtime-path.txt"
+                  sha256sum "$PYTHON" > "$dir/runtime-sha256.txt"
                   "$PYTHON" -m venv "$dir/venv"
                   python="$dir/venv/bin/python"
                   trap '"$python" -m pip freeze > "$dir/python-packages.txt"' EXIT
@@ -96,6 +120,21 @@ jobs:
                       cat "$dir/render.log"
                       exit "$code"
                   fi
+            - name: Compare Python dependency versions
+              if: ${{ !cancelled() }}
+              run: |
+                  dir="$RUNNER_TEMP/veldikko-python315"
+                  result=0
+                  for version in python3150 python3152; do
+                      if diff -u "$dir/python313/python-packages.txt" "$dir/$version/python-packages.txt" > "$dir/$version/dependency-diff.txt"; then
+                          echo "$version dependencies match the control"
+                      else
+                          code=$?
+                          cat "$dir/$version/dependency-diff.txt"
+                          result="$code"
+                      fi
+                  done
+                  exit "$result"
             - name: Compare all rendered sheets
               if: ${{ !cancelled() }}
               run: |

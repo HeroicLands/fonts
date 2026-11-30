@@ -68,7 +68,7 @@ Every character of every face has a code, a short name: a letter its name (`PARG
 
 ## Python specimen diagnostic
 
-The manually dispatched `Python 3.15 specimen diagnostic` workflow compares repeated Veldikko stroke sheets on Python 3.13, 3.15.0 and 3.15.2. It retains the sheets, pixel differences, unit state and Python environments as a CI artifact. Dispatch the workflow from Gitea Actions on the branch to investigate. Ordinary font builds use Python 3.13.
+The manually dispatched `Python 3.15 specimen diagnostic` workflow compares repeated Veldikko stroke sheets on Python 3.13, 3.15.0 and 3.15.2. It retains the sheets, pixel differences, unit state, Python environments and dependency differences as a CI artifact. The diagnostic checks release archive hashes independently and records each installed interpreter hash; the archive check does not attest the interpreter installed by the setup action. Dispatch the workflow from Gitea Actions on the branch to investigate. Ordinary font builds use Python 3.13.
 
 ## Cheatsheets
 
@@ -81,7 +81,7 @@ The glyphs are outlines taken from the font, so a sheet reads without the font i
 
 ## Setting up
 
-The font toolchain runs on **Python 3.13**. Python 3.15 corrupts long drawing runs, so a virtual environment is never built on it. Install the dependencies, which also activates the repository's git hooks and installs Liberation Mono, the Latin face the sheets set beside each script, and Liberation Sans, the face of every label on a sheet, chart and specimen (both from `@betteroffice/fonts`, in `node_modules/@betteroffice/fonts/assets/`). The PNG tools take the label face from `label_font` in `tools/render.py`, and the SVG tools name the family `Liberation Sans` and give `resvg-py` that directory as its font directory, so no system font is read. A tool whose font file is absent stops with one line naming the file and `npm ci`:
+The font toolchain runs on **Python 3.13**. Ordinary builds reject Python 3.15 because it corrupts long drawing runs; the manually dispatched diagnostic uses isolated Python 3.15 environments. Install the dependencies, which also activates the repository's git hooks and installs Liberation Mono, the Latin face the sheets set beside each script, and Liberation Sans, the face of every label on a sheet, chart and specimen (both from `@betteroffice/fonts`, in `node_modules/@betteroffice/fonts/assets/`). The PNG tools take the label face from `label_font` in `tools/render.py`, and the SVG tools name the family `Liberation Sans` and give `resvg-py` that directory as its font directory, so no system font is read. A tool whose font file is absent stops with one line naming the file and `npm ci`:
 
 ```sh
 npm ci
