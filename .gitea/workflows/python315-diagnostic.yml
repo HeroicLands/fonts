@@ -27,7 +27,8 @@ jobs:
                   python3.13 -m venv "$dir/venv"
                   python="$dir/venv/bin/python"
                   trap '"$python" -m pip freeze > "$dir/python-packages.txt"' EXIT
-                  "$python" -m pip install --only-binary=:all: -r requirements.txt
+                  "$python" -m pip install --only-binary=:all: -r tools/veldikko/diagnostic-requirements.txt
+                  "$python" -m pip check
             - name: Render the Python 3.13 control
               if: ${{ !cancelled() }}
               run: |
@@ -72,7 +73,8 @@ jobs:
                   "$PYTHON" -m venv "$dir/venv"
                   python="$dir/venv/bin/python"
                   trap '"$python" -m pip freeze > "$dir/python-packages.txt"' EXIT
-                  "$python" -m pip install --only-binary=:all: -r requirements.txt
+                  "$python" -m pip install --only-binary=:all: -r tools/veldikko/diagnostic-requirements.txt
+                  "$python" -m pip check
                   "$python" -m pip freeze > "$dir/python-packages.txt"
                   if "$python" tools/veldikko/python315_diagnostic.py render "$dir" > "$dir/render.log" 2>&1; then
                       cat "$dir/render.log"
@@ -111,7 +113,8 @@ jobs:
                   "$PYTHON" -m venv "$dir/venv"
                   python="$dir/venv/bin/python"
                   trap '"$python" -m pip freeze > "$dir/python-packages.txt"' EXIT
-                  "$python" -m pip install --only-binary=:all: -r requirements.txt
+                  "$python" -m pip install --only-binary=:all: -r tools/veldikko/diagnostic-requirements.txt
+                  "$python" -m pip check
                   "$python" -m pip freeze > "$dir/python-packages.txt"
                   if "$python" tools/veldikko/python315_diagnostic.py render "$dir" > "$dir/render.log" 2>&1; then
                       cat "$dir/render.log"
