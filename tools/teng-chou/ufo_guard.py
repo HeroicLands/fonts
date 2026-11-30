@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: OFL-1.1
 """Confirm that the committed Teng Chou UFO is what ``build_ufo.py`` generates.
 
-    .venv/bin/python tools/teng-chou/ufo_guard.py
+    .venv/bin/python tools/teng-chou/ufo_guard.py [-h]
 
 The UFO is generated from the character and syllabary data, so its glyph files, font
 info, features and lib hold nothing the data does not. The guard builds the UFO into a
@@ -21,6 +21,7 @@ taken from the machine that ran it. CI sets it and uploads the directory as the
 
 from __future__ import annotations
 
+import argparse
 import os
 import shutil
 import sys
@@ -53,8 +54,13 @@ def differences(generated: Path, names: Path) -> list[str]:
             found.append(f"{path}:1:1: error: the generator writes this file and it is not committed; run tools/teng-chou/build_ufo.py")
         elif committed[rel] != fresh[rel]:
             found.append(f"{path}:1:1: error: the committed file differs from the generated one; run tools/teng-chou/build_ufo.py")
-    if NAMES.read_bytes() != names.read_bytes():
-        found.append(f"{NAMES.relative_to(ROOT).as_posix()}:1:1: error: the committed names differ from the generated ones; run tools/teng-chou/build_ufo.py")
+    table = NAMES.relative_to(ROOT).as_posix()
+    if not NAMES.is_file():
+        found.append(f"{table}:1:1: error: the committed names file is missing; run tools/teng-chou/build_ufo.py")
+    elif not names.is_file():
+        found.append(f"{table}:1:1: error: the generator wrote no names file; run tools/teng-chou/build_ufo.py")
+    elif NAMES.read_bytes() != names.read_bytes():
+        found.append(f"{table}:1:1: error: the committed names differ from the generated ones; run tools/teng-chou/build_ufo.py")
     return found
 
 
@@ -63,10 +69,29 @@ def keep(generated: Path, names: Path, dest: Path) -> None:
     dest.mkdir(parents=True, exist_ok=True)
     shutil.rmtree(dest / generated.name, ignore_errors=True)
     shutil.copytree(generated, dest / generated.name)
-    shutil.copyfile(names, dest / names.name)
+    (dest / names.name).unlink(missing_ok=True)
+    if names.is_file():
+        shutil.copyfile(names, dest / names.name)
 
 
-def main():
+def parser() -> argparse.ArgumentParser:
+    """The command line: no arguments, since the inputs and the comparison are fixed."""
+    return argparse.ArgumentParser(
+        prog="ufo_guard.py",
+        description="Confirm that the committed Teng Chou UFO and names table are what build_ufo.py generates.",
+        epilog=(
+            "The inputs are fixed: sources/TengChou.ufo and tools/names/tengchou.json are compared "
+            "with a UFO and names table generated from the character and syllabary data into a "
+            "temporary directory, which is removed afterward. When TENG_CHOU_UFO_KEEP names a "
+            "directory and a file differs, the generated copies are kept there. "
+            "Exit status: 0 when every file matches; 1 when a file differs or is missing, each "
+            "reported as path:line:column: error: message; 2 for an unknown argument."
+        ),
+    )
+
+
+def main(argv=None):
+    parser().parse_args(argv)
     kept = os.environ.get("TENG_CHOU_UFO_KEEP")
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp) / "TengChou.ufo"

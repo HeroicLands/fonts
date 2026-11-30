@@ -695,8 +695,11 @@ when any committed file of `sources/TengChou.ufo`, or `tools/names/tengchou.json
 differs from it. The script runs in the checkout's own `.venv`, created with
 `python3.13 -m venv .venv` and `.venv/bin/pip install -r requirements.txt`, so a
 fresh worktree needs no other checkout's environment. Every outline scales with the
-median character height, so adding or redrawing a character moves every glyph by up
-to a unit; the whole UFO, and the font built from it, is regenerated together.
+median character height, a factor rounded to four places; curves are then fitted to
+the scaled polygons and the emitted points rounded to whole units. Adding or redrawing a character can
+move the median, and with it the scale of every glyph, so each outline can shift by
+a different amount and a curve can fit differently; no bound on the shift is promised.
+The whole UFO, and the font built from it, is regenerated together.
 
 - **Curves.** A brush outline is a union of footprint hulls, a polygon with a
   point every few units. `tools/teng-chou/fit.py` cuts each contour at its corners
@@ -710,12 +713,14 @@ to a unit; the whole UFO, and the font built from it, is regenerated together.
   `tc.<morpheme>`, `tc.tally1` to `tc.tally5` and `js.<syllable>`; names are
   `TENG CHOU CHARACTER SHOU`, `TENG CHOU TALLY ONE` and `TENG CHOU SYLLABLE KA`.
 - **Size.** The square is scaled so the characters' median ink height is the cap
-  height every face shares, 730 units; the square is then 825 units.
+  height every face shares, 730 units. The square is the layout's 1000-unit square
+  times that scale, rounded to a whole unit, so its size is derived from the median
+  and follows it.
 - **Along a line.** In an inline span a glyph's advance is its ink and 30 units a
   side, as every face here is spaced.
 - **Down a column.** Teng Chou is written in columns read from the right. Every
   character, sign and stage of the tally has a vertical advance of exactly one em,
-  1000 units, so a column of N characters is N em tall; the 825-unit square is
+  1000 units, so a column of N characters is N em tall; the square is
   centred in that em, and every glyph shares one vertical origin, half an em above
   the square's centre, in `vhea` and `vmtx`. Each glyph's ink is centred on its
   horizontal advance, which is the column's axis. HarfBuzz sets a
