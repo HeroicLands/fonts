@@ -176,9 +176,11 @@ jobs:
               run: |
                   set -eu
                   artifact="$RUNNER_TEMP/rebuilt-fonts"
-                  mkdir -p "$artifact/fonts" "$artifact/passages"
+                  mkdir -p "$artifact/fonts" "$artifact/passages" "$artifact/specimens/pages"
                   cp fonts/*.ttf fonts/*.woff2 "$artifact/fonts/"
                   cp fonts.css fonts.json "$artifact/"
+                  cp specimens/*.md "$artifact/specimens/"
+                  cp -R specimens/pages/. "$artifact/specimens/pages/"
                   for family in helonika-book pirzath-carved pirzath-hand qalezu-hand semaron-kuriale thuravark-carved vedyakshara-classical veldikko; do
                       cp "specimens/pages/hl-$family-passage.png" "$artifact/passages/"
                   done
