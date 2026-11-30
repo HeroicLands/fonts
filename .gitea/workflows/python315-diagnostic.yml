@@ -1,0 +1,36 @@
+name: Python 3.15 specimen diagnostic
+
+on:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+jobs:
+    specimen:
+        name: Render the Veldikko stroke sheet on Python 3.15
+        runs-on: lint
+        timeout-minutes: 30
+        container:
+            image: python:3.15.0-slim@sha256:f5b92f2a669a4c347044f29367f31983280b648250ca94dea66f98c53bc87e58
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+            - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+              with:
+                  node-version: ${{ vars.CI_NODE_VERSION || '24' }}
+            - run: npm ci
+            - name: Install the pinned Python dependencies
+              run: |
+                  python --version
+                  python -m venv .venv
+                  .venv/bin/python -m pip install --only-binary=:all: -r requirements.txt
+                  .venv/bin/python -m pip freeze
+            - name: Render the stroke sheet
+              run: .venv/bin/python tools/veldikko/specimens.py --out "$RUNNER_TEMP/veldikko-python315.png"
+            - name: Retain the stroke sheet
+              uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+              with:
+                  name: veldikko-python315
+                  path: ${{ runner.temp }}/veldikko-python315.png
+                  if-no-files-found: error
+                  retention-days: 30
