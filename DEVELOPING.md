@@ -66,6 +66,10 @@ Every character of every face has a code, a short name: a letter its name (`PARG
 
 `tools/codes/<script>.json` is the one table of a script's codes, a JSON object of `"U+XXXX": "CODE"` pairs beside `tools/names/<script>.json`. `tools/write_css.py` writes each code into `fonts.json`, and the charts show it. `tools/codes.py` reads the tables: `codes.text(script, "DALK A LADHAV KAMV")` gives the characters a sequence of codes names, with `U+XXXX` for a character the script has no code for, such as the space `U+0020`. `tools/codes_guard.py` checks that every character of every face has exactly one code, that the codes are well formed and unique within each face, that every code in a table belongs to a character a face draws, and that the codes the Khelathi Zethu Glyphs and Chalish Pilam Ceremonial build tables state agree with the tables. A character added to a face gets its code in the same change, or the guard fails.
 
+## Python specimen diagnostic
+
+The manually dispatched `Python 3.15 specimen diagnostic` workflow compares repeated Veldikko stroke sheets on Python 3.13, 3.15.0 and 3.15.2. It retains the sheets, pixel differences, unit state and Python environments as a CI artifact. Dispatch the workflow from Gitea Actions on the branch to investigate. Ordinary font builds use Python 3.13.
+
 ## Cheatsheets
 
 Each font has a cheatsheet of every character it draws, in `charts/`; [`charts/index.md`](charts/index.md) links them all. A sheet holds two views:

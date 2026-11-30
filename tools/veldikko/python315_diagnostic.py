@@ -1,0 +1,97 @@
+# Copyright (c) 2026 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
+# SPDX-License-Identifier: OFL-1.1
+"""Render repeated stroke sheets and compare their pixels across Python versions."""
+
+import argparse
+import dataclasses
+import json
+from pathlib import Path
+
+from PIL import Image, ImageChops
+
+import specimens
+import strokes
+import tests
+
+
+def snapshot():
+    """Capture each unit and its assembled tracks, including its length-bar choice."""
+    state = []
+    for name, units in tests.TESTS:
+        for unit in units:
+            if type(unit.bar) is not bool or bool(unit.bar) is not unit.bar:
+                raise AssertionError(f"{name}: invalid length-bar value {unit.bar!r}")
+            observed = []
+            original = strokes.shape
+
+            def record(sid, *args, **kwargs):
+                if sid == "bar":
+                    observed.append(sid)
+                return original(sid, *args, **kwargs)
+
+            try:
+                strokes.shape = record
+                tests._unit(unit, 0, strokes.HAND)
+            finally:
+                strokes.shape = original
+            if len(observed) != int(unit.bar):
+                raise AssertionError(f"{name}: length-bar choice disagrees with rendered shapes")
+        state.append((name, [dataclasses.asdict(unit) for unit in units], repr(tests.assemble(units, strokes.HAND))))
+    return state
+
+
+def render(out):
+    out.mkdir(parents=True, exist_ok=True)
+    before = snapshot()
+    (out / "state-before.json").write_text(json.dumps(before, indent=2) + "\n", encoding="utf-8")
+    for index in range(3):
+        specimens.sheet(out / f"sheet-{index + 1}.png")
+        after = snapshot()
+        (out / f"state-after-{index + 1}.json").write_text(json.dumps(after, indent=2) + "\n", encoding="utf-8")
+        if after != before:
+            raise AssertionError(f"unit or assembly state changed after sheet {index + 1}")
+
+
+def compare(root):
+    paths = [(label, root / label / f"sheet-{index}.png") for label in ("python313", "python3150", "python3152") for index in range(1, 4)]
+    missing = [str(path) for _, path in paths if not path.is_file()]
+    if missing:
+        print("missing rendered sheets: " + ", ".join(missing))
+    failed = bool(missing)
+    if not paths[0][1].is_file():
+        raise SystemExit("the Python 3.13 control is missing")
+    with Image.open(paths[0][1]) as baseline:
+        baseline.load()
+        for label, path in paths[1:]:
+            if not path.is_file():
+                continue
+            with Image.open(path) as image:
+                image.load()
+                if image.size != baseline.size or image.mode != baseline.mode:
+                    print(f"{path}: image dimensions or mode differ")
+                    failed = True
+                    continue
+                diff = ImageChops.difference(baseline, image)
+                if diff.getbbox() is not None:
+                    target = root / f"diff-{label}-{path.stem}.png"
+                    diff.save(target)
+                    print(f"{path}: pixels differ; saved {target}")
+                    failed = True
+    if failed:
+        raise SystemExit(1)
+    print("Every stroke sheet matches the Python 3.13 control pixel for pixel")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("operation", choices=("render", "compare"))
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    if args.operation == "render":
+        render(args.output)
+    else:
+        compare(args.output)
+
+
+if __name__ == "__main__":
+    main()
