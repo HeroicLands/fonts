@@ -5,6 +5,8 @@
 import argparse
 import dataclasses
 import json
+import sys
+import traceback
 from pathlib import Path
 
 from PIL import Image, ImageChops
@@ -45,7 +47,24 @@ def render(out):
     before = snapshot()
     (out / "state-before.json").write_text(json.dumps(before, indent=2) + "\n", encoding="utf-8")
     for index in range(3):
-        specimens.sheet(out / f"sheet-{index + 1}.png")
+        try:
+            specimens.sheet(out / f"sheet-{index + 1}.png")
+        except Exception:
+            try:
+                evidence = {
+                    "initialized": Image._initialized,
+                    "sys_path": sys.path,
+                    "loaded_pil_modules": sorted(name for name in sys.modules if name == "PIL" or name.startswith("PIL.")),
+                    "extension": dict(Image.EXTENSION),
+                    "save": sorted(Image.SAVE),
+                    "open": sorted(Image.OPEN),
+                    "id": list(Image.ID),
+                    "traceback": traceback.format_exc(),
+                }
+                (out / "render-failure-state.json").write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
+            except Exception as evidence_error:
+                print(f"Could not record render failure state: {evidence_error}", file=sys.stderr)
+            raise
         after = snapshot()
         (out / f"state-after-{index + 1}.json").write_text(json.dumps(after, indent=2) + "\n", encoding="utf-8")
         if after != before:

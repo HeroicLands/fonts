@@ -43,7 +43,7 @@ jobs:
                   "$python" -VV > "$dir/python-version.txt"
                   "$python" -m pip freeze > "$dir/python-packages.txt"
                   probe() {
-                      if "$python" -c 'from PIL import PngImagePlugin; print("PNG plugin import succeeded")' > "$dir/png-import-$1.log" 2>&1; then
+                      if "$python" -c 'import json, sys; from PIL import Image; before = {"extension": dict(Image.EXTENSION), "save": sorted(Image.SAVE)}; initialized = Image.init(); print(json.dumps({"before_init": before, "init_result": initialized, "registered_extensions": Image.registered_extensions(), "save": sorted(Image.SAVE), "loaded_pil_modules": sorted(name for name in sys.modules if name == "PIL" or name.startswith("PIL.")), "sys_path": sys.path}, indent=2)); from PIL import PngImagePlugin; print("PNG plugin import succeeded")' > "$dir/png-import-$1.log" 2>&1; then
                           printf 'Exit status: 0\n' >> "$dir/png-import-$1.log"
                       else
                           probe_code=$?
@@ -99,7 +99,7 @@ jobs:
                   "$python" -m pip check
                   "$python" -m pip freeze > "$dir/python-packages.txt"
                   probe() {
-                      if "$python" -c 'from PIL import PngImagePlugin; print("PNG plugin import succeeded")' > "$dir/png-import-$1.log" 2>&1; then
+                      if "$python" -c 'import json, sys; from PIL import Image; before = {"extension": dict(Image.EXTENSION), "save": sorted(Image.SAVE)}; initialized = Image.init(); print(json.dumps({"before_init": before, "init_result": initialized, "registered_extensions": Image.registered_extensions(), "save": sorted(Image.SAVE), "loaded_pil_modules": sorted(name for name in sys.modules if name == "PIL" or name.startswith("PIL.")), "sys_path": sys.path}, indent=2)); from PIL import PngImagePlugin; print("PNG plugin import succeeded")' > "$dir/png-import-$1.log" 2>&1; then
                           printf 'Exit status: 0\n' >> "$dir/png-import-$1.log"
                       else
                           probe_code=$?
@@ -155,7 +155,7 @@ jobs:
                   "$python" -m pip check
                   "$python" -m pip freeze > "$dir/python-packages.txt"
                   probe() {
-                      if "$python" -c 'from PIL import PngImagePlugin; print("PNG plugin import succeeded")' > "$dir/png-import-$1.log" 2>&1; then
+                      if "$python" -c 'import json, sys; from PIL import Image; before = {"extension": dict(Image.EXTENSION), "save": sorted(Image.SAVE)}; initialized = Image.init(); print(json.dumps({"before_init": before, "init_result": initialized, "registered_extensions": Image.registered_extensions(), "save": sorted(Image.SAVE), "loaded_pil_modules": sorted(name for name in sys.modules if name == "PIL" or name.startswith("PIL.")), "sys_path": sys.path}, indent=2)); from PIL import PngImagePlugin; print("PNG plugin import succeeded")' > "$dir/png-import-$1.log" 2>&1; then
                           printf 'Exit status: 0\n' >> "$dir/png-import-$1.log"
                       else
                           probe_code=$?
