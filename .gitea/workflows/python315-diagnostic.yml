@@ -42,13 +42,23 @@ jobs:
                   python="$dir/venv/bin/python"
                   "$python" -VV > "$dir/python-version.txt"
                   "$python" -m pip freeze > "$dir/python-packages.txt"
+                  probe() {
+                      if "$python" -c 'from PIL import PngImagePlugin; print("PNG plugin import succeeded")' > "$dir/png-import-$1.log" 2>&1; then
+                          printf 'Exit status: 0\n' >> "$dir/png-import-$1.log"
+                      else
+                          probe_code=$?
+                          printf 'Exit status: %s\n' "$probe_code" >> "$dir/png-import-$1.log"
+                      fi
+                  }
+                  probe before
                   if "$python" tools/veldikko/python315_diagnostic.py render "$dir" > "$dir/render.log" 2>&1; then
-                      cat "$dir/render.log"
+                      code=0
                   else
                       code=$?
-                      cat "$dir/render.log"
-                      exit "$code"
                   fi
+                  probe after
+                  cat "$dir/render.log"
+                  exit "$code"
             - name: Verify the Python 3.15.0 release archive
               id: archive3150
               if: ${{ !cancelled() }}
@@ -88,13 +98,23 @@ jobs:
                   fi
                   "$python" -m pip check
                   "$python" -m pip freeze > "$dir/python-packages.txt"
+                  probe() {
+                      if "$python" -c 'from PIL import PngImagePlugin; print("PNG plugin import succeeded")' > "$dir/png-import-$1.log" 2>&1; then
+                          printf 'Exit status: 0\n' >> "$dir/png-import-$1.log"
+                      else
+                          probe_code=$?
+                          printf 'Exit status: %s\n' "$probe_code" >> "$dir/png-import-$1.log"
+                      fi
+                  }
+                  probe before
                   if "$python" tools/veldikko/python315_diagnostic.py render "$dir" > "$dir/render.log" 2>&1; then
-                      cat "$dir/render.log"
+                      code=0
                   else
                       code=$?
-                      cat "$dir/render.log"
-                      exit "$code"
                   fi
+                  probe after
+                  cat "$dir/render.log"
+                  exit "$code"
             - name: Verify the Python 3.15.2 release archive
               id: archive3152
               if: ${{ !cancelled() }}
@@ -134,13 +154,23 @@ jobs:
                   fi
                   "$python" -m pip check
                   "$python" -m pip freeze > "$dir/python-packages.txt"
+                  probe() {
+                      if "$python" -c 'from PIL import PngImagePlugin; print("PNG plugin import succeeded")' > "$dir/png-import-$1.log" 2>&1; then
+                          printf 'Exit status: 0\n' >> "$dir/png-import-$1.log"
+                      else
+                          probe_code=$?
+                          printf 'Exit status: %s\n' "$probe_code" >> "$dir/png-import-$1.log"
+                      fi
+                  }
+                  probe before
                   if "$python" tools/veldikko/python315_diagnostic.py render "$dir" > "$dir/render.log" 2>&1; then
-                      cat "$dir/render.log"
+                      code=0
                   else
                       code=$?
-                      cat "$dir/render.log"
-                      exit "$code"
                   fi
+                  probe after
+                  cat "$dir/render.log"
+                  exit "$code"
             - name: Compare Python dependency versions
               if: ${{ !cancelled() }}
               run: |
