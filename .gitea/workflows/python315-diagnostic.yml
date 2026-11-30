@@ -171,6 +171,19 @@ jobs:
                   probe after
                   cat "$dir/render.log"
                   exit "$code"
+            - name: Show Pillow registry evidence
+              if: ${{ !cancelled() }}
+              run: |
+                  root="$RUNNER_TEMP/veldikko-python315"
+                  for version in python313 python3150 python3152; do
+                      for name in png-import-before.log png-import-after.log render-before-state.json render-after-state.json render-failure-state.json; do
+                          file="$root/$version/$name"
+                          if [ -f "$file" ]; then
+                              printf '\n--- %s/%s ---\n' "$version" "$name"
+                              cat "$file"
+                          fi
+                      done
+                  done
             - name: Compare Python dependency versions
               if: ${{ !cancelled() }}
               run: |
