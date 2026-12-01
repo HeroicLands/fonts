@@ -114,6 +114,16 @@ jobs:
                   fi
                   probe after
                   cat "$dir/render.log"
+                  if "$python" tools/veldikko/python315_diagnostic.py trace-render "$dir/traced" > "$dir/import-trace.log" 2>&1; then
+                      echo "Traced renderer succeeded"
+                  else
+                      echo "Traced renderer failed; see import-trace.log"
+                  fi
+                  cat "$dir/import-trace.log"
+                  if [ -f "$dir/traced/import-trace.json" ]; then
+                      cat "$dir/traced/import-trace.json"
+                      cp "$dir/traced/import-trace.json" "$dir/import-trace.json"
+                  fi
                   exit "$code"
             - name: Verify the Python 3.15.2 release archive
               id: archive3152
@@ -170,6 +180,16 @@ jobs:
                   fi
                   probe after
                   cat "$dir/render.log"
+                  if "$python" tools/veldikko/python315_diagnostic.py trace-render "$dir/traced" > "$dir/import-trace.log" 2>&1; then
+                      echo "Traced renderer succeeded"
+                  else
+                      echo "Traced renderer failed; see import-trace.log"
+                  fi
+                  cat "$dir/import-trace.log"
+                  if [ -f "$dir/traced/import-trace.json" ]; then
+                      cat "$dir/traced/import-trace.json"
+                      cp "$dir/traced/import-trace.json" "$dir/import-trace.json"
+                  fi
                   exit "$code"
             - name: Show Pillow registry evidence
               if: ${{ !cancelled() }}

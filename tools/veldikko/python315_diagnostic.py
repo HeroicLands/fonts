@@ -3,6 +3,7 @@
 """Render repeated stroke sheets and compare their pixels across Python versions."""
 
 import argparse
+import builtins
 import dataclasses
 import json
 import sys
@@ -78,6 +79,54 @@ def render(out):
     record_registry(out, "render-after-state.json")
 
 
+def trace_render(out):
+    """Trace a separate renderer without initializing Pillow plugins early."""
+    events = []
+    original_import = builtins.__import__
+    original_init, original_preinit = Image.init, Image.preinit
+
+    def record(event, **details):
+        try:
+            events.append({"event": event, "initialized": getattr(Image, "_initialized", None),
+                           "extensions": len(Image.EXTENSION), "save": len(Image.SAVE), **details})
+        except Exception:
+            pass
+
+    def traced_import(name, globals=None, locals=None, fromlist=(), level=0):
+        try:
+            return original_import(name, globals, locals, fromlist, level)
+        except ImportError:
+            record("import-error", name=name, fromlist=list(fromlist or ()), level=level,
+                   traceback=traceback.format_exc())
+            raise
+
+    def trace_initialization(name, function):
+        def wrapped(*args, **kwargs):
+            record(name + "-enter")
+            try:
+                result = function(*args, **kwargs)
+            except BaseException:
+                record(name + "-error", traceback=traceback.format_exc())
+                raise
+            record(name + "-return", result=repr(result))
+            return result
+        return wrapped
+
+    try:
+        builtins.__import__ = traced_import
+        Image.init = trace_initialization("init", original_init)
+        Image.preinit = trace_initialization("preinit", original_preinit)
+        render(out)
+    finally:
+        builtins.__import__ = original_import
+        Image.init, Image.preinit = original_init, original_preinit
+        try:
+            out.mkdir(parents=True, exist_ok=True)
+            (out / "import-trace.json").write_text(json.dumps(events, indent=2) + "\n", encoding="utf-8")
+        except Exception as error:
+            print(f"Could not record import trace: {error}", file=sys.stderr)
+
+
 def compare(root):
     paths = [(label, root / label / f"sheet-{index}.png") for label in ("python313", "python3150", "python3152") for index in range(1, 4)]
     missing = [str(path) for _, path in paths if not path.is_file()]
@@ -114,11 +163,13 @@ def compare(root):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("operation", choices=("render", "compare"), help="render repeated sheets or compare the recorded sheets")
+    parser.add_argument("operation", choices=("render", "trace-render", "compare"), help="render repeated sheets or compare the recorded sheets")
     parser.add_argument("output", type=Path, help="evidence directory for the selected operation")
     args = parser.parse_args()
     if args.operation == "render":
         render(args.output)
+    elif args.operation == "trace-render":
+        trace_render(args.output)
     else:
         compare(args.output)
 
