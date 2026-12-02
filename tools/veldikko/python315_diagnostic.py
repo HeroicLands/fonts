@@ -6,6 +6,9 @@ import argparse
 import builtins
 import dataclasses
 import json
+import importlib
+import importlib.machinery
+from importlib._bootstrap_external import _get_supported_file_loaders
 import os
 import sys
 import traceback
@@ -141,6 +144,24 @@ def trace_render(out):
         except Exception:
             pass
 
+    def finder_evidence():
+        """Compare cached and fresh finders after a failed Pillow import."""
+        pil = sys.modules.get("PIL")
+        results = []
+        for path in getattr(pil, "__path__", ()):
+            entry = {"path": path}
+            try:
+                cached = sys.path_importer_cache.get(path)
+                entry["cached_type"] = object_name(cached)
+                entry["cached_spec"] = repr(cached.find_spec("PIL.PngImagePlugin")) if cached else None
+                # Construct a new finder using the same standard loader definitions.
+                fresh = importlib.machinery.FileFinder(path, *_get_supported_file_loaders())
+                entry["fresh_spec"] = repr(fresh.find_spec("PIL.PngImagePlugin"))
+            except Exception as error:
+                entry["error"] = f"{type(error).__name__}: {error}"
+            results.append(entry)
+        return results
+
     def traced_import(name, globals=None, locals=None, fromlist=(), level=0):
         nonlocal captured_failure
         try:
@@ -149,6 +170,7 @@ def trace_render(out):
             if not captured_failure and not capturing:
                 captured_failure = True
                 capture_state("first-import-error-state")
+                record("finder-comparison", finders=finder_evidence())
             # Formatting a traceback may itself import modules; capture frames
             # directly while the import hook is active.
             try:
@@ -206,6 +228,35 @@ def trace_render(out):
             print(f"Could not record import trace: {error}", file=sys.stderr)
 
 
+
+def probe_stage(stage, out):
+    """Attempt the PNG import in an isolated process after the selected stage."""
+    out.mkdir(parents=True, exist_ok=True)
+    if stage in ("snapshot", "drawing"):
+        snapshot()
+    if stage == "drawing":
+        class BeforeSave(Exception):
+            pass
+
+        original_save = Image.Image.save
+
+        def stop_before_save(*args, **kwargs):
+            raise BeforeSave()
+
+        try:
+            Image.Image.save = stop_before_save
+            try:
+                specimens.sheet(out / "stage-probe.png")
+            except BeforeSave:
+                pass
+            else:
+                raise RuntimeError("drawing completed without reaching image save")
+        finally:
+            Image.Image.save = original_save
+    importlib.import_module("PIL.PngImagePlugin")
+    print(f"PNG plugin import succeeded after {stage}")
+
+
 def compare(root):
     paths = [(label, root / label / f"sheet-{index}.png") for label in ("python313", "python3150", "python3152") for index in range(1, 4)]
     missing = [str(path) for _, path in paths if not path.is_file()]
@@ -242,13 +293,15 @@ def compare(root):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("operation", choices=("render", "trace-render", "compare"), help="render repeated sheets or compare the recorded sheets")
+    parser.add_argument("operation", choices=("render", "trace-render", "compare", "probe-import", "probe-snapshot", "probe-drawing"), help="render repeated sheets or compare the recorded sheets")
     parser.add_argument("output", type=Path, help="evidence directory for the selected operation")
     args = parser.parse_args()
     if args.operation == "render":
         render(args.output)
     elif args.operation == "trace-render":
         trace_render(args.output)
+    elif args.operation.startswith("probe-"):
+        probe_stage(args.operation.removeprefix("probe-"), args.output)
     else:
         compare(args.output)
 

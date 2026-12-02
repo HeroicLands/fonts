@@ -43,6 +43,15 @@ jobs:
                   python="$dir/venv/bin/python"
                   "$python" -VV > "$dir/python-version.txt"
                   "$python" -m pip freeze > "$dir/python-packages.txt"
+                  for stage in import snapshot drawing; do
+                      if "$python" tools/veldikko/python315_diagnostic.py "probe-$stage" "$dir" > "$dir/stage-$stage.log" 2>&1; then
+                          printf 'Exit status: 0\n' >> "$dir/stage-$stage.log"
+                      else
+                          probe_code=$?
+                          printf 'Exit status: %s\n' "$probe_code" >> "$dir/stage-$stage.log"
+                      fi
+                      cat "$dir/stage-$stage.log"
+                  done
                   probe() {
                       if "$python" -c 'import json, sys; from PIL import Image; before = {"extension": dict(Image.EXTENSION), "save": sorted(Image.SAVE)}; initialized = Image.init(); print(json.dumps({"before_init": before, "init_result": initialized, "registered_extensions": Image.registered_extensions(), "save": sorted(Image.SAVE), "loaded_pil_modules": sorted(name for name in sys.modules if name == "PIL" or name.startswith("PIL.")), "sys_path": sys.path}, indent=2)); from PIL import PngImagePlugin; print("PNG plugin import succeeded")' > "$dir/png-import-$1.log" 2>&1; then
                           printf 'Exit status: 0\n' >> "$dir/png-import-$1.log"
@@ -99,6 +108,15 @@ jobs:
                   fi
                   "$python" -m pip check
                   "$python" -m pip freeze > "$dir/python-packages.txt"
+                  for stage in import snapshot drawing; do
+                      if "$python" tools/veldikko/python315_diagnostic.py "probe-$stage" "$dir" > "$dir/stage-$stage.log" 2>&1; then
+                          printf 'Exit status: 0\n' >> "$dir/stage-$stage.log"
+                      else
+                          probe_code=$?
+                          printf 'Exit status: %s\n' "$probe_code" >> "$dir/stage-$stage.log"
+                      fi
+                      cat "$dir/stage-$stage.log"
+                  done
                   probe() {
                       if "$python" -c 'import json, sys; from PIL import Image; before = {"extension": dict(Image.EXTENSION), "save": sorted(Image.SAVE)}; initialized = Image.init(); print(json.dumps({"before_init": before, "init_result": initialized, "registered_extensions": Image.registered_extensions(), "save": sorted(Image.SAVE), "loaded_pil_modules": sorted(name for name in sys.modules if name == "PIL" or name.startswith("PIL.")), "sys_path": sys.path}, indent=2)); from PIL import PngImagePlugin; print("PNG plugin import succeeded")' > "$dir/png-import-$1.log" 2>&1; then
                           printf 'Exit status: 0\n' >> "$dir/png-import-$1.log"
@@ -165,6 +183,15 @@ jobs:
                   fi
                   "$python" -m pip check
                   "$python" -m pip freeze > "$dir/python-packages.txt"
+                  for stage in import snapshot drawing; do
+                      if "$python" tools/veldikko/python315_diagnostic.py "probe-$stage" "$dir" > "$dir/stage-$stage.log" 2>&1; then
+                          printf 'Exit status: 0\n' >> "$dir/stage-$stage.log"
+                      else
+                          probe_code=$?
+                          printf 'Exit status: %s\n' "$probe_code" >> "$dir/stage-$stage.log"
+                      fi
+                      cat "$dir/stage-$stage.log"
+                  done
                   probe() {
                       if "$python" -c 'import json, sys; from PIL import Image; before = {"extension": dict(Image.EXTENSION), "save": sorted(Image.SAVE)}; initialized = Image.init(); print(json.dumps({"before_init": before, "init_result": initialized, "registered_extensions": Image.registered_extensions(), "save": sorted(Image.SAVE), "loaded_pil_modules": sorted(name for name in sys.modules if name == "PIL" or name.startswith("PIL.")), "sys_path": sys.path}, indent=2)); from PIL import PngImagePlugin; print("PNG plugin import succeeded")' > "$dir/png-import-$1.log" 2>&1; then
                           printf 'Exit status: 0\n' >> "$dir/png-import-$1.log"

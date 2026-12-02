@@ -33,7 +33,7 @@ class ImportTraceTest(unittest.TestCase):
 
         self.assertIs(builtins.__import__, original_import)
         self.assertEqual([event["event"] for event in events],
-                         ["before-render-state", "first-import-error-state", "import-error"])
+                         ["before-render-state", "first-import-error-state", "finder-comparison", "import-error"])
         for event in events[:2]:
             state = event["state"]
             self.assertIn("pil_path", state)
@@ -42,6 +42,7 @@ class ImportTraceTest(unittest.TestCase):
             self.assertIn("path_hooks", state)
             self.assertIn("path_importer_cache", state)
             self.assertIn("pil_filesystem", state)
+        self.assertIn("finders", events[-2])
         self.assertEqual(events[-1]["name"], "veldikko_missing_trace_test")
         self.assertEqual(events[-1]["error_type"], "ModuleNotFoundError")
         self.assertTrue(events[-1]["traceback"])
@@ -67,6 +68,21 @@ class ImportTraceTest(unittest.TestCase):
         self.assertIs(diagnostic.specimens.sheet, original_sheet)
         self.assertEqual([event["event"] for event in events],
                          ["before-render-state", "after-snapshot-state", "after-sheet-state"])
+
+    def test_drawing_probe_stops_before_save_and_restores_method(self):
+        original_save = diagnostic.Image.Image.save
+
+        def fake_sheet(path):
+            diagnostic.Image.Image.save(None, path)
+
+        with tempfile.TemporaryDirectory() as directory, patch.object(
+            diagnostic, "snapshot", return_value=[]
+        ), patch.object(diagnostic.specimens, "sheet", fake_sheet), patch.object(
+            diagnostic.importlib, "import_module"
+        ) as import_module:
+            diagnostic.probe_stage("drawing", Path(directory))
+            import_module.assert_called_once_with("PIL.PngImagePlugin")
+        self.assertIs(diagnostic.Image.Image.save, original_save)
 
 
 if __name__ == "__main__":
