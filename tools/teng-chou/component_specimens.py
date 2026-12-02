@@ -26,7 +26,7 @@ import strokes as S  # noqa: E402
 
 PAPER, INK, GREY, RULE, RED = SP.PAPER, SP.INK, SP.GREY, SP.RULE, SP.RED
 BLUE = (40, 70, 140)
-font = SP.font
+font = SP.label_font
 
 ORDER = ("S", "L", "R", "T", "B", "⿸", "⿵", "⿺", "⿴")
 LABEL = {"S": "standalone", "L": "left", "R": "right", "T": "top", "B": "bottom",

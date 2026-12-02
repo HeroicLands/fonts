@@ -99,6 +99,9 @@ jobs:
             - name: Check the Teng Chou code points and formulas
               if: ${{ !startsWith(github.event.pull_request.title, 'WIP:') && steps.ready.outcome == 'success' && (success()) }}
               run: PATH="$PWD/.venv/bin:$PATH" npm run test:python
+            - name: Check Zethu UFO comparison and artifact handling
+              if: ${{ !startsWith(github.event.pull_request.title, 'WIP:') && steps.ready.outcome == 'success' && (success()) }}
+              run: .venv/bin/python -m unittest discover -s tools -p khelathi_zethu_ufo_guard_test.py
             - name: Build the fonts
               id: build
               env:
@@ -109,6 +112,7 @@ jobs:
               id: check
               env:
                   TENG_CHOU_UFO_KEEP: ${{ runner.temp }}/teng-chou-ufo
+                  KHELATHI_ZETHU_UFO_KEEP: ${{ runner.temp }}/khelathi-zethu-ufo
               run: .venv/bin/python tools/check.py
               if: ${{ !startsWith(github.event.pull_request.title, 'WIP:') && steps.ready.outcome == 'success' && (success()) }}
             # The Teng Chou UFO as this image generates it, kept by ufo_guard.py when the
@@ -119,6 +123,14 @@ jobs:
               with:
                   name: teng-chou-ufo
                   path: ${{ runner.temp }}/teng-chou-ufo/
+                  if-no-files-found: ignore
+                  retention-days: 30
+            - name: Retain the generated Khelathi Zethu UFO
+              if: ${{ !cancelled() && !startsWith(github.event.pull_request.title, 'WIP:') && steps.ready.outcome == 'success' && steps.check.outcome == 'failure' }}
+              uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+              with:
+                  name: khelathi-zethu-ufo
+                  path: ${{ runner.temp }}/khelathi-zethu-ufo/
                   if-no-files-found: ignore
                   retention-days: 30
             - name: Committed fonts, stylesheet, manifest and specimen pages match the build

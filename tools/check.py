@@ -50,6 +50,7 @@ FONTS = {
         "tools/chalish-pilam/guard.py",  # the night entry and every glyph shape to their own glyphs
     ],
     "KhelathiZethuGlyphs": [
+        "tools/khelathi-zethu-glyphs/ufo_guard.py",  # the committed UFO matches the drawing source
         "tools/khelathi-zethu-glyphs/check_font.py",
         "tools/khelathi-zethu-glyphs/guard.py",  # the scene inscriptions shape right to left, every form reachable
         "tools/khelathi-zethu-glyphs/quadrats.py",  # quadrats and cartouches land where the layout puts them

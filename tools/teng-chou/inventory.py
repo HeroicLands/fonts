@@ -269,7 +269,7 @@ define("ice", "ice, cold", "meaning", None, positions="L B", lookalike="冫", fo
     ]},
 })
 
-define("stone", "stone, rock", "meaning", None, positions="L B", lookalike="石", forms={
+define("stone", "stone, rock", "meaning", "gau", positions="L B", lookalike="石", forms={
     "S": {"strokes": [
         "horizontal 140 800 l=720",
         "sweep 420 800 l=600 a=-125 curl=0.3",

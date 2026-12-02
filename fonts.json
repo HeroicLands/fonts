@@ -10883,6 +10883,20 @@
                     "kind": "character"
                 },
                 {
+                    "codepoint": "U+F111D",
+                    "name": "TENG CHOU CHARACTER GAU",
+                    "code": "GAU",
+                    "glyph": "tc.gau",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F111E",
+                    "name": "TENG CHOU CHARACTER GEI",
+                    "code": "GEI",
+                    "glyph": "tc.gei",
+                    "kind": "character"
+                },
+                {
                     "codepoint": "U+F2000",
                     "name": "TENG CHOU SYLLABLE A",
                     "code": "a",

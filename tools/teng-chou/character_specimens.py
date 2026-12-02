@@ -26,7 +26,7 @@ import syllabary as J  # noqa: E402
 import specimens as SP  # noqa: E402
 
 PAPER, INK, GREY, RULE, RED = SP.PAPER, SP.INK, SP.GREY, SP.RULE, SP.RED
-font = SP.font
+font = SP.label_font
 
 
 OP_NAMES = {"⿰": "lr ", "⿱": "tb ", "⿲": "lmr ", "⿳": "tmb ", "⿴": "in ", "⿵": "open-b ", "⿶": "open-t ",

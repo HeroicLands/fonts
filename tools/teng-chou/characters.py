@@ -328,7 +328,9 @@ ROWS = [
     ('syau', 'if', '⿰{mouth}‹dau›'),
     ('win', 'with', '⿰{mouth}‹hin›'),
     ('bau', 'yes', '⿰{mouth}‹tau›'),
-    ('tso', 'because', '⿰{mouth}‹zho›'),]
+    ('tso', 'because', '⿰{mouth}‹zho›'),
+    ('gau', 'stone', '{stone}'),
+    ('gei', 'to seek', '⿰{eye}‹zhei›'),]
 
 # Hand-tuned overrides, by morpheme: where the formula's default fit is not good enough.
 OVERRIDES: dict[str, dict] = {

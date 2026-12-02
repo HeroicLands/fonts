@@ -284,6 +284,10 @@
     <string>tc.gai.glif</string>
     <key>tc.gan</key>
     <string>tc.gan.glif</string>
+    <key>tc.gau</key>
+    <string>tc.gau.glif</string>
+    <key>tc.gei</key>
+    <string>tc.gei.glif</string>
     <key>tc.gen</key>
     <string>tc.gen.glif</string>
     <key>tc.gi</key>

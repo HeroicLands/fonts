@@ -294,6 +294,8 @@
       <string>tc.win</string>
       <string>tc.bau</string>
       <string>tc.tso</string>
+      <string>tc.gau</string>
+      <string>tc.gei</string>
       <string>js.a</string>
       <string>js.i</string>
       <string>js.u</string>

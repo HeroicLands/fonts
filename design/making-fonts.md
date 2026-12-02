@@ -185,7 +185,7 @@ Pirzath Carved and Thuravark Carved are drawn as tool marks, not pen strokes:
 
 ## Figurative scripts: the hieroglyphs
 
-Khelathi Zethu Glyphs was drawn by Opus, looking at its renders, in batches of 30–50 signs. The batches shared a drawing library: `lib.py` holds the parts model, the stroker, the figure canon and the kits. Each group of signs is a module under `signs/`.
+Khelathi Zethu Glyphs uses the drawing library in `tools/khelathi-zethu-glyphs/lib.py` for its parts model, stroker, figure canon and kits. Each group of signs is a module under `tools/khelathi-zethu-glyphs/signs/`.
 
 - **Silhouettes, not stick figures.** Every sign is a closed silhouette traced by a hairline, 1.5% of the quadrat (stroked at 12 units on a 1000 em). Fine interior detail uses the same weight. Solid fill only where it means something. A skeleton drawn with a fat pen looks like a child's drawing.
 - **One proportion canon** for every figure: profile head, frontal eye and shoulders, legs in profile, and one head-to-body ratio. Shared kits (head, hands, feet, torso, garments, beasts, birds, props) keep the figures consistent. Never change a kit's output for signs already drawn without re-rendering and comparing them.
