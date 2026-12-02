@@ -60,6 +60,16 @@ jobs:
                           printf 'Exit status: %s\n' "$probe_code" >> "$dir/png-import-$1.log"
                       fi
                   }
+                  if "$python" tools/veldikko/python315_diagnostic.py trace-boundaries "$dir/boundaries" > "$dir/boundary-trace.log" 2>&1; then
+                      echo "Boundary renderer succeeded"
+                  else
+                      echo "Boundary renderer failed; see boundary-trace.log"
+                  fi
+                  cat "$dir/boundary-trace.log"
+                  if [ -f "$dir/boundaries/boundary-trace.json" ]; then
+                      cat "$dir/boundaries/boundary-trace.json"
+                      cp "$dir/boundaries/boundary-trace.json" "$dir/boundary-trace.json"
+                  fi
                   probe before
                   if "$python" tools/veldikko/python315_diagnostic.py render "$dir" > "$dir/render.log" 2>&1; then
                       code=0
@@ -125,6 +135,16 @@ jobs:
                           printf 'Exit status: %s\n' "$probe_code" >> "$dir/png-import-$1.log"
                       fi
                   }
+                  if "$python" tools/veldikko/python315_diagnostic.py trace-boundaries "$dir/boundaries" > "$dir/boundary-trace.log" 2>&1; then
+                      echo "Boundary renderer succeeded"
+                  else
+                      echo "Boundary renderer failed; see boundary-trace.log"
+                  fi
+                  cat "$dir/boundary-trace.log"
+                  if [ -f "$dir/boundaries/boundary-trace.json" ]; then
+                      cat "$dir/boundaries/boundary-trace.json"
+                      cp "$dir/boundaries/boundary-trace.json" "$dir/boundary-trace.json"
+                  fi
                   probe before
                   if "$python" tools/veldikko/python315_diagnostic.py render "$dir" > "$dir/render.log" 2>&1; then
                       code=0
@@ -200,6 +220,16 @@ jobs:
                           printf 'Exit status: %s\n' "$probe_code" >> "$dir/png-import-$1.log"
                       fi
                   }
+                  if "$python" tools/veldikko/python315_diagnostic.py trace-boundaries "$dir/boundaries" > "$dir/boundary-trace.log" 2>&1; then
+                      echo "Boundary renderer succeeded"
+                  else
+                      echo "Boundary renderer failed; see boundary-trace.log"
+                  fi
+                  cat "$dir/boundary-trace.log"
+                  if [ -f "$dir/boundaries/boundary-trace.json" ]; then
+                      cat "$dir/boundaries/boundary-trace.json"
+                      cp "$dir/boundaries/boundary-trace.json" "$dir/boundary-trace.json"
+                  fi
                   probe before
                   if "$python" tools/veldikko/python315_diagnostic.py render "$dir" > "$dir/render.log" 2>&1; then
                       code=0

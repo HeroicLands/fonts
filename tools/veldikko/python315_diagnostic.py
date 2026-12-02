@@ -229,6 +229,98 @@ def trace_render(out):
 
 
 
+
+def trace_boundaries(out):
+    """Locate the first PNG finder transition in a separate instrumented render."""
+    out.mkdir(parents=True, exist_ok=True)
+    original = {"outline": strokes.outline, "contours": strokes.contours,
+                "draw_path": specimens.draw_path}
+    counts = {name: 0 for name in original}
+    stack = []
+    events = []
+    lost = False
+    checks = 0
+
+    def value_summary(value):
+        if value is None or isinstance(value, (bool, int, float, str)):
+            return value if not isinstance(value, str) else value[:120]
+        result = {"type": f"{type(value).__module__}.{type(value).__qualname__}"}
+        if isinstance(value, (list, tuple, dict)):
+            result["length"] = len(value)
+        return result
+
+    def check(where, name=None, args=(), kwargs=None):
+        nonlocal lost, checks
+        if lost:
+            return
+        checks += 1
+        if checks > 10000:
+            lost = True
+            events.append({"event": "check-limit", "limit": 10000})
+            return
+        try:
+            pil = sys.modules["PIL"]
+            paths = list(pil.__path__)
+            specs = []
+            for path in paths:
+                finder = importlib.machinery.FileFinder(path, *_get_supported_file_loaders())
+                spec = finder.find_spec("PIL.PngImagePlugin")
+                specs.append({"path": path, "origin": getattr(spec, "origin", None)})
+            available = any(item["origin"] for item in specs)
+            if checks == 1:
+                events.append({"event": "initial", "available": available, "finders": specs,
+                               "loaded_pil_modules": sorted(n for n in sys.modules if n.startswith("PIL.")),
+                               "image_initialized": getattr(Image, "_initialized", None)})
+            if not available:
+                lost = True
+                frames = []
+                frame = sys._getframe(1)
+                while frame is not None and len(frames) < 12:
+                    frames.append({"file": frame.f_code.co_filename, "line": frame.f_lineno,
+                                   "function": frame.f_code.co_name})
+                    frame = frame.f_back
+                events.append({"event": "first-unavailable", "frames": frames, "where": where,
+                               "function": name, "call": counts.get(name),
+                               "stack": list(stack), "args": [value_summary(v) for v in args],
+                               "kwargs": {str(k): value_summary(v) for k, v in (kwargs or {}).items()},
+                               "finders": specs,
+                               "loaded_pil_modules": sorted(n for n in sys.modules if n.startswith("PIL.")),
+                               "image_initialized": getattr(Image, "_initialized", None)})
+        except Exception as error:
+            lost = True
+            events.append({"event": "probe-error", "where": where,
+                           "error": f"{type(error).__name__}: {error}"})
+
+    def wrap(name):
+        def traced(*args, **kwargs):
+            counts[name] += 1
+            stack.append({"function": name, "call": counts[name]})
+            try:
+                check("before", name, args, kwargs)
+                result = original[name](*args, **kwargs)
+                check("after", name, args, kwargs)
+                return result
+            finally:
+                stack.pop()
+        return traced
+
+    try:
+        strokes.outline = wrap("outline")
+        strokes.contours = wrap("contours")
+        specimens.draw_path = wrap("draw_path")
+        snapshot()
+        check("before-drawing")
+        specimens.sheet(out / "boundary-sheet.png")
+    finally:
+        strokes.outline = original["outline"]
+        strokes.contours = original["contours"]
+        specimens.draw_path = original["draw_path"]
+        try:
+            (out / "boundary-trace.json").write_text(json.dumps({"events": events, "counts": counts}, indent=2) + "\n", encoding="utf-8")
+        except Exception as error:
+            print(f"Could not record boundary trace: {error}", file=sys.stderr)
+
+
 def probe_stage(stage, out):
     """Attempt the PNG import in an isolated process after the selected stage."""
     out.mkdir(parents=True, exist_ok=True)
@@ -293,13 +385,15 @@ def compare(root):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("operation", choices=("render", "trace-render", "compare", "probe-import", "probe-snapshot", "probe-drawing"), help="render repeated sheets or compare the recorded sheets")
+    parser.add_argument("operation", choices=("render", "trace-render", "trace-boundaries", "compare", "probe-import", "probe-snapshot", "probe-drawing"), help="render repeated sheets or compare the recorded sheets")
     parser.add_argument("output", type=Path, help="evidence directory for the selected operation")
     args = parser.parse_args()
     if args.operation == "render":
         render(args.output)
     elif args.operation == "trace-render":
         trace_render(args.output)
+    elif args.operation == "trace-boundaries":
+        trace_boundaries(args.output)
     elif args.operation.startswith("probe-"):
         probe_stage(args.operation.removeprefix("probe-"), args.output)
     else:

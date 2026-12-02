@@ -69,6 +69,42 @@ class ImportTraceTest(unittest.TestCase):
         self.assertEqual([event["event"] for event in events],
                          ["before-render-state", "after-snapshot-state", "after-sheet-state"])
 
+    def test_boundary_trace_records_transition_and_restores_functions(self):
+        available = [True]
+        original_outline = diagnostic.strokes.outline
+        original_contours = diagnostic.strokes.contours
+        original_draw = diagnostic.specimens.draw_path
+
+        class Finder:
+            def __init__(self, *_args):
+                pass
+
+            def find_spec(self, _name):
+                return type("Spec", (), {"origin": "plugin.py"})() if available[0] else None
+
+        def outline(*_args):
+            available[0] = False
+            return "path"
+
+        def sheet(_path):
+            diagnostic.strokes.outline(["stroke"])
+
+        with tempfile.TemporaryDirectory() as directory, patch.object(
+            diagnostic.importlib.machinery, "FileFinder", Finder
+        ), patch.object(diagnostic, "snapshot", return_value=[]), patch.object(
+            diagnostic.strokes, "outline", outline
+        ), patch.object(diagnostic.specimens, "sheet", sheet):
+            diagnostic.trace_boundaries(Path(directory))
+            evidence = json.loads((Path(directory) / "boundary-trace.json").read_text())
+            self.assertIs(diagnostic.strokes.outline, outline)
+        self.assertIs(diagnostic.strokes.outline, original_outline)
+        self.assertIs(diagnostic.strokes.contours, original_contours)
+        self.assertIs(diagnostic.specimens.draw_path, original_draw)
+        self.assertTrue(evidence["events"][0]["available"])
+        failure = evidence["events"][1]
+        self.assertEqual((failure["where"], failure["function"], failure["call"]),
+                         ("after", "outline", 1))
+
     def test_drawing_probe_stops_before_save_and_restores_method(self):
         original_save = diagnostic.Image.Image.save
 
