@@ -1,6 +1,6 @@
 # Teng Chou
 
-372 characters, U+F1000 to U+F2056, in the font `Teng Chou`.
+374 characters, U+F1000 to U+F2056, in the font `Teng Chou`.
 
 ## Code chart
 
@@ -300,6 +300,8 @@
 | TENG CHOU CHARACTER WIN | `WIN` | ![U+F111A](teng-chou/glyphs/U+F111A.svg) | U+F111A | `&#987418;` | `&#xF111A;` |
 | TENG CHOU CHARACTER BAU | `BAU` | ![U+F111B](teng-chou/glyphs/U+F111B.svg) | U+F111B | `&#987419;` | `&#xF111B;` |
 | TENG CHOU CHARACTER TSO | `TSO` | ![U+F111C](teng-chou/glyphs/U+F111C.svg) | U+F111C | `&#987420;` | `&#xF111C;` |
+| TENG CHOU CHARACTER GAU | `GAU` | ![U+F111D](teng-chou/glyphs/U+F111D.svg) | U+F111D | `&#987421;` | `&#xF111D;` |
+| TENG CHOU CHARACTER GEI | `GEI` | ![U+F111E](teng-chou/glyphs/U+F111E.svg) | U+F111E | `&#987422;` | `&#xF111E;` |
 
 ### Syllables
 

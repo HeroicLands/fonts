@@ -21,8 +21,8 @@ import codepoint_order  # noqa: E402
 # The bird of heaven rises. I see the sun. You love good work. The mother and the
 # child have a thought inside the house. The emperor sees that long name. I have a
 # thought of long time. I decide toward the house (jyau ra, intention-set). Modifiers
-# precede their nouns and a relation word follows what it relates. Each of the last six
-# lines sets new content roots and grammar characters.
+# precede their nouns and a relation word follows what it relates. Each of the six
+# lines before the last sets new content roots and grammar characters. I seek the stone.
 TANTSOU = [
     "chen teng chou hing".split(),
     "tan tsou dou rou".split(),
@@ -40,6 +40,7 @@ TANTSOU = [
     "chen shei kau ryau hing".split(),
     "tseng kau long yeng kai".split(),
     "tseng zhong tswo jyau ra".split(),
+    "tseng gau gei".split(),
 ]
 
 # The tokens of the passages above that name characters of the first round.
