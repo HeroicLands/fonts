@@ -230,10 +230,10 @@ def trace_render(out):
 
 
 
-def trace_boundaries(out):
+def trace_boundaries(out, target_outline=308):
     """Locate the first PNG finder transition in a separate instrumented render."""
     out.mkdir(parents=True, exist_ok=True)
-    original = {"outline": strokes.outline, "contours": strokes.contours,
+    original = {"outline": strokes.outline, "contours": strokes.contours, "_polys": strokes._polys,
                 "draw_path": specimens.draw_path}
     counts = {name: 0 for name in original}
     stack = []
@@ -296,9 +296,20 @@ def trace_boundaries(out):
             counts[name] += 1
             stack.append({"function": name, "call": counts[name]})
             try:
-                check("before", name, args, kwargs)
+                target = any(frame["function"] == "outline" and frame["call"] == target_outline for frame in stack)
+                if name == "outline" and counts[name] == target_outline:
+                    try:
+                        style = args[1] if len(args) > 1 else kwargs.get("style", strokes.HAND)
+                        events.append({"event": "target-outline", "call": target_outline,
+                                       "tracks": [track.samples for track in args[0]],
+                                       "style": dataclasses.asdict(style)})
+                    except Exception as error:
+                        events.append({"event": "target-capture-error", "error": f"{type(error).__name__}: {error}"})
+                if name != "_polys" or target:
+                    check("before", name, args, kwargs)
                 result = original[name](*args, **kwargs)
-                check("after", name, args, kwargs)
+                if name != "_polys" or target:
+                    check("after", name, args, kwargs)
                 return result
             finally:
                 stack.pop()
@@ -307,6 +318,7 @@ def trace_boundaries(out):
     try:
         strokes.outline = wrap("outline")
         strokes.contours = wrap("contours")
+        strokes._polys = wrap("_polys")
         specimens.draw_path = wrap("draw_path")
         snapshot()
         check("before-drawing")
@@ -314,6 +326,7 @@ def trace_boundaries(out):
     finally:
         strokes.outline = original["outline"]
         strokes.contours = original["contours"]
+        strokes._polys = original["_polys"]
         specimens.draw_path = original["draw_path"]
         try:
             (out / "boundary-trace.json").write_text(json.dumps({"events": events, "counts": counts}, indent=2) + "\n", encoding="utf-8")
