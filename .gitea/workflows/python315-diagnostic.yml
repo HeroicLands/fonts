@@ -35,6 +35,7 @@ jobs:
                       exit "$code"
                   fi
                   "$python" -m pip check
+                  "$python" tools/veldikko/test_python315_diagnostic.py
             - name: Render the Python 3.13 control
               if: ${{ !cancelled() }}
               run: |

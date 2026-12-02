@@ -95,9 +95,20 @@ def trace_render(out):
     def traced_import(name, globals=None, locals=None, fromlist=(), level=0):
         try:
             return original_import(name, globals, locals, fromlist, level)
-        except ImportError:
-            record("import-error", name=name, fromlist=list(fromlist or ()), level=level,
-                   traceback=traceback.format_exc())
+        except ImportError as error:
+            # Formatting a traceback may itself import modules; capture frames
+            # directly while the import hook is active.
+            try:
+                frames = []
+                frame = error.__traceback__
+                while frame is not None:
+                    code = frame.tb_frame.f_code
+                    frames.append({"file": code.co_filename, "line": frame.tb_lineno, "function": code.co_name})
+                    frame = frame.tb_next
+                record("import-error", name=name, fromlist=list(fromlist or ()), level=level,
+                       error_type=type(error).__name__, error=str(error), traceback=frames)
+            except Exception:
+                pass
             raise
 
     def trace_initialization(name, function):
