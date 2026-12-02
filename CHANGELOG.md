@@ -1,5 +1,9 @@
 # @heroiclands/fonts
 
+## 2.1.1
+
+- Add the Teng Chou characters _gau_ (stone) at U+F111D and _gei_ (to seek) at U+F111E, so the Tantsou verse that uses them can be written in the script.
+
 ## 2.1.0
 
 - Add 67 Teng Chou characters, U+F10DA to U+F111C: 48 common Tantsou content roots and the 19 grammar words, such as _yen_ (occasion), _lai_ (good), _tseng_ (I) and _wi_ (and).
