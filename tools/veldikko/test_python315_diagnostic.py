@@ -32,10 +32,41 @@ class ImportTraceTest(unittest.TestCase):
             events = json.loads((out / "import-trace.json").read_text())
 
         self.assertIs(builtins.__import__, original_import)
-        self.assertEqual(len(events), 1)
-        self.assertEqual(events[0]["name"], "veldikko_missing_trace_test")
-        self.assertEqual(events[0]["error_type"], "ModuleNotFoundError")
-        self.assertTrue(events[0]["traceback"])
+        self.assertEqual([event["event"] for event in events],
+                         ["before-render-state", "first-import-error-state", "import-error"])
+        for event in events[:2]:
+            state = event["state"]
+            self.assertIn("pil_path", state)
+            self.assertIn("pil_spec", state)
+            self.assertIn("meta_path", state)
+            self.assertIn("path_hooks", state)
+            self.assertIn("path_importer_cache", state)
+            self.assertIn("pil_filesystem", state)
+        self.assertEqual(events[-1]["name"], "veldikko_missing_trace_test")
+        self.assertEqual(events[-1]["error_type"], "ModuleNotFoundError")
+        self.assertTrue(events[-1]["traceback"])
+
+    def test_traced_render_records_drawing_boundaries_and_restores_hooks(self):
+        original_snapshot, original_sheet = diagnostic.snapshot, diagnostic.specimens.sheet
+
+        def fake_render(out):
+            diagnostic.snapshot()
+            diagnostic.specimens.sheet(out / "sheet.png")
+
+        with tempfile.TemporaryDirectory() as directory:
+            out = Path(directory)
+            with patch.object(diagnostic, "render", fake_render), patch.object(
+                diagnostic, "snapshot", return_value=[]
+            ) as snapshot, patch.object(diagnostic.specimens, "sheet") as sheet:
+                diagnostic.trace_render(out)
+                self.assertIs(diagnostic.snapshot, snapshot)
+                self.assertIs(diagnostic.specimens.sheet, sheet)
+            events = json.loads((out / "import-trace.json").read_text())
+
+        self.assertIs(diagnostic.snapshot, original_snapshot)
+        self.assertIs(diagnostic.specimens.sheet, original_sheet)
+        self.assertEqual([event["event"] for event in events],
+                         ["before-render-state", "after-snapshot-state", "after-sheet-state"])
 
 
 if __name__ == "__main__":

@@ -6,6 +6,7 @@ import argparse
 import builtins
 import dataclasses
 import json
+import os
 import sys
 import traceback
 from pathlib import Path
@@ -84,6 +85,54 @@ def trace_render(out):
     events = []
     original_import = builtins.__import__
     original_init, original_preinit = Image.init, Image.preinit
+    original_snapshot, original_sheet = snapshot, specimens.sheet
+    captured_failure = False
+    capturing = False
+
+    def object_name(value):
+        kind = value if isinstance(value, type) or hasattr(value, "__qualname__") else type(value)
+        return f"{getattr(kind, '__module__', '?')}.{getattr(kind, '__qualname__', '?')}"
+
+    def import_state():
+        """Read import state without importing or resolving any modules."""
+        pil = sys.modules.get("PIL")
+        spec = getattr(pil, "__spec__", None)
+        paths = list(getattr(pil, "__path__", ()))
+        locations = []
+        for path in paths:
+            entry = {"path": path}
+            try:
+                entry["directory_exists"] = os.path.isdir(path)
+                entry["png_plugin_exists"] = os.path.isfile(os.path.join(path, "PngImagePlugin.py"))
+            except Exception as error:
+                entry["error"] = f"{type(error).__name__}: {error}"
+            locations.append(entry)
+        return {
+            "pil_path": paths,
+            "pil_spec": {
+                "name": getattr(spec, "name", None),
+                "origin": getattr(spec, "origin", None),
+                "loader": object_name(getattr(spec, "loader", None)),
+                "submodule_search_locations": list(getattr(spec, "submodule_search_locations", ()) or ()),
+            },
+            "sys_path": list(sys.path),
+            "meta_path": [object_name(item) for item in sys.meta_path],
+            "path_hooks": [object_name(item) for item in sys.path_hooks],
+            "path_importer_cache": {str(key): object_name(value) for key, value in sys.path_importer_cache.copy().items()},
+            "pil_filesystem": locations,
+        }
+
+    def capture_state(event):
+        nonlocal capturing
+        if capturing:
+            return
+        capturing = True
+        try:
+            record(event, state=import_state())
+        except Exception:
+            record(event, state_error="Could not capture import state")
+        finally:
+            capturing = False
 
     def record(event, **details):
         try:
@@ -93,9 +142,13 @@ def trace_render(out):
             pass
 
     def traced_import(name, globals=None, locals=None, fromlist=(), level=0):
+        nonlocal captured_failure
         try:
             return original_import(name, globals, locals, fromlist, level)
         except ImportError as error:
+            if not captured_failure and not capturing:
+                captured_failure = True
+                capture_state("first-import-error-state")
             # Formatting a traceback may itself import modules; capture frames
             # directly while the import hook is active.
             try:
@@ -123,14 +176,29 @@ def trace_render(out):
             return result
         return wrapped
 
+    def traced_snapshot():
+        result = original_snapshot()
+        capture_state("after-snapshot-state")
+        return result
+
+    def traced_sheet(*args, **kwargs):
+        result = original_sheet(*args, **kwargs)
+        capture_state("after-sheet-state")
+        return result
+
     try:
         builtins.__import__ = traced_import
         Image.init = trace_initialization("init", original_init)
         Image.preinit = trace_initialization("preinit", original_preinit)
+        globals()["snapshot"] = traced_snapshot
+        specimens.sheet = traced_sheet
+        capture_state("before-render-state")
         render(out)
     finally:
         builtins.__import__ = original_import
         Image.init, Image.preinit = original_init, original_preinit
+        globals()["snapshot"] = original_snapshot
+        specimens.sheet = original_sheet
         try:
             out.mkdir(parents=True, exist_ok=True)
             (out / "import-trace.json").write_text(json.dumps(events, indent=2) + "\n", encoding="utf-8")
