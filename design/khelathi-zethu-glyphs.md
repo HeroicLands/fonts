@@ -28,6 +28,77 @@ its quadrat. The pose vocabulary is a profile head facing right with a frontal
 eye, frontal shoulders, a profile torso below the armpit, and profile legs and
 feet. Every sign faces right.
 
+## Generator commands
+
+The drawing source is in `tools/khelathi-zethu-glyphs/`: `lib.py` supplies the
+shared parts and stroke model, `signs/g01.py` through `g16.py` assemble them,
+and `outline.py` fits the font contours. `encoding.json` supplies every sign's
+identity, code point, labels and drawn forms. The generator checks that its
+modules provide exactly those forms. It reads the encoding without changing it.
+
+`floor-order.json` defines the order of the batch sheets. `sheet-scenes.json`
+defines every scene's full sign membership, including signs outside the sample
+lines. `samples.json` defines the scene inscriptions and the extra composed
+examples. These are authored inputs; a build does not rewrite them.
+
+Run commands with the repository's pinned virtual environment. Generation and
+rendering take place in CI; the commands below describe the available entry
+points. Every command accepts `--help`.
+
+```sh
+.venv/bin/python tools/khelathi-zethu-glyphs/build_ufo.py
+.venv/bin/python tools/khelathi-zethu-glyphs/ufo_guard.py
+.venv/bin/python tools/khelathi-zethu-glyphs/build.py batch 1
+.venv/bin/python tools/khelathi-zethu-glyphs/build.py all --renders
+.venv/bin/python tools/khelathi-zethu-glyphs/build.py one 01-002 01-003.a
+.venv/bin/python tools/khelathi-zethu-glyphs/build.py scenes
+.venv/bin/python tools/khelathi-zethu-glyphs/build.py samples
+.venv/bin/python tools/khelathi-zethu-glyphs/build.py pilot
+.venv/bin/python tools/khelathi-zethu-glyphs/build.py proposals
+.venv/bin/python tools/khelathi-zethu-glyphs/paint_new.py 01-002
+```
+
+`build_ufo.py --out PATH` defaults to
+`build/khelathi-zethu-glyphs/KhelathiZethuGlyphs.ufo`. It fits outlines on a
+10-unit grid per drawing unit, then quantizes the fitted points at 0.77 to the
+font's size, with halves rounded upward. Fitting precedes scaling so that the
+simplifier's curve joins remain stable. It sets the shared vertical metrics,
+adds the shared notdef box and applies `tools/respace.py`'s Zethu spacing.
+A separate spacing run is unnecessary.
+
+`ufo_guard.py` accepts no options beyond help. It generates into a temporary
+folder under `build/`, compares all UFO files byte for byte and exits 1 on a
+missing, extra or different file. It exits 0 when they match. The optional
+environment variable `KHELATHI_ZETHU_UFO_KEEP` names a directory under `build/`
+or outside the checkout; a differing generated UFO is retained there. CI sets
+it and uploads the `khelathi-zethu-ufo` artifact. Its UFO directory supplies the
+bytes to commit under `sources/`. Generation on another platform does not
+establish those bytes.
+
+`build.py --out DIRECTORY COMMAND` defaults to `build/khelathi-zethu-glyphs`.
+Sheets go in `sheets/`, individual PNGs in `renders/`. Outputs must stay under
+`build/`. Sheet rasterization uses `rsvg-convert`.
+
+| Command             | Output                                                                                                            |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `batch N`           | The ordered batch, where N is 1 through 7, as a full sheet, a 32-pixel strip and individual signs.                |
+| `all`               | A full sheet and a 32-pixel strip of every drawn sign; `--renders` also writes individual signs and defaults off. |
+| `one ID[.FORM] ...` | Individual signs at 600 pixels; an ID alone includes every drawn form.                                            |
+| `scenes`            | A coverage report for each scene's complete membership and sample lines.                                          |
+| `samples`           | Every supported scene inscription and extra sample, in a line and a column.                                       |
+| `pilot`             | The pilot inscription in a line and a column, with cord-clearance measurements.                                   |
+| `proposals`         | The sheet of signs whose drawing notes mark them as proposals.                                                    |
+
+The command's full manual is `tools/khelathi-zethu-glyphs/build.1`.
+
+`paint_new.py [ID ...]` generates paint entries from the frontmost drawn part
+covering each region's seed. With no IDs it selects drawn signs missing from
+`paint.json`. `--font PATH` defaults to
+`fonts/KhelathiZethuGlyphs-Regular.ttf`; `--out PATH` defaults to
+`build/khelathi-zethu-glyphs/paint.json` and must be under `build/`. The output is
+a complete paint map, retaining entries outside the selected IDs. Review that
+output before copying it over the committed paint map.
+
 ## The groups
 
 | Group | Contents                    |
@@ -453,14 +524,16 @@ is not drawn until it is painted. The guard also fails when a region of a sign i
 
 ## Building and checking
 
-The drawing source lives outside the tree, in the author's local `nogit/zethu`:
-a library of splines and kits and one module per group. A generator there writes
-`sources/KhelathiZethuGlyphs.ufo`, `tools/khelathi-zethu-glyphs/encoding.json` and
-`tools/khelathi-zethu-glyphs/samples.json`. Its output is set to the spacing rule with
-`tools/respace.py`. The UFO is the source in the repository: edit
-outlines in it, and `features.fea` for the substitutions. The quadrat and cartouche
-layout is not in the UFO: `layout.py` adds it to the built font from the font's own
-signs, so a regenerated UFO keeps it with nothing to copy across.
+The drawing kit and sign modules live in `tools/khelathi-zethu-glyphs/`.
+Edit `lib.py`, `outline.py` and the modules under `signs/` to change a drawing.
+`encoding.json` supplies the sign inventory, code points and forms;
+`floor-order.json` and `sheet-scenes.json` supply the sheet order and scene
+membership, and `samples.json` holds inscriptions. `build_ufo.py` generates
+`KhelathiZethuGlyphs.ufo` under `build/`, including the spacing rule.
+`ufo_guard.py` compares the generated UFO with the committed source in CI and
+retains a differing UFO as an artifact. Review that artifact before replacing
+`sources/KhelathiZethuGlyphs.ufo`. `layout.py` adds quadrat and cartouche layout
+to the built font from its own signs.
 
 ```sh
 PATH=.venv/bin:$PATH ./build.sh                              # runs layout.py on the built font

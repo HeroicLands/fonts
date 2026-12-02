@@ -1,0 +1,54 @@
+.\" Copyright (c) 2026 Tom Rodriguez ("Toasty")
+.\" SPDX-License-Identifier: OFL-1.1
+.TH ZETHU-DRAWING 1
+.SH NAME
+zethu-drawing \- render Khelathi Zethu drawing sheets and inscriptions
+.SH SYNOPSIS
+.B python tools/khelathi-zethu-glyphs/build.py
+.RB [ --out " DIRECTORY"]
+.I COMMAND
+.RI [ ARGUMENTS ]
+.SH DESCRIPTION
+Reads the committed drawing modules and encoding. The floor order selects batch
+sheets; scene membership and samples select inscriptions. All output stays
+under the checkout's build directory. PNG rendering requires rsvg-convert.
+.SH OPTIONS
+.TP
+.B --out DIRECTORY
+Output root, default build/khelathi-zethu-glyphs. Sheets use its sheets directory;
+individual PNGs use renders. This option precedes COMMAND.
+.TP
+.B -h, --help
+Display usage. Each subcommand also accepts -h and --help.
+.SH COMMANDS
+.TP
+.B batch N
+Render approved batch 1 through 7: full sheet, 32-pixel strip and individual signs.
+.TP
+.B all [--renders]
+Render every drawn sign as a full sheet and 32-pixel strip. --renders adds
+individual signs; it defaults off.
+.TP
+.B one ID[.FORM] ...
+Render individual signs at 600 pixels. An ID without a form renders all its forms.
+.TP
+.B scenes
+Report drawing coverage for each scene and its samples.
+.TP
+.B samples
+Render every supported scene sample and extra inscription in a line and column.
+.TP
+.B pilot
+Render the pilot inscription and print cord-clearance measurements.
+.TP
+.B proposals
+Render the sheet of signs whose drawing notes mark them as proposals.
+.SH FILES
+All inputs are under tools/khelathi-zethu-glyphs: encoding.json holds sign labels
+and forms; floor-order.json holds batch order; sheet-scenes.json holds scene
+membership; samples.json holds inscriptions; lib.py and signs/ hold drawings.
+.SH EXIT STATUS
+Zero indicates completion. Invalid arguments return 2. A drawing or rendering
+failure returns a nonzero status.
+.SH SEE ALSO
+DEVELOPING.md, design/khelathi-zethu-glyphs.md
