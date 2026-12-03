@@ -249,6 +249,34 @@ jobs:
                       cp "$dir/traced/import-trace.json" "$dir/import-trace.json"
                   fi
                   exit "$code"
+            - name: Probe captured simplification in fresh processes
+              if: ${{ !cancelled() }}
+              run: |
+                  root="$RUNNER_TEMP/veldikko-python315"
+                  input="$root/python313/boundaries/target-hulls.json"
+                  if [ ! -s "$input" ]; then
+                      echo 'The control did not capture the target hulls' >&2
+                      exit 1
+                  fi
+                  cp "$input" "$root/python313/target-hulls.json"
+                  result=0
+                  for version in python313 python3150 python3152; do
+                      dir="$root/$version"
+                      python="$dir/venv/bin/python"
+                      if "$python" tools/veldikko/python315_diagnostic.py probe-simplify "$dir" --input "$input" > "$dir/simplify-probe.log" 2>&1; then
+                          printf 'Exit status: 0\n' >> "$dir/simplify-probe.log"
+                      else
+                          code=$?
+                          printf 'Exit status: %s\n' "$code" >> "$dir/simplify-probe.log"
+                          result=1
+                      fi
+                      printf '\n--- %s simplify probe ---\n' "$version"
+                      cat "$dir/simplify-probe.log"
+                      if [ -f "$dir/simplify-probe.json" ]; then
+                          cat "$dir/simplify-probe.json"
+                      fi
+                  done
+                  exit "$result"
             - name: Show Pillow registry evidence
               if: ${{ !cancelled() }}
               run: |

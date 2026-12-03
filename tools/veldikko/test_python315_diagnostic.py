@@ -200,6 +200,37 @@ class ImportTraceTest(unittest.TestCase):
         self.assertEqual((failure["where"], failure["function"]), ("exception", "outline-step"))
         self.assertTrue(any(event.get("exception_type") == "ValueError" for event in evidence["events"]))
 
+    def test_simplify_probe_records_the_finder_transition(self):
+        available = [True]
+
+        class Finder:
+            def __init__(self, *_args):
+                pass
+
+            def find_spec(self, _name):
+                return type("Spec", (), {"origin": "plugin.py"})() if available[0] else None
+
+        class FakePath:
+            def simplify(self, **kwargs):
+                self.kwargs = kwargs
+                available[0] = False
+
+        path = FakePath()
+        with tempfile.TemporaryDirectory() as directory, patch.object(
+            diagnostic.importlib.machinery, "FileFinder", Finder
+        ), patch.object(diagnostic.strokes, "_polys", return_value=path) as polys:
+            out = Path(directory)
+            source = out / "hulls.json"
+            source.write_text("[[[0, 0], [1, 0], [0, 1]]]\n")
+            diagnostic.probe_simplify(out, source)
+            evidence = json.loads((out / "simplify-probe.json").read_text())
+        self.assertEqual(evidence["hull_count"], 1)
+        self.assertEqual(evidence["simplify_result"]["status"], "returned")
+        self.assertEqual(evidence["before_simplify"][0]["origin"], "plugin.py")
+        self.assertIsNone(evidence["after_simplify"][0]["origin"])
+        self.assertEqual(path.kwargs, {"fix_winding": True})
+        polys.assert_called_once()
+
 
 if __name__ == "__main__":
     unittest.main()

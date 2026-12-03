@@ -5,6 +5,7 @@
 import argparse
 import builtins
 import dataclasses
+import hashlib
 import json
 import importlib
 import importlib.machinery
@@ -241,6 +242,7 @@ def trace_boundaries(out, target_outline=308):
     lost = False
     checks = 0
     polygon_complete = False
+    captured_hulls = False
 
     def value_summary(value):
         if value is None or isinstance(value, (bool, int, float, str)):
@@ -305,7 +307,7 @@ def trace_boundaries(out, target_outline=308):
 
     def wrap(name):
         def traced(*args, **kwargs):
-            nonlocal polygon_complete
+            nonlocal polygon_complete, captured_hulls
             counts[name] += 1
             stack.append({"function": name, "call": counts[name]})
             previous_trace = None
@@ -323,6 +325,13 @@ def trace_boundaries(out, target_outline=308):
                         events.append({"event": "target-capture-error", "error": f"{type(error).__name__}: {error}"})
                 if name != "_polys" or target:
                     check("before", name, args, kwargs)
+                if name == "_polys" and target and not captured_hulls:
+                    captured_hulls = True
+                    try:
+                        (out / "target-hulls.json").write_text(json.dumps(args[0]) + "\n", encoding="utf-8")
+                        events.append({"event": "target-hulls-captured", "count": len(args[0])})
+                    except Exception as error:
+                        events.append({"event": "target-hulls-error", "error": f"{type(error).__name__}: {error}"})
                 if tracing_target:
                     previous_trace = sys.gettrace()
                     sys.settrace(trace_outline)
@@ -355,6 +364,44 @@ def trace_boundaries(out, target_outline=308):
             (out / "boundary-trace.json").write_text(json.dumps({"events": events, "counts": counts}, indent=2) + "\n", encoding="utf-8")
         except Exception as error:
             print(f"Could not record boundary trace: {error}", file=sys.stderr)
+
+
+def probe_simplify(out, input_file):
+    """Check finder availability around one captured path in a fresh process."""
+    out.mkdir(parents=True, exist_ok=True)
+    raw = input_file.read_bytes()
+    hulls = json.loads(raw)
+    if not isinstance(hulls, list) or not 0 < len(hulls) <= 100000:
+        raise ValueError("captured hulls must be a nonempty list of at most 100000 polygons")
+
+    def finder_state():
+        result = []
+        paths = list(sys.modules["PIL"].__path__)
+        if not paths:
+            raise RuntimeError("Pillow has no package path to inspect")
+        for path in paths:
+            finder = importlib.machinery.FileFinder(path, *_get_supported_file_loaders())
+            spec = finder.find_spec("PIL.PngImagePlugin")
+            result.append({"path": path, "origin": getattr(spec, "origin", None)})
+        return result
+
+    evidence = {"input_sha256": hashlib.sha256(raw).hexdigest(), "hull_count": len(hulls)}
+    try:
+        evidence["before_path"] = finder_state()
+        path = strokes._polys(hulls)
+        evidence["before_simplify"] = finder_state()
+        try:
+            path.simplify(fix_winding=True)
+        except Exception as error:
+            evidence["simplify_result"] = {"status": "exception", "type": type(error).__name__, "message": str(error)}
+            evidence["after_simplify"] = finder_state()
+            raise
+        else:
+            evidence["simplify_result"] = {"status": "returned"}
+        evidence["after_simplify"] = finder_state()
+    finally:
+        (out / "simplify-probe.json").write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(evidence, indent=2))
 
 
 def probe_stage(stage, out):
@@ -421,8 +468,9 @@ def compare(root):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("operation", choices=("render", "trace-render", "trace-boundaries", "compare", "probe-import", "probe-snapshot", "probe-drawing"), help="render repeated sheets or compare the recorded sheets")
+    parser.add_argument("operation", choices=("render", "trace-render", "trace-boundaries", "compare", "probe-import", "probe-snapshot", "probe-drawing", "probe-simplify"), help="render sheets, probe the renderer, or compare recorded sheets")
     parser.add_argument("output", type=Path, help="evidence directory for the selected operation")
+    parser.add_argument("--input", type=Path, help="captured hulls for the simplify probe")
     args = parser.parse_args()
     if args.operation == "render":
         render(args.output)
@@ -430,6 +478,10 @@ def main():
         trace_render(args.output)
     elif args.operation == "trace-boundaries":
         trace_boundaries(args.output)
+    elif args.operation == "probe-simplify":
+        if args.input is None:
+            parser.error("probe-simplify requires --input")
+        probe_simplify(args.output, args.input)
     elif args.operation.startswith("probe-"):
         probe_stage(args.operation.removeprefix("probe-"), args.output)
     else:
