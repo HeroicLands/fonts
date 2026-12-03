@@ -240,6 +240,7 @@ def trace_boundaries(out, target_outline=308):
     events = []
     lost = False
     checks = 0
+    polygon_complete = False
 
     def value_summary(value):
         if value is None or isinstance(value, (bool, int, float, str)):
@@ -291,13 +292,28 @@ def trace_boundaries(out, target_outline=308):
             events.append({"event": "probe-error", "where": where,
                            "error": f"{type(error).__name__}: {error}"})
 
+    def trace_outline(frame, event, arg):
+        if frame.f_code is not original["outline"].__code__:
+            return None
+        if polygon_complete and not lost and event in ("line", "exception", "return"):
+            detail = {"event": "target-outline-step", "phase": event, "line": frame.f_lineno}
+            if event == "exception":
+                detail["exception_type"] = arg[0].__name__
+            events.append(detail)
+            check(event, "outline-step")
+        return trace_outline
+
     def wrap(name):
         def traced(*args, **kwargs):
+            nonlocal polygon_complete
             counts[name] += 1
             stack.append({"function": name, "call": counts[name]})
+            previous_trace = None
+            tracing_target = name == "outline" and counts[name] == target_outline
             try:
                 target = any(frame["function"] == "outline" and frame["call"] == target_outline for frame in stack)
-                if name == "outline" and counts[name] == target_outline:
+                if tracing_target:
+                    polygon_complete = False
                     try:
                         style = args[1] if len(args) > 1 else kwargs.get("style", strokes.HAND)
                         events.append({"event": "target-outline", "call": target_outline,
@@ -307,11 +323,18 @@ def trace_boundaries(out, target_outline=308):
                         events.append({"event": "target-capture-error", "error": f"{type(error).__name__}: {error}"})
                 if name != "_polys" or target:
                     check("before", name, args, kwargs)
+                if tracing_target:
+                    previous_trace = sys.gettrace()
+                    sys.settrace(trace_outline)
                 result = original[name](*args, **kwargs)
                 if name != "_polys" or target:
                     check("after", name, args, kwargs)
+                if name == "_polys" and target:
+                    polygon_complete = True
                 return result
             finally:
+                if tracing_target:
+                    sys.settrace(previous_trace)
                 stack.pop()
         return traced
 

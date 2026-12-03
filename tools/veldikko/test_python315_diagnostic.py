@@ -4,6 +4,7 @@
 
 import builtins
 import json
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -157,6 +158,47 @@ class ImportTraceTest(unittest.TestCase):
         self.assertEqual(target["style"]["name"], diagnostic.strokes.HAND.name)
         failure = next(event for event in evidence["events"] if event["event"] == "first-unavailable")
         self.assertEqual((failure["where"], failure["function"]), ("after", "_polys"))
+
+    def test_target_outline_records_simplify_exception_and_restores_tracing(self):
+        available = [True]
+        previous_trace = sys.gettrace()
+        track = diagnostic.strokes.Track(1, 2, 3)
+
+        class Finder:
+            def __init__(self, *_args):
+                pass
+
+            def find_spec(self, _name):
+                return type("Spec", (), {"origin": "plugin.py"})() if available[0] else None
+
+        class FakePath:
+            def simplify(self, **_kwargs):
+                available[0] = False
+                raise ValueError("probe")
+
+        def outline(_tracks, _style):
+            path = diagnostic.strokes._polys([])
+            try:
+                path.simplify(fix_winding=True)
+            except ValueError:
+                return path
+
+        def sheet(_path):
+            diagnostic.strokes.outline([track], diagnostic.strokes.HAND)
+
+        with tempfile.TemporaryDirectory() as directory, patch.object(
+            diagnostic.importlib.machinery, "FileFinder", Finder
+        ), patch.object(diagnostic, "snapshot", return_value=[]), patch.object(
+            diagnostic.strokes, "outline", outline
+        ), patch.object(diagnostic.strokes, "_polys", return_value=FakePath()), patch.object(
+            diagnostic.specimens, "sheet", sheet
+        ):
+            diagnostic.trace_boundaries(Path(directory), target_outline=1)
+            evidence = json.loads((Path(directory) / "boundary-trace.json").read_text())
+        self.assertIs(sys.gettrace(), previous_trace)
+        failure = next(event for event in evidence["events"] if event["event"] == "first-unavailable")
+        self.assertEqual((failure["where"], failure["function"]), ("exception", "outline-step"))
+        self.assertTrue(any(event.get("exception_type") == "ValueError" for event in evidence["events"]))
 
 
 if __name__ == "__main__":
