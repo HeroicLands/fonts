@@ -366,6 +366,45 @@ def trace_boundaries(out, target_outline=308):
             print(f"Could not record boundary trace: {error}", file=sys.stderr)
 
 
+def probe_drawing_boundary(out, target_outline=308):
+    """Run the drawing sequence through the selected outline in a fresh process."""
+    out.mkdir(parents=True, exist_ok=True)
+    original = strokes.outline
+    evidence = {"target_outline": target_outline, "outlines": 0}
+
+    class BoundaryReached(Exception):
+        pass
+
+    def finder_state():
+        return [getattr(importlib.machinery.FileFinder(path, *_get_supported_file_loaders())
+                        .find_spec("PIL.PngImagePlugin"), "origin", None)
+                for path in sys.modules["PIL"].__path__]
+
+    def bounded_outline(*args, **kwargs):
+        evidence["outlines"] += 1
+        if evidence["outlines"] == target_outline:
+            evidence["before_outline"] = finder_state()
+        result = original(*args, **kwargs)
+        if evidence["outlines"] == target_outline:
+            evidence["after_outline"] = finder_state()
+            raise BoundaryReached
+        return result
+
+    try:
+        strokes.outline = bounded_outline
+        snapshot()
+        try:
+            specimens.sheet(out / "boundary-sheet.png")
+        except BoundaryReached:
+            evidence["boundary_reached"] = True
+        else:
+            raise RuntimeError("drawing finished before the target outline")
+    finally:
+        strokes.outline = original
+        (out / "drawing-boundary-probe.json").write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(evidence, indent=2))
+
+
 def probe_simplify(out, input_file):
     """Check finder availability around one captured path in a fresh process."""
     out.mkdir(parents=True, exist_ok=True)
@@ -468,7 +507,7 @@ def compare(root):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("operation", choices=("render", "trace-render", "trace-boundaries", "compare", "probe-import", "probe-snapshot", "probe-drawing", "probe-simplify"), help="render sheets, probe the renderer, or compare recorded sheets")
+    parser.add_argument("operation", choices=("render", "trace-render", "trace-boundaries", "compare", "probe-import", "probe-snapshot", "probe-drawing", "probe-simplify", "probe-drawing-boundary"), help="render sheets, probe the renderer, or compare recorded sheets")
     parser.add_argument("output", type=Path, help="evidence directory for the selected operation")
     parser.add_argument("--input", type=Path, help="captured hulls for the simplify probe")
     args = parser.parse_args()
@@ -478,6 +517,8 @@ def main():
         trace_render(args.output)
     elif args.operation == "trace-boundaries":
         trace_boundaries(args.output)
+    elif args.operation == "probe-drawing-boundary":
+        probe_drawing_boundary(args.output)
     elif args.operation == "probe-simplify":
         if args.input is None:
             parser.error("probe-simplify requires --input")

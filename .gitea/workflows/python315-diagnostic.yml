@@ -285,6 +285,18 @@ jobs:
                       if [ -f "$dir/simplify-probe.json" ]; then
                           cat "$dir/simplify-probe.json"
                       fi
+                      if env -u PYTHONHOME -u PYTHONPATH LD_LIBRARY_PATH="$runtime_lib" "$python" tools/veldikko/python315_diagnostic.py probe-drawing-boundary "$dir" > "$dir/drawing-boundary-probe.log" 2>&1; then
+                          printf 'Exit status: 0\n' >> "$dir/drawing-boundary-probe.log"
+                      else
+                          code=$?
+                          printf 'Exit status: %s\n' "$code" >> "$dir/drawing-boundary-probe.log"
+                          result=1
+                      fi
+                      printf '\n--- %s drawing boundary probe ---\n' "$version"
+                      cat "$dir/drawing-boundary-probe.log"
+                      if [ -f "$dir/drawing-boundary-probe.json" ]; then
+                          cat "$dir/drawing-boundary-probe.json"
+                      fi
                   done
                   exit "$result"
             - name: Show Pillow registry evidence
