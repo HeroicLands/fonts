@@ -254,11 +254,9 @@ jobs:
               run: |
                   root="$RUNNER_TEMP/veldikko-python315"
                   input="$root/python313/boundaries/target-hulls.json"
-                  if [ ! -s "$input" ]; then
-                      echo 'The control did not capture the target hulls' >&2
-                      exit 1
+                  if [ -s "$input" ]; then
+                      cp "$input" "$root/python313/target-hulls.json"
                   fi
-                  cp "$input" "$root/python313/target-hulls.json"
                   result=0
                   for version in python313 python3150 python3152; do
                       dir="$root/$version"
@@ -273,7 +271,10 @@ jobs:
                           fi
                           runtime_lib="$(dirname "$(dirname "$runtime")")/lib"
                       fi
-                      if env -u PYTHONHOME -u PYTHONPATH LD_LIBRARY_PATH="$runtime_lib" "$python" tools/veldikko/python315_diagnostic.py probe-simplify "$dir" --input "$input" > "$dir/simplify-probe.log" 2>&1; then
+                      if [ ! -s "$input" ]; then
+                          printf 'The control did not capture the target hulls\nExit status: 1\n' > "$dir/simplify-probe.log"
+                          result=1
+                      elif env -u PYTHONHOME -u PYTHONPATH LD_LIBRARY_PATH="$runtime_lib" "$python" tools/veldikko/python315_diagnostic.py probe-simplify "$dir" --input "$input" > "$dir/simplify-probe.log" 2>&1; then
                           printf 'Exit status: 0\n' >> "$dir/simplify-probe.log"
                       else
                           code=$?
