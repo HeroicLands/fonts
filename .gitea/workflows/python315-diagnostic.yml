@@ -266,7 +266,11 @@ jobs:
                       if [ "$version" = python313 ]; then
                           runtime_lib=
                       else
-                          runtime=$(cat "$dir/runtime-path.txt")
+                          if ! runtime=$(cat "$dir/runtime-path.txt") || [ -z "$runtime" ]; then
+                              printf 'Cannot read the runtime path for %s\n' "$version" | tee "$dir/simplify-probe.log" >&2
+                              result=1
+                              continue
+                          fi
                           runtime_lib="$(dirname "$(dirname "$runtime")")/lib"
                       fi
                       if env -u PYTHONHOME -u PYTHONPATH LD_LIBRARY_PATH="$runtime_lib" "$python" tools/veldikko/python315_diagnostic.py probe-simplify "$dir" --input "$input" > "$dir/simplify-probe.log" 2>&1; then
