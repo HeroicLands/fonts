@@ -263,7 +263,13 @@ jobs:
                   for version in python313 python3150 python3152; do
                       dir="$root/$version"
                       python="$dir/venv/bin/python"
-                      if "$python" tools/veldikko/python315_diagnostic.py probe-simplify "$dir" --input "$input" > "$dir/simplify-probe.log" 2>&1; then
+                      if [ "$version" = python313 ]; then
+                          runtime_lib=
+                      else
+                          runtime=$(cat "$dir/runtime-path.txt")
+                          runtime_lib="$(dirname "$(dirname "$runtime")")/lib"
+                      fi
+                      if env -u PYTHONHOME -u PYTHONPATH LD_LIBRARY_PATH="$runtime_lib" "$python" tools/veldikko/python315_diagnostic.py probe-simplify "$dir" --input "$input" > "$dir/simplify-probe.log" 2>&1; then
                           printf 'Exit status: 0\n' >> "$dir/simplify-probe.log"
                       else
                           code=$?
