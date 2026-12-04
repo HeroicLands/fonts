@@ -299,6 +299,7 @@ jobs:
                           cat "$dir/repeated-simplification.log"
                           if [ -f "$repeat_dir/simplify-probe.json" ]; then
                               cat "$repeat_dir/simplify-probe.json"
+                              cp "$repeat_dir/simplify-probe.json" "$dir/repeated-simplification.json"
                           fi
                       fi
                       if env -u PYTHONHOME -u PYTHONPATH LD_LIBRARY_PATH="$runtime_lib" "$python" tools/veldikko/python315_diagnostic.py probe-drawing-boundary "$dir" > "$dir/drawing-boundary-probe.log" 2>&1; then
