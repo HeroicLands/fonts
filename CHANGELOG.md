@@ -1,5 +1,15 @@
 # @heroiclands/fonts
 
+## 2.1.2
+
+**New fonts**
+
+- Add the Merazan font for the Taruzeli mercantile script.
+
+**Codes and characters**
+
+- Every sound font names an invisible code for each sound of the spelling guide, so encoded text can carry a sound the script does not draw.
+
 ## 2.1.1
 
 - Add the Teng Chou characters _gau_ (stone) at U+F111D and _gei_ (to seek) at U+F111E, so the Tantsou verse that uses them can be written in the script.
