@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="carrier.point.i" format="2">
+  <advance width="300"/>
+  <outline>
+    <contour>
+      <point x="118.38460969082652" y="320.6" type="line"/>
+      <point x="252.78460969082653" y="407.0" type="line"/>
+      <point x="211.21539030917347" y="383.0" type="line"/>
+      <point x="76.81539030917347" y="296.6" type="line"/>
+    </contour>
+    <contour>
+      <point x="107.06325784798622" y="293.87937668091035" type="line"/>
+      <point x="241.46325784798623" y="380.27937668091033" type="line"/>
+      <point x="222.53674215201377" y="409.72062331908967" type="line"/>
+      <point x="88.13674215201377" y="323.3206233190897" type="line"/>
+    </contour>
+    <component base="carrier"/>
+  </outline>
+</glyph>

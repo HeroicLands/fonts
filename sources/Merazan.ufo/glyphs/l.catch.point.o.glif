@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="l.catch.point.o" format="2">
+  <advance width="308"/>
+  <outline>
+    <contour>
+      <point x="108.38460969082652" y="-178.24266393759666" type="line"/>
+      <point x="242.78460969082653" y="-91.84266393759665" type="line"/>
+      <point x="201.21539030917347" y="-115.84266393759665" type="line"/>
+      <point x="66.81539030917347" y="-202.24266393759666" type="line"/>
+    </contour>
+    <contour>
+      <point x="97.06325784798622" y="-204.96328725668636" type="line"/>
+      <point x="231.46325784798623" y="-118.56328725668634" type="line"/>
+      <point x="212.53674215201377" y="-89.12204061850697" type="line"/>
+      <point x="78.13674215201377" y="-175.52204061850696" type="line"/>
+    </contour>
+    <component base="l.catch"/>
+  </outline>
+</glyph>

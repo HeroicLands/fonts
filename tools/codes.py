@@ -39,6 +39,7 @@ SCRIPTS = {
     "PirzathHand-Regular": "pirzath",
     "ThuravarkCarved-Regular": "thuravark",
     "QalezuHand-Regular": "qalezu",
+    "Merazan-Regular": "merazan",
     "KhelathiZethuGlyphs-Regular": "zethu",
     "TengChou-Regular": "tengchou",
     "ChalishPilamCommon-Regular": "chalish",

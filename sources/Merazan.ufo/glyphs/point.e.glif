@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="point.e" format="2">
+  <unicode hex="F0541"/>
+  <outline>
+    <contour>
+      <point x="-140.78460969082653" y="60.400000000000006" type="line"/>
+      <point x="99.21539030917347" y="60.400000000000006" type="line"/>
+      <point x="140.78460969082653" y="84.4" type="line"/>
+      <point x="-99.21539030917347" y="84.4" type="line"/>
+    </contour>
+  </outline>
+</glyph>

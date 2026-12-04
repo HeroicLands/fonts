@@ -41,6 +41,7 @@ FAMILIES = {
     "PirzathHand-Regular.ttf": "Pirzath Hand",
     "ThuravarkCarved-Regular.ttf": "Thuravark Carved",
     "QalezuHand-Regular.ttf": "Qalezu Hand",
+    "Merazan-Regular.ttf": "Merazan",
     "KhelathiZethuGlyphs-Regular.ttf": "Khelathi Zethu Glyphs",
     "SemaronKuriale-Regular.ttf": "Semaron Kuriale",
     "TengChou-Regular.ttf": "Teng Chou",

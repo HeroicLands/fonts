@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="y.dbl" format="2">
+  <advance width="342"/>
+  <unicode hex="F052B"/>
+  <outline>
+    <component base="y"/>
+    <component base="doubling" xOffset="173" yOffset="-109"/>
+  </outline>
+</glyph>

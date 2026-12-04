@@ -256,6 +256,32 @@ class PermanentMetadataTests(unittest.TestCase):
         self.assertGreater(self.report.failures["shared-cmap"], 0)
 
 
+class BaselineFamiliesTests(unittest.TestCase):
+    def test_complete_historical_family_excludes_new_family(self):
+        files = {"QalezuHand-Regular.ttf", "QalezuHand-Regular.woff2"}
+        self.assertEqual(proof.baseline_family_names(files), {"QalezuHand"})
+        self.assertNotIn("Merazan", proof.baseline_family_names(files))
+
+    def test_only_historical_faces_open_baseline_files(self):
+        args = SimpleNamespace(built=Path("built"), baseline=Path("baseline"), layout=Path("layout"))
+        for family, expected in (("Merazan", 2), ("QalezuHand", 4)):
+            with self.subTest(family=family), \
+                 patch.object(proof, "Face", return_value=SimpleNamespace(font=None)) as face, \
+                 patch.object(proof, "tables", return_value={}), \
+                 patch.object(proof, "select_capture", side_effect=RuntimeError("stop")):
+                with self.assertRaisesRegex(RuntimeError, "stop"):
+                    proof.prove_face(family, args, {}, {}, None, {"QalezuHand"})
+                self.assertEqual(face.call_count, expected)
+                paths = [call.args[0] for call in face.call_args_list]
+                self.assertEqual(sum(path.parent == args.baseline for path in paths), expected - 2)
+
+    def test_incomplete_unknown_and_empty_baselines_fail(self):
+        for files in ({"QalezuHand-Regular.ttf"},
+                      {"Missing-Regular.ttf", "Missing-Regular.woff2"}, set()):
+            with self.subTest(files=files), self.assertRaises(ValueError):
+                proof.baseline_family_names(files)
+
+
 class ProofModeTests(unittest.TestCase):
     def test_permanent_mode_does_not_load_the_transition_baseline(self):
         self.check_mode(False)
@@ -275,12 +301,15 @@ class ProofModeTests(unittest.TestCase):
             def validate(args, report):
                 if invalid:
                     raise ValueError("baseline hash mismatch")
+                return {"QalezuHand"}
             with (patch("sys.argv", args), patch.object(proof, "registry", return_value=({}, {})),
                   patch.object(proof, "verify_baseline", side_effect=validate) as baseline,
                   patch.object(proof, "prove_face") as face):
                 self.assertEqual(proof.main(), int(invalid))
             self.assertEqual(baseline.call_count, int(transition))
             self.assertEqual(face.call_count, 0 if invalid else len(proof.FIXTURES))
+            for call in face.call_args_list:
+                self.assertEqual(call.args[-1], {"QalezuHand"} if transition else set())
             report = json.loads((out / "report.json").read_text())
             self.assertEqual(report["mode"], "transition" if transition else "metadata")
             self.assertEqual(bool(report["failures"]), invalid)

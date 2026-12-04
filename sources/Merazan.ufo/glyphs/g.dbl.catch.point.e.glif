@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="g.dbl.catch.point.e" format="2">
+  <advance width="302"/>
+  <outline>
+    <contour>
+      <point x="11.215390309173472" y="949.6" type="line"/>
+      <point x="251.21539030917347" y="949.6" type="line"/>
+      <point x="292.7846096908265" y="973.6" type="line"/>
+      <point x="52.78460969082653" y="973.6" type="line"/>
+    </contour>
+    <component base="g.dbl.catch"/>
+  </outline>
+</glyph>

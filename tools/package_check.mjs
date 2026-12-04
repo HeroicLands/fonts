@@ -15,7 +15,7 @@
  * - `fonts.css` names a URL that is not packed;
  * - a font in `fonts/` has no `@font-face` rule that names it;
  * - a family's class in `fonts.css` is missing or lacks `font-synthesis: none`, so a
- *   bold or italic run would be synthesized;
+ *   bold or italic run would be synthesized, or lacks its declared line height;
  * - `fonts.json` names a font file that is not packed, or a
  *   package export names a file that is not packed.
  *
@@ -98,8 +98,17 @@ export function findings({ packed, files, css, fontFiles, manifest, exports = {}
         for (const entry of manifest.families ?? []) {
             const rule = css.match(new RegExp(`\\.${entry.class}\\s*\\{([^}]*)\\}`));
             if (!rule) found.push(`fonts.css: no .${entry.class} rule for ${entry.name}`);
-            else if (!/font-synthesis:\s*none\s*;/.test(rule[1])) {
-                found.push(`fonts.css: .${entry.class} lacks font-synthesis: none`);
+            else {
+                if (!/font-synthesis:\s*none\s*;/.test(rule[1])) {
+                    found.push(`fonts.css: .${entry.class} lacks font-synthesis: none`);
+                }
+                const lineHeight = rule[1].match(/line-height:\s*([\d.]+)\s*;/);
+                if (
+                    entry.lineHeight !== undefined &&
+                    Number(lineHeight?.[1]) !== entry.lineHeight
+                ) {
+                    found.push(`fonts.css: .${entry.class} lacks its declared line height`);
+                }
             }
         }
     }

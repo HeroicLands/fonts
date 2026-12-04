@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="gh.dbl.catch.point.u" format="2">
+  <advance width="301"/>
+  <outline>
+    <contour>
+      <point x="1.1769145362397921" y="-278.6" type="line"/>
+      <point x="181.1769145362398" y="-149.0" type="line"/>
+      <point x="118.82308546376021" y="-185.0" type="line"/>
+      <point x="-61.17691453623979" y="-314.6" type="line"/>
+    </contour>
+    <contour>
+      <point x="118.82308546376021" y="-185.0" type="line"/>
+      <point x="298.8230854637602" y="-314.6" type="line"/>
+      <point x="361.1769145362398" y="-278.6" type="line"/>
+      <point x="181.1769145362398" y="-149.0" type="line"/>
+    </contour>
+    <component base="gh.dbl.catch"/>
+  </outline>
+</glyph>

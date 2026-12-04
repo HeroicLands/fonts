@@ -47,6 +47,7 @@ FOLDERS = {
     **LTR_FOLDERS,
     "hl-thuravark-carved-bound": "thuravark-carved-bound",
     "hl-qalezu-hand": "qalezu-hand",
+    "hl-merazan": "merazan",
     "hl-khelathi-zethu-glyphs": "khelathi-zethu-glyphs",
     "hl-veldikko": "veldikko",
     "hl-vedyakshara-classical": "vedyakshara-classical",

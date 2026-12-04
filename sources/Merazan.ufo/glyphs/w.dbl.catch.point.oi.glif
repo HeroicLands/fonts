@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="w.dbl.catch.point.oi" format="2">
+  <advance width="382"/>
+  <outline>
+    <contour>
+      <point x="50.15177714378524" y="804.6" type="line"/>
+      <point x="290.15177714378524" y="804.6" type="line"/>
+      <point x="331.7209965254383" y="828.6" type="line"/>
+      <point x="91.7209965254383" y="828.6" type="line"/>
+    </contour>
+    <contour>
+      <point x="149.3209965254383" y="939.8000000000001" type="line"/>
+      <point x="283.7209965254383" y="1026.2" type="line"/>
+      <point x="242.15177714378524" y="1002.2" type="line"/>
+      <point x="107.75177714378523" y="915.8000000000001" type="line"/>
+    </contour>
+    <contour>
+      <point x="137.999644682598" y="913.0793766809104" type="line"/>
+      <point x="272.39964468259797" y="999.4793766809104" type="line"/>
+      <point x="253.47312898662554" y="1028.9206233190898" type="line"/>
+      <point x="119.07312898662553" y="942.5206233190897" type="line"/>
+    </contour>
+    <component base="w.dbl.catch"/>
+  </outline>
+</glyph>

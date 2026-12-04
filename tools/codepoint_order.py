@@ -79,6 +79,13 @@ BLOCKS = [
     },
     {
         "start": 0xF0500,
+        "end": 0xF05FF,
+        "use": "Merazan: signs, pointing, digits and punctuation",
+        "direction": "left to right",
+        "families": ["Merazan"],
+    },
+    {
+        "start": 0xF0600,
         "end": 0xF0FFF,
         "use": "Reserved for the remaining alphabets and syllabaries, 256 code points each as they are assigned",
         "direction": "left to right",
@@ -329,8 +336,11 @@ def _ceremonial():
 
 CEREMONIAL = _ceremonial()
 
+MERAZAN = (0xF0500, 0xF05FF, [(r["kind"], int(r["codepoint"][2:], 16), [r["glyph"]]) for r in json.loads((ROOT / "tools/merazan/encoding.json").read_text())["glyphs"]])
+
 # Font file stem -> block.
 LTR = {
+    "Merazan-Regular": MERAZAN,
     "SemaronKuriale-Regular": SEMARON,
     "PirzathCarved-Regular": PIRZATH,
     "PirzathHand-Regular": PIRZATH,

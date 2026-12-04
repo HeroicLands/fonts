@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="k.dbl.catch.point.au" format="2">
+  <advance width="302"/>
+  <outline>
+    <contour>
+      <point x="52.78460969082653" y="819.8000000000001" type="line"/>
+      <point x="172.78460969082653" y="906.2" type="line"/>
+      <point x="131.21539030917347" y="882.2" type="line"/>
+      <point x="11.215390309173472" y="795.8000000000001" type="line"/>
+    </contour>
+    <contour>
+      <point x="131.21539030917347" y="882.2" type="line"/>
+      <point x="251.21539030917347" y="795.8000000000001" type="line"/>
+      <point x="292.7846096908265" y="819.8000000000001" type="line"/>
+      <point x="172.78460969082653" y="906.2" type="line"/>
+    </contour>
+    <contour>
+      <point x="11.215390309173472" y="964.6" type="line"/>
+      <point x="251.21539030917347" y="964.6" type="line"/>
+      <point x="292.7846096908265" y="988.6" type="line"/>
+      <point x="52.78460969082653" y="988.6" type="line"/>
+    </contour>
+    <component base="k.dbl.catch"/>
+  </outline>
+</glyph>

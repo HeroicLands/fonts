@@ -154,21 +154,13 @@ half-finished diagnosis.
 "Done" is what the build and its checks assert:
 
 - `./build.sh` — builds every font from its UFO under `sources/`
-- `python tools/pirzath/check_font.py` — checks the built Pirzath Carved font
-- `python tools/pirzath-hand/check_font.py` — checks the built Pirzath Hand font and its spacing
-- `python tools/thuravark-carved/check_font.py` — checks the built Thuravark Carved font
-- `python tools/khelathi-zethu-glyphs/check_font.py` — checks the built Khelathi Zethu Glyphs font against `tools/khelathi-zethu-glyphs/encoding.json`
-- `python tools/qalezu-hand/check_font.py` — checks the built Qalezu Hand font against `tools/qalezu-hand/encoding.json`
-- `python tools/semaron-kuriale/check_font.py` — checks the built Semaron Kuriale font and the catch on its base
 - `python tools/notdef_box.py` — checks that every character a font does not use maps to the box
 - `python tools/font_names.py` — checks that every font carries its family name on both name platforms and declares no Latin support
-- `python tools/<font>/guard.py` — shapes each font's fixtures, sequences of its glyph codes, and asserts the glyphs they give
 - `python tools/codes_guard.py` — checks that every character of every font has exactly one glyph code
-- `python tools/check.py` — runs every check at once, as CI does
+- `python tools/check.py` — runs every check at once, as CI does; its `FONTS` table names each face and its font-specific checks
 
 A change to a font commits the rebuilt files in `fonts/` with it, and a change to
-the design updates `design/pirzath.md`, `design/pirzath-hand.md`,
-`design/thuravark-carved.md`, `design/qalezu-hand.md` or `design/semaron-kuriale.md`.
+the design updates the corresponding `design/<font>.md` note.
 
 ## 7. Which repository does an issue belong in?
 

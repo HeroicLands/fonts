@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="q.dbl.catch" format="2">
+  <advance width="559"/>
+  <outline>
+    <component base="q"/>
+    <component base="doubling" xOffset="279" yOffset="-79"/>
+    <component base="catchdots" xOffset="279" yOffset="558"/>
+  </outline>
+</glyph>

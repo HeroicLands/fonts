@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="q.catch.point.au" format="2">
+  <advance width="559"/>
+  <outline>
+    <contour>
+      <point x="180.47496720541432" y="785.8000000000001" type="line"/>
+      <point x="300.4749672054143" y="872.2" type="line"/>
+      <point x="258.90574782376126" y="848.2" type="line"/>
+      <point x="138.90574782376126" y="761.8000000000001" type="line"/>
+    </contour>
+    <contour>
+      <point x="258.90574782376126" y="848.2" type="line"/>
+      <point x="378.90574782376126" y="761.8000000000001" type="line"/>
+      <point x="420.4749672054143" y="785.8000000000001" type="line"/>
+      <point x="300.4749672054143" y="872.2" type="line"/>
+    </contour>
+    <contour>
+      <point x="138.90574782376126" y="930.6" type="line"/>
+      <point x="378.90574782376126" y="930.6" type="line"/>
+      <point x="420.4749672054143" y="954.6" type="line"/>
+      <point x="180.47496720541432" y="954.6" type="line"/>
+    </contour>
+    <component base="q.catch"/>
+  </outline>
+</glyph>

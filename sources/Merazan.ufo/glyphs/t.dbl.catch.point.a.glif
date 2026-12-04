@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="t.dbl.catch.point.a" format="2">
+  <advance width="496"/>
+  <outline>
+    <contour>
+      <point x="148.71935766596923" y="866.8000000000001" type="line"/>
+      <point x="268.71935766596926" y="953.2" type="line"/>
+      <point x="227.15013828431617" y="929.2" type="line"/>
+      <point x="107.15013828431617" y="842.8000000000001" type="line"/>
+    </contour>
+    <contour>
+      <point x="227.15013828431617" y="929.2" type="line"/>
+      <point x="347.1501382843162" y="842.8000000000001" type="line"/>
+      <point x="388.71935766596926" y="866.8000000000001" type="line"/>
+      <point x="268.71935766596926" y="953.2" type="line"/>
+    </contour>
+    <component base="t.dbl.catch"/>
+  </outline>
+</glyph>

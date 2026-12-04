@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="w.catch" format="2">
+  <advance width="382"/>
+  <outline>
+    <component base="w"/>
+    <component base="catchdots" xOffset="192" yOffset="572"/>
+  </outline>
+</glyph>

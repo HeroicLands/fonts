@@ -51,6 +51,20 @@ test("a family without a class rule is a finding", () => {
     assert.equal(check(altered).length, 1);
 });
 
+test("the Merazan class keeps its declared line height", () => {
+    const validate = (stylesheet) =>
+        findings({
+            packed: [],
+            files: [],
+            css: stylesheet,
+            fontFiles: [],
+            manifest,
+            exports: {},
+        }).filter((message) => message.includes("declared line height"));
+    assert.deepEqual(validate(css), []);
+    assert.equal(validate(css.replace("line-height: 1.725;", "line-height: 1.6;")).length, 1);
+});
+
 test("a packed file that is not a font, a chart or the manifest is a finding", () => {
     const messages = findings({
         packed: ["tools/pirzath/guard.py"],

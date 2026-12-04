@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="n.dbl.catch.point.au" format="2">
+  <advance width="476"/>
+  <outline>
+    <contour>
+      <point x="138.6760956965991" y="735.8000000000001" type="line"/>
+      <point x="258.6760956965991" y="822.2" type="line"/>
+      <point x="217.10687631494605" y="798.2" type="line"/>
+      <point x="97.10687631494605" y="711.8000000000001" type="line"/>
+    </contour>
+    <contour>
+      <point x="217.10687631494605" y="798.2" type="line"/>
+      <point x="337.106876314946" y="711.8000000000001" type="line"/>
+      <point x="378.6760956965991" y="735.8000000000001" type="line"/>
+      <point x="258.6760956965991" y="822.2" type="line"/>
+    </contour>
+    <contour>
+      <point x="97.10687631494605" y="880.6" type="line"/>
+      <point x="337.106876314946" y="880.6" type="line"/>
+      <point x="378.6760956965991" y="904.6" type="line"/>
+      <point x="138.6760956965991" y="904.6" type="line"/>
+    </contour>
+    <component base="n.dbl.catch"/>
+  </outline>
+</glyph>

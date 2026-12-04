@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="y.point.e" format="2">
+  <advance width="342"/>
+  <outline>
+    <contour>
+      <point x="30.11469080288728" y="745.4405183549043" type="line"/>
+      <point x="270.11469080288725" y="745.4405183549043" type="line"/>
+      <point x="311.6839101845403" y="769.4405183549043" type="line"/>
+      <point x="71.68391018454034" y="769.4405183549043" type="line"/>
+    </contour>
+    <component base="y"/>
+  </outline>
+</glyph>

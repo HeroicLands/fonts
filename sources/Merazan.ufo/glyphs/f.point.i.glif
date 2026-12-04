@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="f.point.i" format="2">
+  <advance width="465"/>
+  <outline>
+    <contour>
+      <point x="190.71143630751777" y="509.54447199197966" type="line"/>
+      <point x="325.1114363075178" y="595.9444719919796" type="line"/>
+      <point x="283.54221692586475" y="571.9444719919796" type="line"/>
+      <point x="149.14221692586472" y="485.54447199197966" type="line"/>
+    </contour>
+    <contour>
+      <point x="179.39008446467747" y="482.82384867289" type="line"/>
+      <point x="313.7900844646775" y="569.22384867289" type="line"/>
+      <point x="294.8635687687051" y="598.6650953110693" type="line"/>
+      <point x="160.46356876870502" y="512.2650953110693" type="line"/>
+    </contour>
+    <component base="f"/>
+  </outline>
+</glyph>

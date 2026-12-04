@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="l.point.ai" format="2">
+  <advance width="308"/>
+  <outline>
+    <contour>
+      <point x="54.63931832766315" y="-178.24266393759666" type="line"/>
+      <point x="174.63931832766315" y="-91.84266393759665" type="line"/>
+      <point x="133.0700989460101" y="-115.84266393759665" type="line"/>
+      <point x="13.070098946010091" y="-202.24266393759666" type="line"/>
+    </contour>
+    <contour>
+      <point x="133.0700989460101" y="-115.84266393759665" type="line"/>
+      <point x="253.0700989460101" y="-202.24266393759666" type="line"/>
+      <point x="294.63931832766315" y="-178.24266393759666" type="line"/>
+      <point x="174.63931832766315" y="-91.84266393759665" type="line"/>
+    </contour>
+    <contour>
+      <point x="54.63931832766315" y="-318.2426639375966" type="line"/>
+      <point x="174.63931832766315" y="-231.84266393759663" type="line"/>
+      <point x="133.0700989460101" y="-255.84266393759663" type="line"/>
+      <point x="13.070098946010091" y="-342.2426639375966" type="line"/>
+    </contour>
+    <contour>
+      <point x="133.0700989460101" y="-255.84266393759663" type="line"/>
+      <point x="253.0700989460101" y="-342.2426639375966" type="line"/>
+      <point x="294.63931832766315" y="-318.2426639375966" type="line"/>
+      <point x="174.63931832766315" y="-231.84266393759663" type="line"/>
+    </contour>
+    <component base="l"/>
+  </outline>
+</glyph>

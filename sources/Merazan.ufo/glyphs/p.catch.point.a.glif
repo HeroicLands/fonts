@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="p.catch.point.a" format="2">
+  <advance width="568"/>
+  <outline>
+    <contour>
+      <point x="184.8717014256885" y="675.8000000000001" type="line"/>
+      <point x="304.8717014256885" y="762.2" type="line"/>
+      <point x="263.30248204403546" y="738.2" type="line"/>
+      <point x="143.30248204403546" y="651.8000000000001" type="line"/>
+    </contour>
+    <contour>
+      <point x="263.30248204403546" y="738.2" type="line"/>
+      <point x="383.30248204403546" y="651.8000000000001" type="line"/>
+      <point x="424.8717014256885" y="675.8000000000001" type="line"/>
+      <point x="304.8717014256885" y="762.2" type="line"/>
+    </contour>
+    <component base="p.catch"/>
+  </outline>
+</glyph>

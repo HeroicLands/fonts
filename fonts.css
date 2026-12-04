@@ -27,6 +27,13 @@
 }
 
 @font-face {
+    font-family: "Merazan";
+    src: url("fonts/Merazan-Regular.woff2") format("woff2"),
+        url("fonts/Merazan-Regular.ttf") format("truetype");
+    font-display: swap;
+}
+
+@font-face {
     font-family: "Pirzath Carved";
     src: url("fonts/PirzathCarved-Regular.woff2") format("woff2"),
         url("fonts/PirzathCarved-Regular.ttf") format("truetype");
@@ -105,6 +112,13 @@
     font-feature-settings: normal;
     font-synthesis: none;
     direction: rtl;
+}
+
+.hl-merazan {
+    font-family: "Merazan";
+    font-feature-settings: normal;
+    font-synthesis: none;
+    line-height: 1.725;
 }
 
 .hl-pirzath-carved {

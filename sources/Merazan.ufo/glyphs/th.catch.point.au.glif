@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="th.catch.point.au" format="2">
+  <advance width="347"/>
+  <outline>
+    <contour>
+      <point x="74.64147557631449" y="848.8000000000001" type="line"/>
+      <point x="194.6414755763145" y="935.2" type="line"/>
+      <point x="153.07225619466143" y="911.2" type="line"/>
+      <point x="33.072256194661435" y="824.8000000000001" type="line"/>
+    </contour>
+    <contour>
+      <point x="153.07225619466143" y="911.2" type="line"/>
+      <point x="273.07225619466146" y="824.8000000000001" type="line"/>
+      <point x="314.6414755763145" y="848.8000000000001" type="line"/>
+      <point x="194.6414755763145" y="935.2" type="line"/>
+    </contour>
+    <contour>
+      <point x="33.072256194661435" y="993.6" type="line"/>
+      <point x="273.07225619466146" y="993.6" type="line"/>
+      <point x="314.6414755763145" y="1017.6" type="line"/>
+      <point x="74.64147557631449" y="1017.6" type="line"/>
+    </contour>
+    <component base="th.catch"/>
+  </outline>
+</glyph>

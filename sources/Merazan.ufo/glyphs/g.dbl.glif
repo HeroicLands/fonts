@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="g.dbl" format="2">
+  <advance width="302"/>
+  <unicode hex="F051D"/>
+  <outline>
+    <component base="k"/>
+    <component base="dab" xOffset="152" yOffset="579"/>
+    <component base="doubling" xOffset="152" yOffset="-79"/>
+  </outline>
+</glyph>

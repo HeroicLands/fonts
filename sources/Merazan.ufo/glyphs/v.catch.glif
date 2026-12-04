@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="v.catch" format="2">
+  <advance width="465"/>
+  <outline>
+    <component base="f.catch"/>
+    <component base="dab" xOffset="232.32682661669125" yOffset="608.9444719919796"/>
+  </outline>
+</glyph>

@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="sh.catch.point.o" format="2">
+  <advance width="450"/>
+  <outline>
+    <contour>
+      <point x="183.06808161902524" y="-132.57691453623977" type="line"/>
+      <point x="317.46808161902527" y="-46.17691453623979" type="line"/>
+      <point x="275.8988622373722" y="-70.17691453623979" type="line"/>
+      <point x="141.49886223737218" y="-156.57691453623977" type="line"/>
+    </contour>
+    <contour>
+      <point x="171.74672977618494" y="-159.29753785532947" type="line"/>
+      <point x="306.14672977618494" y="-72.89753785532949" type="line"/>
+      <point x="287.22021408021254" y="-43.4562912171501" type="line"/>
+      <point x="152.82021408021248" y="-129.85629121715007" type="line"/>
+    </contour>
+    <component base="sh.catch"/>
+  </outline>
+</glyph>

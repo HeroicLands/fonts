@@ -188,6 +188,7 @@ FACES = {
     "ThuravarkCarved": (_thuravark_lines, "ltr", {}),
     "SemaronKuriale": (_semaron_lines, "ltr", {}),
     "QalezuHand": (_qalezu_lines, "rtl", {}),
+    "Merazan": (lambda: [_load("merazan_specimens", TOOLS / "merazan" / "specimens.py").TEXT], "ltr", {}),
     "KhelathiZethuGlyphs": (_zethu_lines, "rtl", {}),
     "TengChou": (_teng_chou_lines, "ltr", {}),
     "ChalishPilamCommon": (_chalish_lines, "ltr", {}),

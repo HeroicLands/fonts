@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="g" format="2">
+  <advance width="302"/>
+  <unicode hex="F0506"/>
+  <anchor x="152" y="-79" name="doubling"/>
+  <anchor x="152" y="717" name="catch"/>
+  <outline>
+    <component base="k"/>
+    <component base="dab" xOffset="152" yOffset="579"/>
+  </outline>
+</glyph>

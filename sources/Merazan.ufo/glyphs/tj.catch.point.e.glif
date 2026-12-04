@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="tj.catch.point.e" format="2">
+  <advance width="635"/>
+  <outline>
+    <contour>
+      <point x="176.76357104853054" y="1001.6" type="line"/>
+      <point x="416.76357104853054" y="1001.6" type="line"/>
+      <point x="458.3327904301836" y="1025.6" type="line"/>
+      <point x="218.3327904301836" y="1025.6" type="line"/>
+    </contour>
+    <component base="tj.catch"/>
+  </outline>
+</glyph>

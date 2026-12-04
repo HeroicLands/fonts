@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="gh.catch.point.ai" format="2">
+  <advance width="301"/>
+  <outline>
+    <contour>
+      <point x="50.78460969082653" y="-132.57691453623977" type="line"/>
+      <point x="170.78460969082653" y="-46.17691453623979" type="line"/>
+      <point x="129.21539030917347" y="-70.17691453623979" type="line"/>
+      <point x="9.215390309173472" y="-156.57691453623977" type="line"/>
+    </contour>
+    <contour>
+      <point x="129.21539030917347" y="-70.17691453623979" type="line"/>
+      <point x="249.21539030917347" y="-156.57691453623977" type="line"/>
+      <point x="290.7846096908265" y="-132.57691453623977" type="line"/>
+      <point x="170.78460969082653" y="-46.17691453623979" type="line"/>
+    </contour>
+    <contour>
+      <point x="50.78460969082653" y="-272.57691453623977" type="line"/>
+      <point x="170.78460969082653" y="-186.1769145362398" type="line"/>
+      <point x="129.21539030917347" y="-210.1769145362398" type="line"/>
+      <point x="9.215390309173472" y="-296.57691453623977" type="line"/>
+    </contour>
+    <contour>
+      <point x="129.21539030917347" y="-210.1769145362398" type="line"/>
+      <point x="249.21539030917347" y="-296.57691453623977" type="line"/>
+      <point x="290.7846096908265" y="-272.57691453623977" type="line"/>
+      <point x="170.78460969082653" y="-186.1769145362398" type="line"/>
+    </contour>
+    <component base="gh.catch"/>
+  </outline>
+</glyph>

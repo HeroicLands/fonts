@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="kh.catch.point.i" format="2">
+  <advance width="301"/>
+  <outline>
+    <contour>
+      <point x="108.38460969082652" y="848.8000000000001" type="line"/>
+      <point x="242.78460969082653" y="935.2" type="line"/>
+      <point x="201.21539030917347" y="911.2" type="line"/>
+      <point x="66.81539030917347" y="824.8000000000001" type="line"/>
+    </contour>
+    <contour>
+      <point x="97.06325784798622" y="822.0793766809104" type="line"/>
+      <point x="231.46325784798623" y="908.4793766809104" type="line"/>
+      <point x="212.53674215201377" y="937.9206233190897" type="line"/>
+      <point x="78.13674215201377" y="851.5206233190897" type="line"/>
+    </contour>
+    <component base="kh.catch"/>
+  </outline>
+</glyph>

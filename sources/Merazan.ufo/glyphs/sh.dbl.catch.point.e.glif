@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="sh.dbl.catch.point.e" format="2">
+  <advance width="450"/>
+  <outline>
+    <contour>
+      <point x="83.89886223737219" y="788.6" type="line"/>
+      <point x="323.8988622373722" y="788.6" type="line"/>
+      <point x="365.46808161902527" y="812.6" type="line"/>
+      <point x="125.46808161902524" y="812.6" type="line"/>
+    </contour>
+    <component base="sh.dbl.catch"/>
+  </outline>
+</glyph>

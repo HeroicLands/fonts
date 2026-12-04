@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="gh.catch" format="2">
+  <advance width="301"/>
+  <outline>
+    <component base="kh"/>
+    <component base="dab" xOffset="150" yOffset="579"/>
+    <component base="catchdots" xOffset="150" yOffset="717"/>
+  </outline>
+</glyph>

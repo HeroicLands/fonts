@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="d.catch.point.e" format="2">
+  <advance width="496"/>
+  <outline>
+    <contour>
+      <point x="107.15013828431617" y="949.6" type="line"/>
+      <point x="347.1501382843162" y="949.6" type="line"/>
+      <point x="388.71935766596926" y="973.6" type="line"/>
+      <point x="148.71935766596923" y="973.6" type="line"/>
+    </contour>
+    <component base="d.catch"/>
+  </outline>
+</glyph>

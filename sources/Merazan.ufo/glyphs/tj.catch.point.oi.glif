@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="tj.catch.point.oi" format="2">
+  <advance width="635"/>
+  <outline>
+    <contour>
+      <point x="176.76357104853054" y="1001.6" type="line"/>
+      <point x="416.76357104853054" y="1001.6" type="line"/>
+      <point x="458.3327904301836" y="1025.6" type="line"/>
+      <point x="218.3327904301836" y="1025.6" type="line"/>
+    </contour>
+    <contour>
+      <point x="275.93279043018356" y="1136.8" type="line"/>
+      <point x="410.3327904301836" y="1223.2" type="line"/>
+      <point x="368.76357104853054" y="1199.2" type="line"/>
+      <point x="234.36357104853053" y="1112.8" type="line"/>
+    </contour>
+    <contour>
+      <point x="264.6114385873433" y="1110.0793766809102" type="line"/>
+      <point x="399.0114385873433" y="1196.4793766809103" type="line"/>
+      <point x="380.0849228913708" y="1225.9206233190898" type="line"/>
+      <point x="245.68492289137083" y="1139.5206233190897" type="line"/>
+    </contour>
+    <component base="tj.catch"/>
+  </outline>
+</glyph>

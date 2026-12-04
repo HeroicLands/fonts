@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="kh.dbl.catch.point.ai" format="2">
+  <advance width="301"/>
+  <outline>
+    <contour>
+      <point x="50.78460969082653" y="-241.39999999999998" type="line"/>
+      <point x="170.78460969082653" y="-155.0" type="line"/>
+      <point x="129.21539030917347" y="-179.0" type="line"/>
+      <point x="9.215390309173472" y="-265.4" type="line"/>
+    </contour>
+    <contour>
+      <point x="129.21539030917347" y="-179.0" type="line"/>
+      <point x="249.21539030917347" y="-265.4" type="line"/>
+      <point x="290.7846096908265" y="-241.39999999999998" type="line"/>
+      <point x="170.78460969082653" y="-155.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="50.78460969082653" y="-381.4" type="line"/>
+      <point x="170.78460969082653" y="-295.0" type="line"/>
+      <point x="129.21539030917347" y="-319.0" type="line"/>
+      <point x="9.215390309173472" y="-405.4" type="line"/>
+    </contour>
+    <contour>
+      <point x="129.21539030917347" y="-319.0" type="line"/>
+      <point x="249.21539030917347" y="-405.4" type="line"/>
+      <point x="290.7846096908265" y="-381.4" type="line"/>
+      <point x="170.78460969082653" y="-295.0" type="line"/>
+    </contour>
+    <component base="kh.dbl.catch"/>
+  </outline>
+</glyph>

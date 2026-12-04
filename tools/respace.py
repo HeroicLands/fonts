@@ -53,6 +53,7 @@ NUMBER = r"-?\d+(?:\.\d+)?"
 SPACING = {
     "KhelathiZethuGlyphs": {"sidebearing": 31, "tighten": 0, "space": 62},
     "QalezuHand": {"sidebearing": 28, "tighten": 0, "space": 200},
+    "Merazan": {"sidebearing": 28, "tighten": 0, "space": 200},
     "ThuravarkCarved": {"sidebearing": 34, "tighten": 0},
     "PirzathCarved": {"sidebearing": 26, "tighten": 60},
     "SemaronKuriale": {"sidebearing": 12, "tighten": 0},

@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="z.catch.point.au" format="2">
+  <advance width="396"/>
+  <outline>
+    <contour>
+      <point x="98.56262599502904" y="944.8000000000001" type="line"/>
+      <point x="218.56262599502904" y="1031.2" type="line"/>
+      <point x="176.99340661337598" y="1007.2" type="line"/>
+      <point x="56.99340661337598" y="920.8000000000001" type="line"/>
+    </contour>
+    <contour>
+      <point x="176.99340661337598" y="1007.2" type="line"/>
+      <point x="296.993406613376" y="920.8000000000001" type="line"/>
+      <point x="338.56262599502907" y="944.8000000000001" type="line"/>
+      <point x="218.56262599502904" y="1031.2" type="line"/>
+    </contour>
+    <contour>
+      <point x="56.99340661337598" y="1089.6000000000001" type="line"/>
+      <point x="296.993406613376" y="1089.6000000000001" type="line"/>
+      <point x="338.56262599502907" y="1113.6000000000001" type="line"/>
+      <point x="98.56262599502904" y="1113.6000000000001" type="line"/>
+    </contour>
+    <component base="z.catch"/>
+  </outline>
+</glyph>

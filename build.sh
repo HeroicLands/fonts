@@ -53,7 +53,7 @@ build() {
 
 # The fonts compile at once, each in its own process; the build fails if any of them does.
 pids=""
-for family in PirzathCarved PirzathHand ThuravarkCarved QalezuHand \
+for family in PirzathCarved PirzathHand ThuravarkCarved QalezuHand Merazan \
     KhelathiZethuGlyphs SemaronKuriale TengChou ChalishPilamCommon \
     ChalishPilamCeremonial Veldikko VedyaksharaClassical HelonikaBook; do
     build "sources/$family.ufo" "fonts/$family-Regular.ttf" &

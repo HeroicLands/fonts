@@ -39,6 +39,7 @@ by the quadrat or cartouche it stands in, so only its cmap entry is checked.
 """
 
 import json
+from fnmatch import fnmatchcase
 import re
 import sys
 from pathlib import Path
@@ -76,6 +77,7 @@ BOX = "notdef.box"
 
 # Glyphs that are not characters, by family stem, with the reason.
 NOT_CHARACTERS = {
+    "Merazan-Regular": {"doubling": "the doubling bar", "dab": "the voicing dab", "catchdots": "the catch component", "*.point.*": "a positioned point", "*.catch": "a catch-before form"},
     "SemaronKuriale-Regular": {},
     "PirzathCarved-Regular": {
         "doubling": "the mark a doubled consonant is drawn with",
@@ -112,13 +114,16 @@ def _vedyakshara_forms() -> dict[str, str]:
 
 
 NOT_CHARACTERS["VedyaksharaClassical-Regular"] = _vedyakshara_forms()
+NOT_CHARACTER_PATTERNS = {stem: tuple(pattern for pattern in excluded if "*" in pattern)
+                          for stem, excluded in NOT_CHARACTERS.items()}
 
 
 def not_character(stem: str, glyph: str, excluded: dict[str, str]) -> bool:
     """Whether a glyph of a face is one of its forms rather than a character."""
     if stem == "VedyaksharaClassical-Regular" and glyph.startswith("hook."):
         return True  # a hook with the neck its sign asks for
-    return glyph in excluded
+    return glyph in excluded or any(fnmatchcase(glyph, pattern)
+                                     for pattern in NOT_CHARACTER_PATTERNS.get(stem, ()))
 
 
 def _ceremonial_forms(order: list[str]) -> dict[str, str]:

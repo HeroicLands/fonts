@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="v.dbl" format="2">
+  <advance width="465"/>
+  <unicode hex="F053C"/>
+  <outline>
+    <component base="f.dbl"/>
+    <component base="dab" xOffset="232.32682661669125" yOffset="608.9444719919796"/>
+  </outline>
+</glyph>

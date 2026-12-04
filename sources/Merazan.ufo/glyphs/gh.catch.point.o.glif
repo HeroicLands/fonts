@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="gh.catch.point.o" format="2">
+  <advance width="301"/>
+  <outline>
+    <contour>
+      <point x="108.38460969082652" y="-132.57691453623977" type="line"/>
+      <point x="242.78460969082653" y="-46.17691453623979" type="line"/>
+      <point x="201.21539030917347" y="-70.17691453623979" type="line"/>
+      <point x="66.81539030917347" y="-156.57691453623977" type="line"/>
+    </contour>
+    <contour>
+      <point x="97.06325784798622" y="-159.29753785532947" type="line"/>
+      <point x="231.46325784798623" y="-72.89753785532947" type="line"/>
+      <point x="212.53674215201377" y="-43.4562912171501" type="line"/>
+      <point x="78.13674215201377" y="-129.85629121715007" type="line"/>
+    </contour>
+    <component base="gh.catch"/>
+  </outline>
+</glyph>

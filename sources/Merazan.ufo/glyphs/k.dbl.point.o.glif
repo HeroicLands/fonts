@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="k.dbl.point.o" format="2">
+  <advance width="302"/>
+  <outline>
+    <contour>
+      <point x="110.38460969082652" y="-211.39999999999998" type="line"/>
+      <point x="244.78460969082653" y="-125.0" type="line"/>
+      <point x="203.21539030917347" y="-149.0" type="line"/>
+      <point x="68.81539030917347" y="-235.39999999999998" type="line"/>
+    </contour>
+    <contour>
+      <point x="99.06325784798622" y="-238.12062331908967" type="line"/>
+      <point x="233.46325784798623" y="-151.7206233190897" type="line"/>
+      <point x="214.53674215201377" y="-122.27937668091032" type="line"/>
+      <point x="80.13674215201377" y="-208.67937668091028" type="line"/>
+    </contour>
+    <component base="k.dbl"/>
+  </outline>
+</glyph>

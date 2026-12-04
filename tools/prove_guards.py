@@ -15,6 +15,7 @@ so that no length mark stands over its vowel pair. Thuravark's
 guard is also proved without the lookup that frames a crowned name, without the
 bound runes of ``ss01``, and with the bound runes on in plain text; its font check
 is proved without ``ss01``. The broken
+Merazan has its catch-before and pointing lookups removed in turn. The broken
 Qalezu Hand font has one sign, the th, removed from its cmap; its guard and its font
 check are also each proved on it with the GSUB table removed, so that no catch fuses
 with the sign after it. Khelathi Zethu Glyphs is broken
@@ -158,6 +159,29 @@ def without_lookup(glyph: str):
             for i, lookup in enumerate(gsub.LookupList.Lookup)
             if any(type(getattr(st, "ExtSubTable", st)).__name__.startswith("Chain") and _mentions(st, glyph) for st in lookup.SubTable)
         }
+        for record in gsub.FeatureList.FeatureRecord:
+            record.Feature.LookupListIndex = [i for i in record.Feature.LookupListIndex if i not in drop]
+            record.Feature.LookupCount = len(record.Feature.LookupListIndex)
+        f.save(str(out))
+        return out
+
+    return broken
+
+
+def without_merazan_ligature(first: str, second: str):
+    """Remove the lookup containing the specified catch or point ligature."""
+    def broken(font: Path, out: Path) -> Path:
+        f = TTFont(str(font))
+        gsub = f["GSUB"].table
+        drop = set()
+        for index, lookup in enumerate(gsub.LookupList.Lookup):
+            for table in lookup.SubTable:
+                table = getattr(table, "ExtSubTable", table)
+                for ligature in getattr(table, "ligatures", {}).get(first, []):
+                    if ligature.Component == [second]:
+                        drop.add(index)
+        if len(drop) != 1:
+            raise ValueError(f"expected one lookup for {first} {second}, found {len(drop)}")
         for record in gsub.FeatureList.FeatureRecord:
             record.Feature.LookupListIndex = [i for i in record.Feature.LookupListIndex if i not in drop]
             record.Feature.LookupCount = len(record.Feature.LookupListIndex)
@@ -798,6 +822,8 @@ def main():
     helonika_check = load("helonika_check", ROOT / "tools" / "helonika" / "check_font.py")
     helonika_font = ROOT / "fonts" / "HelonikaBook-Regular.ttf"
     zethu_font = ROOT / "fonts" / "KhelathiZethuGlyphs-Regular.ttf"
+    merazan_check = load("merazan_check", ROOT / "tools" / "merazan" / "check_font.py")
+    merazan_font = ROOT / "fonts" / "Merazan-Regular.ttf"
     cases = [
         (
             "Pirzath Carved",
@@ -854,6 +880,20 @@ def main():
             load("thuravark_check", ROOT / "tools" / "thuravark-carved" / "check_font.py").check,
             without_feature("ss01"),
             "without ss01",
+        ),
+        (
+            "Merazan",
+            merazan_font,
+            merazan_check.check,
+            without_merazan_ligature("catch", "t"),
+            "without the catch-before lookup",
+        ),
+        (
+            "Merazan",
+            merazan_font,
+            merazan_check.check,
+            without_merazan_ligature("t", "point.i"),
+            "without the pointing lookup",
         ),
         (
             "Qalezu Hand",
