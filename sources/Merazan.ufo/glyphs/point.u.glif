@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="point.u" format="2">
+  <unicode hex="F0544"/>
+  <outline>
+    <contour>
+      <point x="-148.8230854637602" y="-241.60000000000002" type="line"/>
+      <point x="31.176914536239792" y="-112.0" type="line"/>
+      <point x="-31.176914536239792" y="-148.0" type="line"/>
+      <point x="-211.1769145362398" y="-277.6" type="line"/>
+    </contour>
+    <contour>
+      <point x="-31.176914536239792" y="-148.0" type="line"/>
+      <point x="148.8230854637602" y="-277.6" type="line"/>
+      <point x="211.1769145362398" y="-241.60000000000002" type="line"/>
+      <point x="31.176914536239792" y="-112.0" type="line"/>
+    </contour>
+  </outline>
+</glyph>

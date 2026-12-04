@@ -11,6 +11,7 @@ Open-source fonts for invented writing systems, free to use in your own campaign
 | Helonika Book            | Helonic (human) book hand, geometric capitals over a round minuscule                      | Left to right                                  | [![Helonika Book](https://raw.githubusercontent.com/HeroicLands/fonts/main/specimens/readme/hl-helonika-book.png)](specimens/hl-helonika-book.md)                                  | [Helonika Book](charts/helonika-book.md)                       |
 | Vedyakshara Classical    | Vedyari (human) temple syllabary, hung from a headline                                    | Left to right                                  | [![Vedyakshara Classical](https://raw.githubusercontent.com/HeroicLands/fonts/main/specimens/readme/hl-vedyakshara-classical.png)](specimens/hl-vedyakshara-classical.md)          | [Vedyakshara Classical](charts/vedyakshara-classical.md)       |
 | Veldikko                 | Sinale (elvish) joined calligraphic hand                                                  | Right to left                                  | [![Veldikko](https://raw.githubusercontent.com/HeroicLands/fonts/main/specimens/readme/hl-veldikko.png)](specimens/hl-veldikko.md)                                                 | [Veldikko](charts/veldikko.md)                                 |
+| Merazan                  | Taruzeli mercantile script                                                                | Left to right                                  | [![Merazan](https://raw.githubusercontent.com/HeroicLands/fonts/main/specimens/readme/hl-merazan.png)](specimens/hl-merazan.md)                                                    | [Merazan](charts/merazan.md)                                   |
 | Qalezu Hand              | Au'Khelathu merchants' script                                                             | Right to left                                  | [![Qalezu Hand](https://raw.githubusercontent.com/HeroicLands/fonts/main/specimens/readme/hl-qalezu-hand.png)](specimens/hl-qalezu-hand.md)                                        | [Qalezu Hand](charts/qalezu-hand.md)                           |
 | Khelathi Zethu Glyphs    | Au'Khelathu temple hieroglyphs                                                            | Right to left                                  | [![Khelathi Zethu Glyphs](https://raw.githubusercontent.com/HeroicLands/fonts/main/specimens/readme/hl-khelathi-zethu-glyphs.png)](specimens/hl-khelathi-zethu-glyphs.md)          | [Khelathi Zethu Glyphs](charts/khelathi-zethu-glyphs.md)       |
 | Teng Chou                | Tantsou (human) logographic script                                                        | Vertical, top to bottom                        | [![Teng Chou](https://raw.githubusercontent.com/HeroicLands/fonts/main/specimens/readme/hl-teng-chou.png)](specimens/hl-teng-chou.md)                                              | [Teng Chou](charts/teng-chou.md)                               |
@@ -21,10 +22,11 @@ Each font draws only its own characters, on code points of its own, so ordinary 
 
 The sound-script fonts also carry shared invisible characters for sounds, stress,
 compound boundaries and tone. These characters preserve encoded text without
-adding ink or width, and do not interrupt the script's normal shaping. They are
-intentionally absent from the visible character charts and the `fonts.json`
-character lists. Their code points come from the shared encoding registry in
-`@heroiclands/package-build`; they are not characters to type from a chart.
+adding ink or width, and do not interrupt the script's normal shaping. Each
+sound font's `fonts.json` character list includes the shared `SOUND_*` codes;
+the visible charts omit them. Stress, the compound boundary and tone come from
+the shared encoding registry in `@heroiclands/package-build` and need no font
+code. Semaron Kuriale's chart lists its `STRESS` and `SHORT` controls.
 
 ## Download
 
@@ -63,7 +65,7 @@ Set the character's font to the matching font, or it shows as an empty box. To t
 
 ## For programs
 
-The fonts are on npm as `@heroiclands/fonts`, with the font files, `fonts.css`, the `fonts.json` manifest and the charts. The manifest lists each font’s chart characters with their code points, names and codes; shared invisible metadata uses the encoding registry described above:
+The fonts are on npm as `@heroiclands/fonts`, with the font files, `fonts.css`, the `fonts.json` manifest and the charts. The manifest lists each font’s chart characters with their code points, names and codes; sound fonts also list shared invisible sound codes as controls:
 
 ```sh
 npm install @heroiclands/fonts

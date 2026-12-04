@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="w.dbl.point.e" format="2">
+  <advance width="382"/>
+  <outline>
+    <contour>
+      <point x="50.15177714378524" y="549.4" type="line"/>
+      <point x="290.15177714378524" y="549.4" type="line"/>
+      <point x="331.7209965254383" y="573.4" type="line"/>
+      <point x="91.7209965254383" y="573.4" type="line"/>
+    </contour>
+    <component base="w.dbl"/>
+  </outline>
+</glyph>

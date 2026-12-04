@@ -35,6 +35,7 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.ttLib import TTFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import shared_invisibles  # noqa: E402
 from codepoints_chart import FOLDERS as LTR_FOLDERS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -46,6 +47,7 @@ FOLDERS = {
     **LTR_FOLDERS,
     "hl-thuravark-carved-bound": "thuravark-carved-bound",
     "hl-qalezu-hand": "qalezu-hand",
+    "hl-merazan": "merazan",
     "hl-khelathi-zethu-glyphs": "khelathi-zethu-glyphs",
     "hl-veldikko": "veldikko",
     "hl-vedyakshara-classical": "vedyakshara-classical",
@@ -154,6 +156,11 @@ def place(face: Face, name: str, box_w: float, box_h: float, em: float, centred:
 def centred(entry: dict) -> bool:
     """Signs and characters drawn in a square are centred on their ink; letters keep a common baseline."""
     return entry["codepoints"][0]["kind"] in ("sign", "character")
+
+
+def chart_rows(entry: dict) -> list[dict]:
+    """Characters displayed in the visible chart."""
+    return shared_invisibles.visible_rows(entry["codepoints"])
 
 
 def glyph_svg(face: Face, row: dict) -> str:
@@ -285,7 +292,7 @@ def main() -> None:
     index = ["# Cheatsheets", "", "Each font has a sheet of every character it draws: a code chart laid out like Unicode's, and a table of each character's name, code, glyph and code point.", ""]
     for entry in manifest["families"]:
         folder = FOLDERS[entry["class"]]
-        table = sorted(entry["codepoints"], key=code)
+        table = sorted(chart_rows(entry), key=code)
         face = Face(entry)
         base = OUT / folder
         if base.exists():

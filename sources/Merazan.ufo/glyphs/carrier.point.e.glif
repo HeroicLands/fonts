@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="carrier.point.e" format="2">
+  <advance width="328.7846096908265"/>
+  <outline>
+    <contour>
+      <point x="19.215390309173472" y="325.4" type="line"/>
+      <point x="259.2153903091735" y="325.4" type="line"/>
+      <point x="300.7846096908265" y="349.4" type="line"/>
+      <point x="60.78460969082653" y="349.4" type="line"/>
+    </contour>
+    <component base="carrier"/>
+  </outline>
+</glyph>

@@ -77,6 +77,7 @@ FONTS = {
         "tools/thuravark-carved/check_font.py",
         "tools/thuravark-carved/guard.py",  # the fixtures, as glyph codes, shape to their glyphs
     ],
+    "Merazan": ["tools/merazan/check_font.py"],
     "QalezuHand": [
         "tools/qalezu-hand/check_font.py",
         "tools/qalezu-hand/guard.py",  # the fixtures, as glyph codes, shape to their glyphs

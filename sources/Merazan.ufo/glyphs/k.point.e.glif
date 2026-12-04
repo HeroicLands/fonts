@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="k.point.e" format="2">
+  <advance width="302"/>
+  <outline>
+    <contour>
+      <point x="10.47695033624845" y="564.4867553265232" type="line"/>
+      <point x="250.47695033624848" y="564.4867553265232" type="line"/>
+      <point x="292.04616971790153" y="588.4867553265232" type="line"/>
+      <point x="52.046169717901506" y="588.4867553265232" type="line"/>
+    </contour>
+    <component base="k"/>
+  </outline>
+</glyph>

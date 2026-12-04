@@ -13,6 +13,7 @@ from fontTools.pens.boundsPen import BoundsPen
 from fontTools.ttLib import TTFont, TTLibError
 
 import codepoint_order
+import shared_invisibles
 from write_css import FAMILIES
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -70,6 +71,10 @@ def sound_files(registry, families=FAMILIES):
         seen.add(key)
         if families[stem]["scriptKind"] != "sound":
             continue
+        expected_sounds = shared_invisibles.sound_rows()
+        declared_sounds = [row for row in variant["codepoints"] if shared_invisibles.is_sound_row(row)]
+        if declared_sounds != expected_sounds:
+            raise ValueError(f"{variant['name']}: shared sound codes differ from the encoding registry")
         for file in variant["files"].values():
             files.setdefault(file, []).extend(codepoint_order.table(stem))
     if missing := expected - seen:

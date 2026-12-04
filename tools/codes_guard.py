@@ -4,8 +4,8 @@
 
     .venv/bin/python tools/codes_guard.py
 
-``tools/codes/<script>.json`` is the one table of each script's codes, and
-tools/write_css.py writes each code into fonts.json. A face fails when
+``tools/codes/<script>.json`` holds each script's drawn character codes. Shared
+sound codes come from the encoding registry. tools/write_css.py writes both into fonts.json. A face fails when
 
 - a character of its fonts.json table has no ``code``, or a code that is not the one
   its script's table gives the code point;
@@ -26,6 +26,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import codes  # noqa: E402
+import shared_invisibles  # noqa: E402
+from write_css import FAMILIES  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -56,6 +58,7 @@ def build_codes() -> dict[str, dict[str, str]]:
 
 def problems(doc: dict, by_script: dict[str, dict[str, str]], stated: dict[str, dict[str, str]]) -> list[str]:
     found = []
+    sounds = {r["codepoint"]: r["code"] for r in shared_invisibles.sound_rows()}
     drawn: dict[str, set[str]] = {}
     for family in doc["families"]:
         label = family["name"]
@@ -72,15 +75,20 @@ def problems(doc: dict, by_script: dict[str, dict[str, str]], stated: dict[str, 
         owner: dict[str, str] = {}
         for row in family["codepoints"]:
             point, code = row["codepoint"], row.get("code")
-            drawn[script].add(point)
+            shared = shared_invisibles.is_sound_row(row)
+            if shared and FAMILIES[stem]["scriptKind"] != "sound":
+                found.append(f"fonts.json: error: {label}: {point} is a shared sound code on a logographic face")
+            if not shared:
+                drawn[script].add(point)
             if not code:
                 found.append(f"fonts.json: error: {label}: {point} has no code")
                 continue
             if not codes.CODE.match(code):
                 found.append(f"fonts.json: error: {label}: {point} has the code {code!r}, which is not [A-Za-z0-9_]+")
-            if table.get(point) != code:
+            expected = sounds.get(point) if shared else table.get(point)
+            if expected != code:
                 found.append(f"fonts.json: error: {label}: {point} has the code {code!r}, "
-                             f"not {table.get(point)!r} as tools/codes/{script}.json gives it")
+                             f"not {expected!r} as its registry gives it")
             if code in owner:
                 found.append(f"fonts.json: error: {label}: {point} and {owner[code]} share the code {code}")
             else:

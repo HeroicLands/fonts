@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="z.dbl.point.oi" format="2">
+  <advance width="396"/>
+  <outline>
+    <contour>
+      <point x="56.99340661337598" y="693.4" type="line"/>
+      <point x="296.993406613376" y="693.4" type="line"/>
+      <point x="338.56262599502907" y="717.4" type="line"/>
+      <point x="98.56262599502904" y="717.4" type="line"/>
+    </contour>
+    <contour>
+      <point x="156.16262599502903" y="828.6" type="line"/>
+      <point x="290.56262599502907" y="915.0" type="line"/>
+      <point x="248.993406613376" y="891.0" type="line"/>
+      <point x="114.59340661337598" y="804.6" type="line"/>
+    </contour>
+    <contour>
+      <point x="144.84127415218873" y="801.8793766809104" type="line"/>
+      <point x="279.24127415218874" y="888.2793766809103" type="line"/>
+      <point x="260.31475845621634" y="917.7206233190897" type="line"/>
+      <point x="125.91475845621628" y="831.3206233190897" type="line"/>
+    </contour>
+    <component base="z.dbl"/>
+  </outline>
+</glyph>

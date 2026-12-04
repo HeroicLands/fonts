@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="k.dbl" format="2">
+  <advance width="302"/>
+  <unicode hex="F051E"/>
+  <outline>
+    <component base="k"/>
+    <component base="doubling" xOffset="152" yOffset="-79"/>
+  </outline>
+</glyph>

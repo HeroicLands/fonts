@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="kh.dbl.catch.point.e" format="2">
+  <advance width="301"/>
+  <outline>
+    <contour>
+      <point x="9.215390309173472" y="853.6" type="line"/>
+      <point x="249.21539030917347" y="853.6" type="line"/>
+      <point x="290.7846096908265" y="877.6" type="line"/>
+      <point x="50.78460969082653" y="877.6" type="line"/>
+    </contour>
+    <component base="kh.dbl.catch"/>
+  </outline>
+</glyph>

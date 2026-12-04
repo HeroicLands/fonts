@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="gh.dbl.point.o" format="2">
+  <advance width="301"/>
+  <outline>
+    <contour>
+      <point x="108.38460969082652" y="-241.39999999999998" type="line"/>
+      <point x="242.78460969082653" y="-155.0" type="line"/>
+      <point x="201.21539030917347" y="-179.0" type="line"/>
+      <point x="66.81539030917347" y="-265.4" type="line"/>
+    </contour>
+    <contour>
+      <point x="97.06325784798622" y="-268.12062331908965" type="line"/>
+      <point x="231.46325784798623" y="-181.7206233190897" type="line"/>
+      <point x="212.53674215201377" y="-152.2793766809103" type="line"/>
+      <point x="78.13674215201377" y="-238.67937668091028" type="line"/>
+    </contour>
+    <component base="gh.dbl"/>
+  </outline>
+</glyph>

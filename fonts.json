@@ -3229,6 +3229,300 @@
                     "code": "ACCENT",
                     "glyph": "accent",
                     "kind": "mark"
+                },
+                {
+                    "codepoint": "U+E0118",
+                    "code": "SOUND_A",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0119",
+                    "code": "SOUND_E",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011A",
+                    "code": "SOUND_I",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011B",
+                    "code": "SOUND_O",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011C",
+                    "code": "SOUND_U",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011D",
+                    "code": "SOUND_A_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011E",
+                    "code": "SOUND_I_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011F",
+                    "code": "SOUND_O_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0120",
+                    "code": "SOUND_U_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0121",
+                    "code": "SOUND_AI",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0122",
+                    "code": "SOUND_AU",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0123",
+                    "code": "SOUND_EI",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0124",
+                    "code": "SOUND_OI",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0125",
+                    "code": "SOUND_OU",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0126",
+                    "code": "SOUND_IY",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0127",
+                    "code": "SOUND_UY",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0128",
+                    "code": "SOUND_AA",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0129",
+                    "code": "SOUND_II",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012A",
+                    "code": "SOUND_UU",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012B",
+                    "code": "SOUND_B",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012C",
+                    "code": "SOUND_D",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012D",
+                    "code": "SOUND_F",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012E",
+                    "code": "SOUND_H",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012F",
+                    "code": "SOUND_L",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0130",
+                    "code": "SOUND_M",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0131",
+                    "code": "SOUND_N",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0132",
+                    "code": "SOUND_P",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0133",
+                    "code": "SOUND_S",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0134",
+                    "code": "SOUND_T",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0135",
+                    "code": "SOUND_V",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0136",
+                    "code": "SOUND_W",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0137",
+                    "code": "SOUND_Z",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0138",
+                    "code": "SOUND_G",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0139",
+                    "code": "SOUND_K",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013A",
+                    "code": "SOUND_CH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013B",
+                    "code": "SOUND_SH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013C",
+                    "code": "SOUND_TH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013D",
+                    "code": "SOUND_DH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013E",
+                    "code": "SOUND_KH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013F",
+                    "code": "SOUND_GH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0140",
+                    "code": "SOUND_ZH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0141",
+                    "code": "SOUND_J",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0142",
+                    "code": "SOUND_Y",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0143",
+                    "code": "SOUND_Q",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0144",
+                    "code": "SOUND_TS",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0145",
+                    "code": "SOUND_NY",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0146",
+                    "code": "SOUND_NG",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0147",
+                    "code": "SOUND_R",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0148",
+                    "code": "SOUND_CATCH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
                 }
             ]
         },
@@ -6879,6 +7173,797 @@
             ]
         },
         {
+            "name": "Merazan",
+            "family": "Merazan",
+            "class": "hl-merazan",
+            "files": {
+                "woff2": "fonts/Merazan-Regular.woff2",
+                "ttf": "fonts/Merazan-Regular.ttf"
+            },
+            "direction": "ltr",
+            "features": [],
+            "lineHeight": 1.725,
+            "codepoints": [
+                {
+                    "codepoint": "U+F0500",
+                    "name": "MERAZAN LETTER LAGUN",
+                    "code": "LAGUN",
+                    "glyph": "l",
+                    "kind": "letter"
+                },
+                {
+                    "codepoint": "U+F0501",
+                    "name": "MERAZAN LETTER RETHU",
+                    "code": "RETHU",
+                    "glyph": "r",
+                    "kind": "letter"
+                },
+                {
+                    "codepoint": "U+F0502",
+                    "name": "MERAZAN LETTER TULAZ",
+                    "code": "TULAZ",
+                    "glyph": "t",
+                    "kind": "letter"
+                },
+                {
+                    "codepoint": "U+F0503",
+                    "name": "MERAZAN LETTER DURAS",
+                    "code": "DURAS",
+                    "glyph": "d",
+                    "kind": "letter"
+                },
+                {
+                    "codepoint": "U+F0504",
+                    "name": "MERAZAN LETTER ZAGUL",
+                    "code": "ZAGUL",
+                    "glyph": "z",
+                    "kind": "letter"
+                },
+                {
+                    "codepoint": "U+F0505",
+                    "name": "MERAZAN LETTER SELQUR",
+                    "code": "SELQUR",
+                    "glyph": "s",
+                    "kind": "letter"
+                },
+                {
+                    "codepoint": "U+F0506",
+                    "name": "MERAZAN LETTER GITHAR",
+                    "code": "GITHAR",
+                    "glyph": "g",
+                    "kind": "letter"
+                },
+                {
+                    "codepoint": "U+F0507",
+                    "name": "MERAZAN LETTER KA",
+                    "code": "KA",
+                    "glyph": "k",
+                    "kind": "letter"
+                },
+                {
+                    "codepoint": "U+F0508",
+                    "name": "MERAZAN LETTER NELGIR",
+                    "code": "NELGIR",
+                    "glyph": "n",
+                    "kind": "letter"
+                },
+                {
+                    "codepoint": "U+F0509",
+                    "name": "MERAZAN LETTER THELQEN",
+                    "code": "THELQEN",
+                    "glyph": "th",
+                    "kind": "letter"
+                },
+                {
+                    "codepoint": "U+F050A",
+                    "name": "MERAZAN LETTER MELNU",
+                    "code": "MELNU",
+                    "glyph": "m",
+                    "kind": "letter"
+                },
+                {
+                    "codepoint": "U+F050B",
+                    "name": "MERAZAN LETTER QENUWA",
+                    "code": "QENUWA",
+                    "glyph": "q",
+                    "kind": "letter"
+                },
+                {
+                    "codepoint": "U+F050C",
+                    "name": "MERAZAN LETTER KHA",
+                    "code": "KHA",
+                    "glyph": "kh",
+                    "kind": "letter"
+                },
+                {
+                    "codepoint": "U+F050D",
+                    "name": "MERAZAN LETTER GHA",
+                    "code": "GHA",
+                    "glyph": "gh",
+                    "kind": "letter"
+                },
+                {
+                    "codepoint": "U+F050E",
+                    "name": "MERAZAN LETTER HALZI",
+                    "code": "HALZI",
+                    "glyph": "h",
+                    "kind": "letter"
+                },
+                {
+                    "codepoint": "U+F050F",
+                    "name": "MERAZAN LETTER SHENULET",
+                    "code": "SHENULET",
+                    "glyph": "sh",
+                    "kind": "letter"
+                },
+                {
+                    "codepoint": "U+F0510",
+                    "name": "MERAZAN LETTER PA",
+                    "code": "PA",
+                    "glyph": "p",
+                    "kind": "letter"
+                },
+                {
+                    "codepoint": "U+F0511",
+                    "name": "MERAZAN LETTER BA",
+                    "code": "BA",
+                    "glyph": "b",
+                    "kind": "letter"
+                },
+                {
+                    "codepoint": "U+F0512",
+                    "name": "MERAZAN LETTER FA",
+                    "code": "FA",
+                    "glyph": "f",
+                    "kind": "letter"
+                },
+                {
+                    "codepoint": "U+F0513",
+                    "name": "MERAZAN LETTER WALIR",
+                    "code": "WALIR",
+                    "glyph": "w",
+                    "kind": "letter"
+                },
+                {
+                    "codepoint": "U+F0514",
+                    "name": "MERAZAN LETTER YA",
+                    "code": "YA",
+                    "glyph": "y",
+                    "kind": "letter"
+                },
+                {
+                    "codepoint": "U+F0515",
+                    "name": "MERAZAN LETTER CATCH",
+                    "code": "CATCH",
+                    "glyph": "catch",
+                    "kind": "letter"
+                },
+                {
+                    "codepoint": "U+F0516",
+                    "name": "MERAZAN LETTER TJA",
+                    "code": "TJA",
+                    "glyph": "tj",
+                    "kind": "letter"
+                },
+                {
+                    "codepoint": "U+F0517",
+                    "name": "MERAZAN LETTER LAGUN DOUBLED",
+                    "code": "LAGUN_DBL",
+                    "glyph": "l.dbl",
+                    "kind": "doubled"
+                },
+                {
+                    "codepoint": "U+F0518",
+                    "name": "MERAZAN LETTER RETHU DOUBLED",
+                    "code": "RETHU_DBL",
+                    "glyph": "r.dbl",
+                    "kind": "doubled"
+                },
+                {
+                    "codepoint": "U+F0519",
+                    "name": "MERAZAN LETTER TULAZ DOUBLED",
+                    "code": "TULAZ_DBL",
+                    "glyph": "t.dbl",
+                    "kind": "doubled"
+                },
+                {
+                    "codepoint": "U+F051A",
+                    "name": "MERAZAN LETTER DURAS DOUBLED",
+                    "code": "DURAS_DBL",
+                    "glyph": "d.dbl",
+                    "kind": "doubled"
+                },
+                {
+                    "codepoint": "U+F051B",
+                    "name": "MERAZAN LETTER ZAGUL DOUBLED",
+                    "code": "ZAGUL_DBL",
+                    "glyph": "z.dbl",
+                    "kind": "doubled"
+                },
+                {
+                    "codepoint": "U+F051C",
+                    "name": "MERAZAN LETTER SELQUR DOUBLED",
+                    "code": "SELQUR_DBL",
+                    "glyph": "s.dbl",
+                    "kind": "doubled"
+                },
+                {
+                    "codepoint": "U+F051D",
+                    "name": "MERAZAN LETTER GITHAR DOUBLED",
+                    "code": "GITHAR_DBL",
+                    "glyph": "g.dbl",
+                    "kind": "doubled"
+                },
+                {
+                    "codepoint": "U+F051E",
+                    "name": "MERAZAN LETTER KA DOUBLED",
+                    "code": "KA_DBL",
+                    "glyph": "k.dbl",
+                    "kind": "doubled"
+                },
+                {
+                    "codepoint": "U+F051F",
+                    "name": "MERAZAN LETTER NELGIR DOUBLED",
+                    "code": "NELGIR_DBL",
+                    "glyph": "n.dbl",
+                    "kind": "doubled"
+                },
+                {
+                    "codepoint": "U+F0520",
+                    "name": "MERAZAN LETTER THELQEN DOUBLED",
+                    "code": "THELQEN_DBL",
+                    "glyph": "th.dbl",
+                    "kind": "doubled"
+                },
+                {
+                    "codepoint": "U+F0521",
+                    "name": "MERAZAN LETTER MELNU DOUBLED",
+                    "code": "MELNU_DBL",
+                    "glyph": "m.dbl",
+                    "kind": "doubled"
+                },
+                {
+                    "codepoint": "U+F0522",
+                    "name": "MERAZAN LETTER QENUWA DOUBLED",
+                    "code": "QENUWA_DBL",
+                    "glyph": "q.dbl",
+                    "kind": "doubled"
+                },
+                {
+                    "codepoint": "U+F0523",
+                    "name": "MERAZAN LETTER KHA DOUBLED",
+                    "code": "KHA_DBL",
+                    "glyph": "kh.dbl",
+                    "kind": "doubled"
+                },
+                {
+                    "codepoint": "U+F0524",
+                    "name": "MERAZAN LETTER GHA DOUBLED",
+                    "code": "GHA_DBL",
+                    "glyph": "gh.dbl",
+                    "kind": "doubled"
+                },
+                {
+                    "codepoint": "U+F0525",
+                    "name": "MERAZAN LETTER HALZI DOUBLED",
+                    "code": "HALZI_DBL",
+                    "glyph": "h.dbl",
+                    "kind": "doubled"
+                },
+                {
+                    "codepoint": "U+F0526",
+                    "name": "MERAZAN LETTER SHENULET DOUBLED",
+                    "code": "SHENULET_DBL",
+                    "glyph": "sh.dbl",
+                    "kind": "doubled"
+                },
+                {
+                    "codepoint": "U+F0527",
+                    "name": "MERAZAN LETTER PA DOUBLED",
+                    "code": "PA_DBL",
+                    "glyph": "p.dbl",
+                    "kind": "doubled"
+                },
+                {
+                    "codepoint": "U+F0528",
+                    "name": "MERAZAN LETTER BA DOUBLED",
+                    "code": "BA_DBL",
+                    "glyph": "b.dbl",
+                    "kind": "doubled"
+                },
+                {
+                    "codepoint": "U+F0529",
+                    "name": "MERAZAN LETTER FA DOUBLED",
+                    "code": "FA_DBL",
+                    "glyph": "f.dbl",
+                    "kind": "doubled"
+                },
+                {
+                    "codepoint": "U+F052A",
+                    "name": "MERAZAN LETTER WALIR DOUBLED",
+                    "code": "WALIR_DBL",
+                    "glyph": "w.dbl",
+                    "kind": "doubled"
+                },
+                {
+                    "codepoint": "U+F052B",
+                    "name": "MERAZAN LETTER YA DOUBLED",
+                    "code": "YA_DBL",
+                    "glyph": "y.dbl",
+                    "kind": "doubled"
+                },
+                {
+                    "codepoint": "U+F052C",
+                    "name": "MERAZAN LETTER TJA DOUBLED",
+                    "code": "TJA_DBL",
+                    "glyph": "tj.dbl",
+                    "kind": "doubled"
+                },
+                {
+                    "codepoint": "U+F052D",
+                    "name": "MERAZAN DIGIT ZERO",
+                    "code": "DIGIT_ZERO",
+                    "glyph": "zero",
+                    "kind": "numeral"
+                },
+                {
+                    "codepoint": "U+F052E",
+                    "name": "MERAZAN DIGIT ONE",
+                    "code": "DIGIT_ONE",
+                    "glyph": "one",
+                    "kind": "numeral"
+                },
+                {
+                    "codepoint": "U+F052F",
+                    "name": "MERAZAN DIGIT TWO",
+                    "code": "DIGIT_TWO",
+                    "glyph": "two",
+                    "kind": "numeral"
+                },
+                {
+                    "codepoint": "U+F0530",
+                    "name": "MERAZAN DIGIT THREE",
+                    "code": "DIGIT_THREE",
+                    "glyph": "three",
+                    "kind": "numeral"
+                },
+                {
+                    "codepoint": "U+F0531",
+                    "name": "MERAZAN DIGIT FOUR",
+                    "code": "DIGIT_FOUR",
+                    "glyph": "four",
+                    "kind": "numeral"
+                },
+                {
+                    "codepoint": "U+F0532",
+                    "name": "MERAZAN DIGIT FIVE",
+                    "code": "DIGIT_FIVE",
+                    "glyph": "five",
+                    "kind": "numeral"
+                },
+                {
+                    "codepoint": "U+F0533",
+                    "name": "MERAZAN DIGIT SIX",
+                    "code": "DIGIT_SIX",
+                    "glyph": "six",
+                    "kind": "numeral"
+                },
+                {
+                    "codepoint": "U+F0534",
+                    "name": "MERAZAN DIGIT SEVEN",
+                    "code": "DIGIT_SEVEN",
+                    "glyph": "seven",
+                    "kind": "numeral"
+                },
+                {
+                    "codepoint": "U+F0535",
+                    "name": "MERAZAN DIGIT EIGHT",
+                    "code": "DIGIT_EIGHT",
+                    "glyph": "eight",
+                    "kind": "numeral"
+                },
+                {
+                    "codepoint": "U+F0536",
+                    "name": "MERAZAN DIGIT NINE",
+                    "code": "DIGIT_NINE",
+                    "glyph": "nine",
+                    "kind": "numeral"
+                },
+                {
+                    "codepoint": "U+F0537",
+                    "name": "MERAZAN SENTENCE END",
+                    "code": "STOP",
+                    "glyph": "period",
+                    "kind": "point"
+                },
+                {
+                    "codepoint": "U+F0538",
+                    "name": "MERAZAN PAUSE",
+                    "code": "PAUSE",
+                    "glyph": "comma",
+                    "kind": "point"
+                },
+                {
+                    "codepoint": "U+F0539",
+                    "name": "MERAZAN VERSE END",
+                    "code": "VERSE",
+                    "glyph": "verseEnd",
+                    "kind": "point"
+                },
+                {
+                    "codepoint": "U+F053A",
+                    "name": "MERAZAN LETTER V",
+                    "code": "V",
+                    "glyph": "v",
+                    "kind": "letter"
+                },
+                {
+                    "codepoint": "U+F053B",
+                    "name": "MERAZAN LETTER CARRIER",
+                    "code": "CARRIER",
+                    "glyph": "carrier",
+                    "kind": "letter"
+                },
+                {
+                    "codepoint": "U+F053C",
+                    "name": "MERAZAN LETTER V DOUBLED",
+                    "code": "V_DBL",
+                    "glyph": "v.dbl",
+                    "kind": "doubled"
+                },
+                {
+                    "codepoint": "U+F0540",
+                    "name": "MERAZAN POINT ABOVE CIRCUMFLEX",
+                    "code": "POINT_ABOVE_CIRCUMFLEX",
+                    "glyph": "point.a",
+                    "kind": "mark"
+                },
+                {
+                    "codepoint": "U+F0541",
+                    "name": "MERAZAN POINT ABOVE MACRON",
+                    "code": "POINT_ABOVE_MACRON",
+                    "glyph": "point.e",
+                    "kind": "mark"
+                },
+                {
+                    "codepoint": "U+F0542",
+                    "name": "MERAZAN POINT ABOVE ACUTE",
+                    "code": "POINT_ABOVE_ACUTE",
+                    "glyph": "point.i",
+                    "kind": "mark"
+                },
+                {
+                    "codepoint": "U+F0543",
+                    "name": "MERAZAN POINT BELOW ACUTE",
+                    "code": "POINT_BELOW_ACUTE",
+                    "glyph": "point.o",
+                    "kind": "mark"
+                },
+                {
+                    "codepoint": "U+F0544",
+                    "name": "MERAZAN POINT BELOW CIRCUMFLEX",
+                    "code": "POINT_BELOW_CIRCUMFLEX",
+                    "glyph": "point.u",
+                    "kind": "mark"
+                },
+                {
+                    "codepoint": "U+F0545",
+                    "name": "MERAZAN POINT BELOW DOUBLE CIRCUMFLEX",
+                    "code": "POINT_BELOW_DOUBLE_CIRCUMFLEX",
+                    "glyph": "point.ai",
+                    "kind": "mark"
+                },
+                {
+                    "codepoint": "U+F0546",
+                    "name": "MERAZAN POINT ABOVE CIRCUMFLEX MACRON",
+                    "code": "POINT_ABOVE_CIRCUMFLEX_MACRON",
+                    "glyph": "point.au",
+                    "kind": "mark"
+                },
+                {
+                    "codepoint": "U+F0547",
+                    "name": "MERAZAN POINT ABOVE MACRON ACUTE",
+                    "code": "POINT_ABOVE_MACRON_ACUTE",
+                    "glyph": "point.oi",
+                    "kind": "mark"
+                },
+                {
+                    "codepoint": "U+E0118",
+                    "code": "SOUND_A",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0119",
+                    "code": "SOUND_E",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011A",
+                    "code": "SOUND_I",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011B",
+                    "code": "SOUND_O",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011C",
+                    "code": "SOUND_U",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011D",
+                    "code": "SOUND_A_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011E",
+                    "code": "SOUND_I_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011F",
+                    "code": "SOUND_O_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0120",
+                    "code": "SOUND_U_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0121",
+                    "code": "SOUND_AI",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0122",
+                    "code": "SOUND_AU",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0123",
+                    "code": "SOUND_EI",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0124",
+                    "code": "SOUND_OI",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0125",
+                    "code": "SOUND_OU",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0126",
+                    "code": "SOUND_IY",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0127",
+                    "code": "SOUND_UY",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0128",
+                    "code": "SOUND_AA",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0129",
+                    "code": "SOUND_II",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012A",
+                    "code": "SOUND_UU",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012B",
+                    "code": "SOUND_B",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012C",
+                    "code": "SOUND_D",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012D",
+                    "code": "SOUND_F",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012E",
+                    "code": "SOUND_H",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012F",
+                    "code": "SOUND_L",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0130",
+                    "code": "SOUND_M",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0131",
+                    "code": "SOUND_N",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0132",
+                    "code": "SOUND_P",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0133",
+                    "code": "SOUND_S",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0134",
+                    "code": "SOUND_T",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0135",
+                    "code": "SOUND_V",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0136",
+                    "code": "SOUND_W",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0137",
+                    "code": "SOUND_Z",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0138",
+                    "code": "SOUND_G",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0139",
+                    "code": "SOUND_K",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013A",
+                    "code": "SOUND_CH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013B",
+                    "code": "SOUND_SH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013C",
+                    "code": "SOUND_TH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013D",
+                    "code": "SOUND_DH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013E",
+                    "code": "SOUND_KH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013F",
+                    "code": "SOUND_GH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0140",
+                    "code": "SOUND_ZH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0141",
+                    "code": "SOUND_J",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0142",
+                    "code": "SOUND_Y",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0143",
+                    "code": "SOUND_Q",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0144",
+                    "code": "SOUND_TS",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0145",
+                    "code": "SOUND_NY",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0146",
+                    "code": "SOUND_NG",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0147",
+                    "code": "SOUND_R",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0148",
+                    "code": "SOUND_CATCH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                }
+            ]
+        },
+        {
             "name": "Pirzath Carved",
             "family": "Pirzath Carved",
             "class": "hl-pirzath-carved",
@@ -7336,6 +8421,300 @@
                     "code": "LONG",
                     "glyph": "lengthmark",
                     "kind": "mark"
+                },
+                {
+                    "codepoint": "U+E0118",
+                    "code": "SOUND_A",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0119",
+                    "code": "SOUND_E",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011A",
+                    "code": "SOUND_I",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011B",
+                    "code": "SOUND_O",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011C",
+                    "code": "SOUND_U",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011D",
+                    "code": "SOUND_A_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011E",
+                    "code": "SOUND_I_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011F",
+                    "code": "SOUND_O_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0120",
+                    "code": "SOUND_U_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0121",
+                    "code": "SOUND_AI",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0122",
+                    "code": "SOUND_AU",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0123",
+                    "code": "SOUND_EI",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0124",
+                    "code": "SOUND_OI",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0125",
+                    "code": "SOUND_OU",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0126",
+                    "code": "SOUND_IY",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0127",
+                    "code": "SOUND_UY",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0128",
+                    "code": "SOUND_AA",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0129",
+                    "code": "SOUND_II",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012A",
+                    "code": "SOUND_UU",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012B",
+                    "code": "SOUND_B",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012C",
+                    "code": "SOUND_D",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012D",
+                    "code": "SOUND_F",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012E",
+                    "code": "SOUND_H",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012F",
+                    "code": "SOUND_L",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0130",
+                    "code": "SOUND_M",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0131",
+                    "code": "SOUND_N",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0132",
+                    "code": "SOUND_P",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0133",
+                    "code": "SOUND_S",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0134",
+                    "code": "SOUND_T",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0135",
+                    "code": "SOUND_V",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0136",
+                    "code": "SOUND_W",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0137",
+                    "code": "SOUND_Z",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0138",
+                    "code": "SOUND_G",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0139",
+                    "code": "SOUND_K",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013A",
+                    "code": "SOUND_CH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013B",
+                    "code": "SOUND_SH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013C",
+                    "code": "SOUND_TH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013D",
+                    "code": "SOUND_DH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013E",
+                    "code": "SOUND_KH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013F",
+                    "code": "SOUND_GH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0140",
+                    "code": "SOUND_ZH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0141",
+                    "code": "SOUND_J",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0142",
+                    "code": "SOUND_Y",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0143",
+                    "code": "SOUND_Q",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0144",
+                    "code": "SOUND_TS",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0145",
+                    "code": "SOUND_NY",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0146",
+                    "code": "SOUND_NG",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0147",
+                    "code": "SOUND_R",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0148",
+                    "code": "SOUND_CATCH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
                 }
             ]
         },
@@ -7797,6 +9176,300 @@
                     "code": "LONG",
                     "glyph": "lengthmark",
                     "kind": "mark"
+                },
+                {
+                    "codepoint": "U+E0118",
+                    "code": "SOUND_A",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0119",
+                    "code": "SOUND_E",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011A",
+                    "code": "SOUND_I",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011B",
+                    "code": "SOUND_O",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011C",
+                    "code": "SOUND_U",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011D",
+                    "code": "SOUND_A_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011E",
+                    "code": "SOUND_I_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011F",
+                    "code": "SOUND_O_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0120",
+                    "code": "SOUND_U_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0121",
+                    "code": "SOUND_AI",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0122",
+                    "code": "SOUND_AU",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0123",
+                    "code": "SOUND_EI",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0124",
+                    "code": "SOUND_OI",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0125",
+                    "code": "SOUND_OU",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0126",
+                    "code": "SOUND_IY",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0127",
+                    "code": "SOUND_UY",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0128",
+                    "code": "SOUND_AA",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0129",
+                    "code": "SOUND_II",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012A",
+                    "code": "SOUND_UU",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012B",
+                    "code": "SOUND_B",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012C",
+                    "code": "SOUND_D",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012D",
+                    "code": "SOUND_F",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012E",
+                    "code": "SOUND_H",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012F",
+                    "code": "SOUND_L",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0130",
+                    "code": "SOUND_M",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0131",
+                    "code": "SOUND_N",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0132",
+                    "code": "SOUND_P",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0133",
+                    "code": "SOUND_S",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0134",
+                    "code": "SOUND_T",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0135",
+                    "code": "SOUND_V",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0136",
+                    "code": "SOUND_W",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0137",
+                    "code": "SOUND_Z",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0138",
+                    "code": "SOUND_G",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0139",
+                    "code": "SOUND_K",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013A",
+                    "code": "SOUND_CH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013B",
+                    "code": "SOUND_SH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013C",
+                    "code": "SOUND_TH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013D",
+                    "code": "SOUND_DH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013E",
+                    "code": "SOUND_KH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013F",
+                    "code": "SOUND_GH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0140",
+                    "code": "SOUND_ZH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0141",
+                    "code": "SOUND_J",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0142",
+                    "code": "SOUND_Y",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0143",
+                    "code": "SOUND_Q",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0144",
+                    "code": "SOUND_TS",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0145",
+                    "code": "SOUND_NY",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0146",
+                    "code": "SOUND_NG",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0147",
+                    "code": "SOUND_R",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0148",
+                    "code": "SOUND_CATCH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
                 }
             ]
         },
@@ -8216,6 +9889,300 @@
                     "code": "VERSE",
                     "glyph": "verseEnd",
                     "kind": "point"
+                },
+                {
+                    "codepoint": "U+E0118",
+                    "code": "SOUND_A",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0119",
+                    "code": "SOUND_E",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011A",
+                    "code": "SOUND_I",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011B",
+                    "code": "SOUND_O",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011C",
+                    "code": "SOUND_U",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011D",
+                    "code": "SOUND_A_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011E",
+                    "code": "SOUND_I_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011F",
+                    "code": "SOUND_O_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0120",
+                    "code": "SOUND_U_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0121",
+                    "code": "SOUND_AI",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0122",
+                    "code": "SOUND_AU",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0123",
+                    "code": "SOUND_EI",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0124",
+                    "code": "SOUND_OI",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0125",
+                    "code": "SOUND_OU",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0126",
+                    "code": "SOUND_IY",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0127",
+                    "code": "SOUND_UY",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0128",
+                    "code": "SOUND_AA",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0129",
+                    "code": "SOUND_II",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012A",
+                    "code": "SOUND_UU",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012B",
+                    "code": "SOUND_B",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012C",
+                    "code": "SOUND_D",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012D",
+                    "code": "SOUND_F",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012E",
+                    "code": "SOUND_H",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012F",
+                    "code": "SOUND_L",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0130",
+                    "code": "SOUND_M",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0131",
+                    "code": "SOUND_N",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0132",
+                    "code": "SOUND_P",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0133",
+                    "code": "SOUND_S",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0134",
+                    "code": "SOUND_T",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0135",
+                    "code": "SOUND_V",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0136",
+                    "code": "SOUND_W",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0137",
+                    "code": "SOUND_Z",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0138",
+                    "code": "SOUND_G",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0139",
+                    "code": "SOUND_K",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013A",
+                    "code": "SOUND_CH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013B",
+                    "code": "SOUND_SH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013C",
+                    "code": "SOUND_TH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013D",
+                    "code": "SOUND_DH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013E",
+                    "code": "SOUND_KH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013F",
+                    "code": "SOUND_GH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0140",
+                    "code": "SOUND_ZH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0141",
+                    "code": "SOUND_J",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0142",
+                    "code": "SOUND_Y",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0143",
+                    "code": "SOUND_Q",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0144",
+                    "code": "SOUND_TS",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0145",
+                    "code": "SOUND_NY",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0146",
+                    "code": "SOUND_NG",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0147",
+                    "code": "SOUND_R",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0148",
+                    "code": "SOUND_CATCH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
                 }
             ]
         },
@@ -8872,6 +10839,300 @@
                     "name": "VARIATION SELECTOR-39",
                     "code": "SHORT",
                     "glyph": "ignorable",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0118",
+                    "code": "SOUND_A",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0119",
+                    "code": "SOUND_E",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011A",
+                    "code": "SOUND_I",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011B",
+                    "code": "SOUND_O",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011C",
+                    "code": "SOUND_U",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011D",
+                    "code": "SOUND_A_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011E",
+                    "code": "SOUND_I_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011F",
+                    "code": "SOUND_O_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0120",
+                    "code": "SOUND_U_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0121",
+                    "code": "SOUND_AI",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0122",
+                    "code": "SOUND_AU",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0123",
+                    "code": "SOUND_EI",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0124",
+                    "code": "SOUND_OI",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0125",
+                    "code": "SOUND_OU",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0126",
+                    "code": "SOUND_IY",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0127",
+                    "code": "SOUND_UY",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0128",
+                    "code": "SOUND_AA",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0129",
+                    "code": "SOUND_II",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012A",
+                    "code": "SOUND_UU",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012B",
+                    "code": "SOUND_B",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012C",
+                    "code": "SOUND_D",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012D",
+                    "code": "SOUND_F",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012E",
+                    "code": "SOUND_H",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012F",
+                    "code": "SOUND_L",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0130",
+                    "code": "SOUND_M",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0131",
+                    "code": "SOUND_N",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0132",
+                    "code": "SOUND_P",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0133",
+                    "code": "SOUND_S",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0134",
+                    "code": "SOUND_T",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0135",
+                    "code": "SOUND_V",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0136",
+                    "code": "SOUND_W",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0137",
+                    "code": "SOUND_Z",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0138",
+                    "code": "SOUND_G",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0139",
+                    "code": "SOUND_K",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013A",
+                    "code": "SOUND_CH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013B",
+                    "code": "SOUND_SH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013C",
+                    "code": "SOUND_TH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013D",
+                    "code": "SOUND_DH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013E",
+                    "code": "SOUND_KH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013F",
+                    "code": "SOUND_GH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0140",
+                    "code": "SOUND_ZH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0141",
+                    "code": "SOUND_J",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0142",
+                    "code": "SOUND_Y",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0143",
+                    "code": "SOUND_Q",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0144",
+                    "code": "SOUND_TS",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0145",
+                    "code": "SOUND_NY",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0146",
+                    "code": "SOUND_NG",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0147",
+                    "code": "SOUND_R",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0148",
+                    "code": "SOUND_CATCH",
+                    "glyph": "shared.invisible",
                     "kind": "control"
                 }
             ]
@@ -11832,6 +14093,300 @@
                     "code": "CROWN_CLOSE",
                     "glyph": "crown.close",
                     "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0118",
+                    "code": "SOUND_A",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0119",
+                    "code": "SOUND_E",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011A",
+                    "code": "SOUND_I",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011B",
+                    "code": "SOUND_O",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011C",
+                    "code": "SOUND_U",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011D",
+                    "code": "SOUND_A_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011E",
+                    "code": "SOUND_I_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011F",
+                    "code": "SOUND_O_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0120",
+                    "code": "SOUND_U_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0121",
+                    "code": "SOUND_AI",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0122",
+                    "code": "SOUND_AU",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0123",
+                    "code": "SOUND_EI",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0124",
+                    "code": "SOUND_OI",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0125",
+                    "code": "SOUND_OU",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0126",
+                    "code": "SOUND_IY",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0127",
+                    "code": "SOUND_UY",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0128",
+                    "code": "SOUND_AA",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0129",
+                    "code": "SOUND_II",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012A",
+                    "code": "SOUND_UU",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012B",
+                    "code": "SOUND_B",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012C",
+                    "code": "SOUND_D",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012D",
+                    "code": "SOUND_F",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012E",
+                    "code": "SOUND_H",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012F",
+                    "code": "SOUND_L",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0130",
+                    "code": "SOUND_M",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0131",
+                    "code": "SOUND_N",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0132",
+                    "code": "SOUND_P",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0133",
+                    "code": "SOUND_S",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0134",
+                    "code": "SOUND_T",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0135",
+                    "code": "SOUND_V",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0136",
+                    "code": "SOUND_W",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0137",
+                    "code": "SOUND_Z",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0138",
+                    "code": "SOUND_G",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0139",
+                    "code": "SOUND_K",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013A",
+                    "code": "SOUND_CH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013B",
+                    "code": "SOUND_SH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013C",
+                    "code": "SOUND_TH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013D",
+                    "code": "SOUND_DH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013E",
+                    "code": "SOUND_KH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013F",
+                    "code": "SOUND_GH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0140",
+                    "code": "SOUND_ZH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0141",
+                    "code": "SOUND_J",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0142",
+                    "code": "SOUND_Y",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0143",
+                    "code": "SOUND_Q",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0144",
+                    "code": "SOUND_TS",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0145",
+                    "code": "SOUND_NY",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0146",
+                    "code": "SOUND_NG",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0147",
+                    "code": "SOUND_R",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0148",
+                    "code": "SOUND_CATCH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
                 }
             ]
         },
@@ -12159,6 +14714,300 @@
                     "name": "THURAVARK CROWN CLOSE",
                     "code": "CROWN_CLOSE",
                     "glyph": "crown.close",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0118",
+                    "code": "SOUND_A",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0119",
+                    "code": "SOUND_E",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011A",
+                    "code": "SOUND_I",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011B",
+                    "code": "SOUND_O",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011C",
+                    "code": "SOUND_U",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011D",
+                    "code": "SOUND_A_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011E",
+                    "code": "SOUND_I_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011F",
+                    "code": "SOUND_O_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0120",
+                    "code": "SOUND_U_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0121",
+                    "code": "SOUND_AI",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0122",
+                    "code": "SOUND_AU",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0123",
+                    "code": "SOUND_EI",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0124",
+                    "code": "SOUND_OI",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0125",
+                    "code": "SOUND_OU",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0126",
+                    "code": "SOUND_IY",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0127",
+                    "code": "SOUND_UY",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0128",
+                    "code": "SOUND_AA",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0129",
+                    "code": "SOUND_II",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012A",
+                    "code": "SOUND_UU",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012B",
+                    "code": "SOUND_B",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012C",
+                    "code": "SOUND_D",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012D",
+                    "code": "SOUND_F",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012E",
+                    "code": "SOUND_H",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012F",
+                    "code": "SOUND_L",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0130",
+                    "code": "SOUND_M",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0131",
+                    "code": "SOUND_N",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0132",
+                    "code": "SOUND_P",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0133",
+                    "code": "SOUND_S",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0134",
+                    "code": "SOUND_T",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0135",
+                    "code": "SOUND_V",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0136",
+                    "code": "SOUND_W",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0137",
+                    "code": "SOUND_Z",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0138",
+                    "code": "SOUND_G",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0139",
+                    "code": "SOUND_K",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013A",
+                    "code": "SOUND_CH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013B",
+                    "code": "SOUND_SH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013C",
+                    "code": "SOUND_TH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013D",
+                    "code": "SOUND_DH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013E",
+                    "code": "SOUND_KH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013F",
+                    "code": "SOUND_GH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0140",
+                    "code": "SOUND_ZH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0141",
+                    "code": "SOUND_J",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0142",
+                    "code": "SOUND_Y",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0143",
+                    "code": "SOUND_Q",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0144",
+                    "code": "SOUND_TS",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0145",
+                    "code": "SOUND_NY",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0146",
+                    "code": "SOUND_NG",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0147",
+                    "code": "SOUND_R",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0148",
+                    "code": "SOUND_CATCH",
+                    "glyph": "shared.invisible",
                     "kind": "control"
                 }
             ]
@@ -12516,6 +15365,300 @@
                     "code": "STOP",
                     "glyph": "stop",
                     "kind": "point"
+                },
+                {
+                    "codepoint": "U+E0118",
+                    "code": "SOUND_A",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0119",
+                    "code": "SOUND_E",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011A",
+                    "code": "SOUND_I",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011B",
+                    "code": "SOUND_O",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011C",
+                    "code": "SOUND_U",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011D",
+                    "code": "SOUND_A_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011E",
+                    "code": "SOUND_I_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011F",
+                    "code": "SOUND_O_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0120",
+                    "code": "SOUND_U_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0121",
+                    "code": "SOUND_AI",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0122",
+                    "code": "SOUND_AU",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0123",
+                    "code": "SOUND_EI",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0124",
+                    "code": "SOUND_OI",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0125",
+                    "code": "SOUND_OU",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0126",
+                    "code": "SOUND_IY",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0127",
+                    "code": "SOUND_UY",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0128",
+                    "code": "SOUND_AA",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0129",
+                    "code": "SOUND_II",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012A",
+                    "code": "SOUND_UU",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012B",
+                    "code": "SOUND_B",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012C",
+                    "code": "SOUND_D",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012D",
+                    "code": "SOUND_F",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012E",
+                    "code": "SOUND_H",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012F",
+                    "code": "SOUND_L",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0130",
+                    "code": "SOUND_M",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0131",
+                    "code": "SOUND_N",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0132",
+                    "code": "SOUND_P",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0133",
+                    "code": "SOUND_S",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0134",
+                    "code": "SOUND_T",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0135",
+                    "code": "SOUND_V",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0136",
+                    "code": "SOUND_W",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0137",
+                    "code": "SOUND_Z",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0138",
+                    "code": "SOUND_G",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0139",
+                    "code": "SOUND_K",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013A",
+                    "code": "SOUND_CH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013B",
+                    "code": "SOUND_SH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013C",
+                    "code": "SOUND_TH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013D",
+                    "code": "SOUND_DH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013E",
+                    "code": "SOUND_KH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013F",
+                    "code": "SOUND_GH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0140",
+                    "code": "SOUND_ZH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0141",
+                    "code": "SOUND_J",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0142",
+                    "code": "SOUND_Y",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0143",
+                    "code": "SOUND_Q",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0144",
+                    "code": "SOUND_TS",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0145",
+                    "code": "SOUND_NY",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0146",
+                    "code": "SOUND_NG",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0147",
+                    "code": "SOUND_R",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0148",
+                    "code": "SOUND_CATCH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
                 }
             ]
         },
@@ -12774,6 +15917,300 @@
                     "code": "DOUBLING_BAR",
                     "glyph": "bar",
                     "kind": "mark"
+                },
+                {
+                    "codepoint": "U+E0118",
+                    "code": "SOUND_A",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0119",
+                    "code": "SOUND_E",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011A",
+                    "code": "SOUND_I",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011B",
+                    "code": "SOUND_O",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011C",
+                    "code": "SOUND_U",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011D",
+                    "code": "SOUND_A_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011E",
+                    "code": "SOUND_I_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E011F",
+                    "code": "SOUND_O_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0120",
+                    "code": "SOUND_U_GRAVE",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0121",
+                    "code": "SOUND_AI",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0122",
+                    "code": "SOUND_AU",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0123",
+                    "code": "SOUND_EI",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0124",
+                    "code": "SOUND_OI",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0125",
+                    "code": "SOUND_OU",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0126",
+                    "code": "SOUND_IY",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0127",
+                    "code": "SOUND_UY",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0128",
+                    "code": "SOUND_AA",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0129",
+                    "code": "SOUND_II",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012A",
+                    "code": "SOUND_UU",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012B",
+                    "code": "SOUND_B",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012C",
+                    "code": "SOUND_D",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012D",
+                    "code": "SOUND_F",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012E",
+                    "code": "SOUND_H",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E012F",
+                    "code": "SOUND_L",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0130",
+                    "code": "SOUND_M",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0131",
+                    "code": "SOUND_N",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0132",
+                    "code": "SOUND_P",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0133",
+                    "code": "SOUND_S",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0134",
+                    "code": "SOUND_T",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0135",
+                    "code": "SOUND_V",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0136",
+                    "code": "SOUND_W",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0137",
+                    "code": "SOUND_Z",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0138",
+                    "code": "SOUND_G",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0139",
+                    "code": "SOUND_K",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013A",
+                    "code": "SOUND_CH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013B",
+                    "code": "SOUND_SH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013C",
+                    "code": "SOUND_TH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013D",
+                    "code": "SOUND_DH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013E",
+                    "code": "SOUND_KH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E013F",
+                    "code": "SOUND_GH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0140",
+                    "code": "SOUND_ZH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0141",
+                    "code": "SOUND_J",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0142",
+                    "code": "SOUND_Y",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0143",
+                    "code": "SOUND_Q",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0144",
+                    "code": "SOUND_TS",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0145",
+                    "code": "SOUND_NY",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0146",
+                    "code": "SOUND_NG",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0147",
+                    "code": "SOUND_R",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
+                    "codepoint": "U+E0148",
+                    "code": "SOUND_CATCH",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
                 }
             ]
         }

@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="gh.dbl.point.au" format="2">
+  <advance width="301"/>
+  <outline>
+    <contour>
+      <point x="50.78460969082653" y="688.6" type="line"/>
+      <point x="170.78460969082653" y="775.0" type="line"/>
+      <point x="129.21539030917347" y="751.0" type="line"/>
+      <point x="9.215390309173472" y="664.6" type="line"/>
+    </contour>
+    <contour>
+      <point x="129.21539030917347" y="751.0" type="line"/>
+      <point x="249.21539030917347" y="664.6" type="line"/>
+      <point x="290.7846096908265" y="688.6" type="line"/>
+      <point x="170.78460969082653" y="775.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="9.215390309173472" y="833.4" type="line"/>
+      <point x="249.21539030917347" y="833.4" type="line"/>
+      <point x="290.7846096908265" y="857.4" type="line"/>
+      <point x="50.78460969082653" y="857.4" type="line"/>
+    </contour>
+    <component base="gh.dbl"/>
+  </outline>
+</glyph>

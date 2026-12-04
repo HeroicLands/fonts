@@ -21,6 +21,7 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import codepoint_order  # noqa: E402
+import shared_invisibles  # noqa: E402
 from render import Renderer, Shaped, label_font  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -64,7 +65,8 @@ def draw_chart(family: dict) -> tuple[Image.Image, int]:
     stem = ttf.stem
     renderer = Renderer(ttf)
     glyph_id = {name: i for i, name in enumerate(renderer.order)}
-    groups = rows_by_group(stem, family["codepoints"])
+    visible = shared_invisibles.visible_rows(family["codepoints"])
+    groups = rows_by_group(stem, visible)
     height = MARGIN * 2 + CELL_H * sum(-(-len(g) // COLUMNS) for g in groups)
     img = Image.new("RGB", (MARGIN * 2 + CELL_W * COLUMNS, height), PAPER)
     draw = ImageDraw.Draw(img)
@@ -96,8 +98,8 @@ def draw_chart(family: dict) -> tuple[Image.Image, int]:
             draw.text((x0 + 8, y0 + 156), row["glyph"], font=tiny, fill=GREY)
             drawn += 1
         y += CELL_H * -(-len(group) // COLUMNS)
-    assert drawn == len(family["codepoints"]), f"{ttf.name}: {drawn} cells for {len(family['codepoints'])} characters"
-    assert len({r["codepoint"] for r in family["codepoints"]}) == drawn, f"{ttf.name}: a code point is listed twice"
+    assert drawn == len(visible), f"{ttf.name}: {drawn} cells for {len(visible)} characters"
+    assert len({r["codepoint"] for r in visible}) == drawn, f"{ttf.name}: a code point is listed twice"
     return img, drawn
 
 

@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="tj.dbl.catch.point.u" format="2">
+  <advance width="635"/>
+  <outline>
+    <contour>
+      <point x="168.72509527559686" y="-248.60000000000002" type="line"/>
+      <point x="348.72509527559686" y="-119.0" type="line"/>
+      <point x="286.3712662031173" y="-155.0" type="line"/>
+      <point x="106.37126620311727" y="-284.6" type="line"/>
+    </contour>
+    <contour>
+      <point x="286.3712662031173" y="-155.0" type="line"/>
+      <point x="466.3712662031173" y="-284.6" type="line"/>
+      <point x="528.7250952755969" y="-248.60000000000002" type="line"/>
+      <point x="348.72509527559686" y="-119.0" type="line"/>
+    </contour>
+    <component base="tj.dbl.catch"/>
+  </outline>
+</glyph>

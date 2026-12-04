@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="point.oi" format="2">
+  <unicode hex="F0547"/>
+  <outline>
+    <contour>
+      <point x="-140.78460969082653" y="60.400000000000006" type="line"/>
+      <point x="99.21539030917347" y="60.400000000000006" type="line"/>
+      <point x="140.78460969082653" y="84.4" type="line"/>
+      <point x="-99.21539030917347" y="84.4" type="line"/>
+    </contour>
+    <contour>
+      <point x="-41.61539030917348" y="195.60000000000002" type="line"/>
+      <point x="92.78460969082653" y="282.0" type="line"/>
+      <point x="51.21539030917347" y="258.0" type="line"/>
+      <point x="-83.18460969082653" y="171.60000000000002" type="line"/>
+    </contour>
+    <contour>
+      <point x="-52.93674215201378" y="168.87937668091033" type="line"/>
+      <point x="81.46325784798623" y="255.2793766809103" type="line"/>
+      <point x="62.53674215201377" y="284.72062331908967" type="line"/>
+      <point x="-71.86325784798623" y="198.32062331908972" type="line"/>
+    </contour>
+  </outline>
+</glyph>

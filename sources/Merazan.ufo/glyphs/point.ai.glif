@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="point.ai" format="2">
+  <unicode hex="F0545"/>
+  <outline>
+    <contour>
+      <point x="-99.21539030917347" y="-204.39999999999998" type="line"/>
+      <point x="20.784609690826528" y="-118.0" type="line"/>
+      <point x="-20.784609690826528" y="-142.0" type="line"/>
+      <point x="-140.78460969082653" y="-228.39999999999998" type="line"/>
+    </contour>
+    <contour>
+      <point x="-20.784609690826528" y="-142.0" type="line"/>
+      <point x="99.21539030917347" y="-228.39999999999998" type="line"/>
+      <point x="140.78460969082653" y="-204.39999999999998" type="line"/>
+      <point x="20.784609690826528" y="-118.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="-99.21539030917347" y="-344.4" type="line"/>
+      <point x="20.784609690826528" y="-258.0" type="line"/>
+      <point x="-20.784609690826528" y="-282.0" type="line"/>
+      <point x="-140.78460969082653" y="-368.4" type="line"/>
+    </contour>
+    <contour>
+      <point x="-20.784609690826528" y="-282.0" type="line"/>
+      <point x="99.21539030917347" y="-368.4" type="line"/>
+      <point x="140.78460969082653" y="-344.4" type="line"/>
+      <point x="20.784609690826528" y="-258.0" type="line"/>
+    </contour>
+  </outline>
+</glyph>

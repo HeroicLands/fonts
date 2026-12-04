@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="v.dbl.point.ai" format="2">
+  <advance width="465"/>
+  <outline>
+    <contour>
+      <point x="133.11143630751778" y="-211.39999999999998" type="line"/>
+      <point x="253.11143630751778" y="-125.0" type="line"/>
+      <point x="211.54221692586472" y="-149.0" type="line"/>
+      <point x="91.54221692586472" y="-235.39999999999998" type="line"/>
+    </contour>
+    <contour>
+      <point x="211.54221692586472" y="-149.0" type="line"/>
+      <point x="331.54221692586475" y="-235.39999999999998" type="line"/>
+      <point x="373.1114363075178" y="-211.39999999999998" type="line"/>
+      <point x="253.11143630751778" y="-125.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="133.11143630751778" y="-351.4" type="line"/>
+      <point x="253.11143630751778" y="-265.0" type="line"/>
+      <point x="211.54221692586472" y="-289.0" type="line"/>
+      <point x="91.54221692586472" y="-375.4" type="line"/>
+    </contour>
+    <contour>
+      <point x="211.54221692586472" y="-289.0" type="line"/>
+      <point x="331.54221692586475" y="-375.4" type="line"/>
+      <point x="373.1114363075178" y="-351.4" type="line"/>
+      <point x="253.11143630751778" y="-265.0" type="line"/>
+    </contour>
+    <component base="v.dbl"/>
+  </outline>
+</glyph>

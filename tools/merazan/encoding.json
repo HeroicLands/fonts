@@ -1,0 +1,349 @@
+{
+    "glyphs": [
+        {
+            "codepoint": "U+F0500",
+            "glyph": "l",
+            "kind": "letter"
+        },
+        {
+            "codepoint": "U+F0501",
+            "glyph": "r",
+            "kind": "letter"
+        },
+        {
+            "codepoint": "U+F0502",
+            "glyph": "t",
+            "kind": "letter"
+        },
+        {
+            "codepoint": "U+F0503",
+            "glyph": "d",
+            "kind": "letter"
+        },
+        {
+            "codepoint": "U+F0504",
+            "glyph": "z",
+            "kind": "letter"
+        },
+        {
+            "codepoint": "U+F0505",
+            "glyph": "s",
+            "kind": "letter"
+        },
+        {
+            "codepoint": "U+F0506",
+            "glyph": "g",
+            "kind": "letter"
+        },
+        {
+            "codepoint": "U+F0507",
+            "glyph": "k",
+            "kind": "letter"
+        },
+        {
+            "codepoint": "U+F0508",
+            "glyph": "n",
+            "kind": "letter"
+        },
+        {
+            "codepoint": "U+F0509",
+            "glyph": "th",
+            "kind": "letter"
+        },
+        {
+            "codepoint": "U+F050A",
+            "glyph": "m",
+            "kind": "letter"
+        },
+        {
+            "codepoint": "U+F050B",
+            "glyph": "q",
+            "kind": "letter"
+        },
+        {
+            "codepoint": "U+F050C",
+            "glyph": "kh",
+            "kind": "letter"
+        },
+        {
+            "codepoint": "U+F050D",
+            "glyph": "gh",
+            "kind": "letter"
+        },
+        {
+            "codepoint": "U+F050E",
+            "glyph": "h",
+            "kind": "letter"
+        },
+        {
+            "codepoint": "U+F050F",
+            "glyph": "sh",
+            "kind": "letter"
+        },
+        {
+            "codepoint": "U+F0510",
+            "glyph": "p",
+            "kind": "letter"
+        },
+        {
+            "codepoint": "U+F0511",
+            "glyph": "b",
+            "kind": "letter"
+        },
+        {
+            "codepoint": "U+F0512",
+            "glyph": "f",
+            "kind": "letter"
+        },
+        {
+            "codepoint": "U+F0513",
+            "glyph": "w",
+            "kind": "letter"
+        },
+        {
+            "codepoint": "U+F0514",
+            "glyph": "y",
+            "kind": "letter"
+        },
+        {
+            "codepoint": "U+F0515",
+            "glyph": "catch",
+            "kind": "letter"
+        },
+        {
+            "codepoint": "U+F0516",
+            "glyph": "tj",
+            "kind": "letter"
+        },
+        {
+            "codepoint": "U+F0517",
+            "glyph": "l.dbl",
+            "kind": "doubled"
+        },
+        {
+            "codepoint": "U+F0518",
+            "glyph": "r.dbl",
+            "kind": "doubled"
+        },
+        {
+            "codepoint": "U+F0519",
+            "glyph": "t.dbl",
+            "kind": "doubled"
+        },
+        {
+            "codepoint": "U+F051A",
+            "glyph": "d.dbl",
+            "kind": "doubled"
+        },
+        {
+            "codepoint": "U+F051B",
+            "glyph": "z.dbl",
+            "kind": "doubled"
+        },
+        {
+            "codepoint": "U+F051C",
+            "glyph": "s.dbl",
+            "kind": "doubled"
+        },
+        {
+            "codepoint": "U+F051D",
+            "glyph": "g.dbl",
+            "kind": "doubled"
+        },
+        {
+            "codepoint": "U+F051E",
+            "glyph": "k.dbl",
+            "kind": "doubled"
+        },
+        {
+            "codepoint": "U+F051F",
+            "glyph": "n.dbl",
+            "kind": "doubled"
+        },
+        {
+            "codepoint": "U+F0520",
+            "glyph": "th.dbl",
+            "kind": "doubled"
+        },
+        {
+            "codepoint": "U+F0521",
+            "glyph": "m.dbl",
+            "kind": "doubled"
+        },
+        {
+            "codepoint": "U+F0522",
+            "glyph": "q.dbl",
+            "kind": "doubled"
+        },
+        {
+            "codepoint": "U+F0523",
+            "glyph": "kh.dbl",
+            "kind": "doubled"
+        },
+        {
+            "codepoint": "U+F0524",
+            "glyph": "gh.dbl",
+            "kind": "doubled"
+        },
+        {
+            "codepoint": "U+F0525",
+            "glyph": "h.dbl",
+            "kind": "doubled"
+        },
+        {
+            "codepoint": "U+F0526",
+            "glyph": "sh.dbl",
+            "kind": "doubled"
+        },
+        {
+            "codepoint": "U+F0527",
+            "glyph": "p.dbl",
+            "kind": "doubled"
+        },
+        {
+            "codepoint": "U+F0528",
+            "glyph": "b.dbl",
+            "kind": "doubled"
+        },
+        {
+            "codepoint": "U+F0529",
+            "glyph": "f.dbl",
+            "kind": "doubled"
+        },
+        {
+            "codepoint": "U+F052A",
+            "glyph": "w.dbl",
+            "kind": "doubled"
+        },
+        {
+            "codepoint": "U+F052B",
+            "glyph": "y.dbl",
+            "kind": "doubled"
+        },
+        {
+            "codepoint": "U+F052C",
+            "glyph": "tj.dbl",
+            "kind": "doubled"
+        },
+        {
+            "codepoint": "U+F052D",
+            "glyph": "zero",
+            "kind": "numeral"
+        },
+        {
+            "codepoint": "U+F052E",
+            "glyph": "one",
+            "kind": "numeral"
+        },
+        {
+            "codepoint": "U+F052F",
+            "glyph": "two",
+            "kind": "numeral"
+        },
+        {
+            "codepoint": "U+F0530",
+            "glyph": "three",
+            "kind": "numeral"
+        },
+        {
+            "codepoint": "U+F0531",
+            "glyph": "four",
+            "kind": "numeral"
+        },
+        {
+            "codepoint": "U+F0532",
+            "glyph": "five",
+            "kind": "numeral"
+        },
+        {
+            "codepoint": "U+F0533",
+            "glyph": "six",
+            "kind": "numeral"
+        },
+        {
+            "codepoint": "U+F0534",
+            "glyph": "seven",
+            "kind": "numeral"
+        },
+        {
+            "codepoint": "U+F0535",
+            "glyph": "eight",
+            "kind": "numeral"
+        },
+        {
+            "codepoint": "U+F0536",
+            "glyph": "nine",
+            "kind": "numeral"
+        },
+        {
+            "codepoint": "U+F0537",
+            "glyph": "period",
+            "kind": "point"
+        },
+        {
+            "codepoint": "U+F0538",
+            "glyph": "comma",
+            "kind": "point"
+        },
+        {
+            "codepoint": "U+F0539",
+            "glyph": "verseEnd",
+            "kind": "point"
+        },
+        {
+            "codepoint": "U+F053A",
+            "glyph": "v",
+            "kind": "letter"
+        },
+        {
+            "codepoint": "U+F053B",
+            "glyph": "carrier",
+            "kind": "letter"
+        },
+        {
+            "codepoint": "U+F053C",
+            "glyph": "v.dbl",
+            "kind": "doubled"
+        },
+        {
+            "codepoint": "U+F0540",
+            "glyph": "point.a",
+            "kind": "mark"
+        },
+        {
+            "codepoint": "U+F0541",
+            "glyph": "point.e",
+            "kind": "mark"
+        },
+        {
+            "codepoint": "U+F0542",
+            "glyph": "point.i",
+            "kind": "mark"
+        },
+        {
+            "codepoint": "U+F0543",
+            "glyph": "point.o",
+            "kind": "mark"
+        },
+        {
+            "codepoint": "U+F0544",
+            "glyph": "point.u",
+            "kind": "mark"
+        },
+        {
+            "codepoint": "U+F0545",
+            "glyph": "point.ai",
+            "kind": "mark"
+        },
+        {
+            "codepoint": "U+F0546",
+            "glyph": "point.au",
+            "kind": "mark"
+        },
+        {
+            "codepoint": "U+F0547",
+            "glyph": "point.oi",
+            "kind": "mark"
+        }
+    ]
+}

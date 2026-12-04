@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="t.point.au" format="2">
+  <advance width="496"/>
+  <outline>
+    <contour>
+      <point x="148.71935766596923" y="607.6766650380503" type="line"/>
+      <point x="268.71935766596926" y="694.0766650380502" type="line"/>
+      <point x="227.15013828431617" y="670.0766650380502" type="line"/>
+      <point x="107.15013828431617" y="583.6766650380503" type="line"/>
+    </contour>
+    <contour>
+      <point x="227.15013828431617" y="670.0766650380502" type="line"/>
+      <point x="347.1501382843162" y="583.6766650380503" type="line"/>
+      <point x="388.71935766596926" y="607.6766650380503" type="line"/>
+      <point x="268.71935766596926" y="694.0766650380502" type="line"/>
+    </contour>
+    <contour>
+      <point x="107.15013828431617" y="752.4766650380502" type="line"/>
+      <point x="347.1501382843162" y="752.4766650380502" type="line"/>
+      <point x="388.71935766596926" y="776.4766650380502" type="line"/>
+      <point x="148.71935766596923" y="776.4766650380502" type="line"/>
+    </contour>
+    <component base="t"/>
+  </outline>
+</glyph>

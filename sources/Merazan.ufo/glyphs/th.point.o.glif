@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="th.point.o" format="2">
+  <advance width="347"/>
+  <outline>
+    <contour>
+      <point x="132.24147557631449" y="-132.57691453623977" type="line"/>
+      <point x="266.6414755763145" y="-46.17691453623979" type="line"/>
+      <point x="225.07225619466143" y="-70.17691453623979" type="line"/>
+      <point x="90.67225619466143" y="-156.57691453623977" type="line"/>
+    </contour>
+    <contour>
+      <point x="120.92012373347418" y="-159.29753785532947" type="line"/>
+      <point x="255.3201237334742" y="-72.89753785532947" type="line"/>
+      <point x="236.39360803750174" y="-43.4562912171501" type="line"/>
+      <point x="101.99360803750173" y="-129.85629121715007" type="line"/>
+    </contour>
+    <component base="th"/>
+  </outline>
+</glyph>

@@ -39,6 +39,7 @@ by the quadrat or cartouche it stands in, so only its cmap entry is checked.
 """
 
 import json
+from fnmatch import fnmatchcase
 import re
 import sys
 from pathlib import Path
@@ -76,6 +77,7 @@ BOX = "notdef.box"
 
 # Glyphs that are not characters, by family stem, with the reason.
 NOT_CHARACTERS = {
+    "Merazan-Regular": {"doubling": "the doubling bar", "dab": "the voicing dab", "catchdots": "the catch component", "*.point.*": "a positioned point", "*.catch": "a catch-before form"},
     "SemaronKuriale-Regular": {},
     "PirzathCarved-Regular": {
         "doubling": "the mark a doubled consonant is drawn with",
@@ -112,13 +114,16 @@ def _vedyakshara_forms() -> dict[str, str]:
 
 
 NOT_CHARACTERS["VedyaksharaClassical-Regular"] = _vedyakshara_forms()
+NOT_CHARACTER_PATTERNS = {stem: tuple(pattern for pattern in excluded if "*" in pattern)
+                          for stem, excluded in NOT_CHARACTERS.items()}
 
 
 def not_character(stem: str, glyph: str, excluded: dict[str, str]) -> bool:
     """Whether a glyph of a face is one of its forms rather than a character."""
     if stem == "VedyaksharaClassical-Regular" and glyph.startswith("hook."):
         return True  # a hook with the neck its sign asks for
-    return glyph in excluded
+    return glyph in excluded or any(fnmatchcase(glyph, pattern)
+                                     for pattern in NOT_CHARACTER_PATTERNS.get(stem, ()))
 
 
 def _ceremonial_forms(order: list[str]) -> dict[str, str]:
@@ -315,7 +320,10 @@ def check(font: Path) -> list[str]:
     cmap = tt.getBestCmap()
     listed = {cp(r["codepoint"]): r["glyph"] for f in found for r in f.get("codepoints") or []}
     problems += cmap_problems(font, cmap, listed)
-    problems += substitution_problems(font, tt, set(listed.values()))
+    problems += substitution_problems(font, tt, {
+        r["glyph"] for f in found for r in f.get("codepoints", [])
+        if not shared_invisibles.is_sound_row(r)
+    })
     for family in found:
         label = family["name"]
         rows = family.get("codepoints")
@@ -324,6 +332,8 @@ def check(font: Path) -> list[str]:
             continue
         problems += block_problems(label, rows)
         expected = codepoint_order.table(stem)
+        if FAMILIES[stem]["scriptKind"] == "sound":
+            expected += shared_invisibles.sound_rows()
         if rows != expected:
             problems.append(f"fonts.json: error: {label}: the codepoints table differs from tools/codepoint_order.py")
         glyph_of = {}

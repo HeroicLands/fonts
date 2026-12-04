@@ -84,6 +84,7 @@ SCALES = {
     "PirzathHand": 1.0,
     "ThuravarkCarved": 0.99,
     "QalezuHand": 0.99,
+    "Merazan": 0.99,
     "KhelathiZethuGlyphs": 0.77,
     "TengChou": 0.81,
     "Veldikko": 1.72,
@@ -131,6 +132,7 @@ FACES = {
     "PirzathHand": {"x": HAND_VOWELS, "cap": HAND_CONSONANTS, "target": "cap"},
     "ThuravarkCarved": {"x": THURAVARK, "cap": THURAVARK, "target": "cap"},
     "QalezuHand": {"x": QALEZU, "cap": QALEZU, "target": "x"},
+    "Merazan": {"x": QALEZU, "cap": QALEZU, "target": "x", "line_gap": 580, "pointing_bounds": True},
     "KhelathiZethuGlyphs": {"x": None, "cap": None, "target": "cap"},
     "TengChou": {"x": "characters", "cap": "characters", "target": "cap"},
     "Veldikko": {"x": VELDIKKO_BODY, "cap": VELDIKKO_STOPS, "target": "x"},
@@ -247,13 +249,14 @@ def check(path: Path) -> list[str]:
 
     if upem != 1000:
         err(f"unitsPerEm is {upem}, not 1000")
+    line_gap = FACES[face].get("line_gap", LINE_GAP)
     for label, got, want in (
         ("hhea ascent", hhea.ascent, ASCENT),
         ("hhea descent", hhea.descent, DESCENT),
-        ("hhea lineGap", hhea.lineGap, LINE_GAP),
+        ("hhea lineGap", hhea.lineGap, line_gap),
         ("OS/2 typoAscender", os2.sTypoAscender, ASCENT),
         ("OS/2 typoDescender", os2.sTypoDescender, DESCENT),
-        ("OS/2 typoLineGap", os2.sTypoLineGap, LINE_GAP),
+        ("OS/2 typoLineGap", os2.sTypoLineGap, line_gap),
     ):
         if got != want:
             err(f"{label} is {got}, not {want}")
@@ -289,6 +292,10 @@ def check(path: Path) -> list[str]:
 
     for name, (_, low, _, high) in sorted(ink.items()):
         if name.split(".")[0] in allowed:
+            continue
+        if FACES[face].get("pointing_bounds") and (".point." in name or name.startswith("point.")):
+            if high > os2.usWinAscent or low < -os2.usWinDescent:
+                err(f"{name} leaves the pointing design bounds: {low:g} to {high:g}")
             continue
         if high > ASCENT:
             err(f"{name} reaches y {high:g}, above the ascent {ASCENT}")

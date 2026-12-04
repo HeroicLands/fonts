@@ -25,7 +25,7 @@ INPUT, OUTPUT = "shared.invisible", "shared.invisible.sub"
 ADDITIONS = frozenset((INPUT, OUTPUT, INPUT + ".crown", OUTPUT + ".crown"))
 FIXTURES = {
     "PirzathCarved": "pirzath", "PirzathHand": "pirzath-hand",
-    "QalezuHand": "qalezu-hand", "SemaronKuriale": "semaron-kuriale",
+    "QalezuHand": "qalezu-hand", "Merazan": "merazan", "SemaronKuriale": "semaron-kuriale",
     "VedyaksharaClassical": "vedyakshara", "HelonikaBook": "helonika",
     "Veldikko": "veldikko", "ThuravarkCarved": "thuravark-carved",
 }
@@ -34,6 +34,7 @@ SCOPES = {
     "PirzathCarved": {("FeatureBlock", "rlig"), ("FeatureBlock", "kern")},
     "PirzathHand": {("FeatureBlock", "liga"), ("FeatureBlock", "rlig")},
     "QalezuHand": {("FeatureBlock", "rlig")},
+    "Merazan": {("LookupBlock", "CATCH"), ("LookupBlock", "POINT")},
     "SemaronKuriale": {("LookupBlock", "ccmp_catch")},
     "VedyaksharaClassical": {("LookupBlock", name) for name in
         ("softdot", "fused", "rhalf", "rfinal", "rfoot", "half", "final", "vowels", "strays")},
@@ -356,11 +357,11 @@ def select_capture(paths, expected_tables, report, family):
     return None
 
 
-def prove_face(family, args, points, controls, report):
+def prove_face(family, args, points, controls, report, baseline_families):
     stem = family + "-Regular"
     direction = FAMILIES[stem]["direction"]
     candidates = {ext: Face(args.built / f"{stem}.{ext}") for ext in ("ttf", "woff2")}
-    baselines = {ext: Face(args.baseline / f"{stem}.{ext}") for ext in ("ttf", "woff2")} if args.baseline else {}
+    baselines = {ext: Face(args.baseline / f"{stem}.{ext}") for ext in ("ttf", "woff2")} if family in baseline_families else {}
     stage = "crown" if family == "ThuravarkCarved" else "fontmake"
     captures = list((args.layout / stem / stage).glob("*.json"))
     capture = select_capture(captures, tables(candidates["ttf"].font), report, family)
@@ -468,9 +469,25 @@ def prove_face(family, args, points, controls, report):
     report.faces[family] = dict(counts)
 
 
+def baseline_family_names(files):
+    """Require both formats for every family listed in the pinned baseline."""
+    names = set(files)
+    if not names:
+        raise ValueError("baseline manifest contains no fonts")
+    stems = {name.rsplit(".", 1)[0] for name in names}
+    expected = {f"{stem}.{ext}" for stem in stems for ext in ("ttf", "woff2")}
+    if names != expected:
+        raise ValueError("baseline manifest must list both formats for each family")
+    unknown = stems - set(FAMILIES)
+    if unknown:
+        raise ValueError(f"baseline families are missing from the current registry: {sorted(unknown)}")
+    return {stem.removesuffix("-Regular") for stem in stems}
+
+
 def verify_baseline(args, report):
     manifest = json.loads((ROOT / "tools/shared-metadata/baseline.json").read_text())
     report.check((args.baseline.parent / "source-sha.txt").read_text().strip() == manifest["source"], "baseline-source")
+    families = baseline_family_names(manifest["files"])
     actual = {p.name for p in args.baseline.iterdir() if p.suffix in {".ttf", ".woff2"}}
     report.check(actual == set(manifest["files"]), "baseline-files")
     for name, expected in manifest["files"].items():
@@ -478,12 +495,13 @@ def verify_baseline(args, report):
         report.check(path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == expected,
                      "baseline-hash", file=name, expected=expected)
     for stem, family in FAMILIES.items():
-        if family["scriptKind"] == "logographic":
+        if family["scriptKind"] == "logographic" and stem.removesuffix("-Regular") in families:
             for ext in ("ttf", "woff2"):
                 name = f"{stem}.{ext}"
                 report.check((args.baseline / name).read_bytes() == (args.built / name).read_bytes(), "logographic-bytes", file=name)
     report.check(set(FIXTURES) == {stem.removesuffix("-Regular") for stem, fact in FAMILIES.items() if fact["scriptKind"] == "sound"},
                  "all-sound-families")
+    return families
 
 
 def main():
@@ -501,12 +519,11 @@ def main():
     try:
         report.check(set(FIXTURES) == {stem.removesuffix("-Regular") for stem, fact in FAMILIES.items() if fact["scriptKind"] == "sound"},
                      "all-sound-families")
-        if args.baseline:
-            verify_baseline(args, report)
+        baseline_families = verify_baseline(args, report) if args.baseline else set()
         points, controls = registry()
         for family in FIXTURES:
             try:
-                prove_face(family, args, points, controls, report)
+                prove_face(family, args, points, controls, report, baseline_families)
             except Exception:
                 report.check(False, "face-proof-exception", face=family, error=traceback.format_exc())
     except Exception:

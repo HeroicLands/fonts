@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="g.dbl.catch.point.ai" format="2">
+  <advance width="302"/>
+  <outline>
+    <contour>
+      <point x="52.78460969082653" y="-211.39999999999998" type="line"/>
+      <point x="172.78460969082653" y="-125.0" type="line"/>
+      <point x="131.21539030917347" y="-149.0" type="line"/>
+      <point x="11.215390309173472" y="-235.39999999999998" type="line"/>
+    </contour>
+    <contour>
+      <point x="131.21539030917347" y="-149.0" type="line"/>
+      <point x="251.21539030917347" y="-235.39999999999998" type="line"/>
+      <point x="292.7846096908265" y="-211.39999999999998" type="line"/>
+      <point x="172.78460969082653" y="-125.0" type="line"/>
+    </contour>
+    <contour>
+      <point x="52.78460969082653" y="-351.4" type="line"/>
+      <point x="172.78460969082653" y="-265.0" type="line"/>
+      <point x="131.21539030917347" y="-289.0" type="line"/>
+      <point x="11.215390309173472" y="-375.4" type="line"/>
+    </contour>
+    <contour>
+      <point x="131.21539030917347" y="-289.0" type="line"/>
+      <point x="251.21539030917347" y="-375.4" type="line"/>
+      <point x="292.7846096908265" y="-351.4" type="line"/>
+      <point x="172.78460969082653" y="-265.0" type="line"/>
+    </contour>
+    <component base="g.dbl.catch"/>
+  </outline>
+</glyph>

@@ -676,6 +676,40 @@
                 }
             ],
             "english": "On 13 [day], at dawn, Ish'bal Ts'omalil K'ini, the third of the name, a lord, was seated at K'ankul. He made war, he took captives, tribute was brought. The priest made the offering, and the sun priest kept the count. An era begins."
+        },
+        "hl-merazan": {
+            "tongue": "Taruzeli",
+            "source": {
+                "note": "assets/content/Skills/Languages/Taruzeli_Language.md",
+                "title": "Taruzeli Language",
+                "section": "Clauses, participants and descriptions"
+            },
+            "lines": [
+                {
+                    "codes": "NELGIR POINT_ABOVE_ACUTE ZAGUL POINT_BELOW_CIRCUMFLEX MELNU U+0020 SELQUR POINT_ABOVE_CIRCUMFLEX LAGUN POINT_BELOW_CIRCUMFLEX RETHU POINT_ABOVE_CIRCUMFLEX MELNU U+0020 SELQUR POINT_ABOVE_CIRCUMFLEX LAGUN POINT_ABOVE_ACUTE RETHU POINT_BELOW_CIRCUMFLEX",
+                    "roman": "Nizum saluram saliru",
+                    "english": "I drink water"
+                }
+            ],
+            "marks_note": "A point follows its sign and stands above or below it. The catch comes before its sign; an initial vowel follows the carrier.",
+            "marks": [
+                {
+                    "label": "point above",
+                    "codes": "TULAZ POINT_ABOVE_ACUTE"
+                },
+                {
+                    "label": "point below",
+                    "codes": "TULAZ POINT_BELOW_CIRCUMFLEX"
+                },
+                {
+                    "label": "catch before a sign",
+                    "codes": "CATCH DURAS POINT_ABOVE_MACRON_ACUTE"
+                },
+                {
+                    "label": "initial vowel",
+                    "codes": "CARRIER POINT_ABOVE_ACUTE"
+                }
+            ]
         }
     }
 }

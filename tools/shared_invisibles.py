@@ -4,6 +4,7 @@
 
 import json
 import subprocess
+from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -17,6 +18,45 @@ console.log(JSON.stringify([
         .map(([, value]) => value.codePointAt(0))
 ]));
 """
+
+SOUNDS = """
+import { SHARED_SOUNDS } from '@heroiclands/package-build/engine/encoding-standard';
+console.log(JSON.stringify(Object.values(SHARED_SOUNDS).map(({ code, invisible }) => ({
+    codepoint: `U+${invisible.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')}`,
+    code, glyph: 'shared.invisible', kind: 'control'
+}))));
+"""
+
+
+@lru_cache(maxsize=1)
+def _sound_rows():
+    """The shared sound codes and their invisible glyph, from the encoding registry."""
+    result = subprocess.run(
+        ["node", "--input-type=module", "-e", SOUNDS],
+        cwd=ROOT, text=True, capture_output=True, check=True,
+    )
+    return tuple(tuple(row.items()) for row in json.loads(result.stdout))
+
+
+def sound_rows():
+    """Return independent copies of the registry rows."""
+    return [dict(row) for row in _sound_rows()]
+
+
+@lru_cache(maxsize=1)
+def sound_points():
+    """Code points reserved for shared sound controls."""
+    return frozenset(row["codepoint"] for row in sound_rows())
+
+
+def is_sound_row(row):
+    """Whether a manifest row is a shared sound control."""
+    return row.get("kind") == "control" and row.get("codepoint") in sound_points()
+
+
+def visible_rows(rows):
+    """Rows displayed in visible character charts."""
+    return [row for row in rows if not is_sound_row(row)]
 
 
 def codepoints():

@@ -10,10 +10,10 @@ imported from node_modules or a CDN finds the files beside it. After the rules,
 each family has a class, ``hl-<font>``, that sets its ``font-family``,
 ``font-feature-settings``, ``font-synthesis: none`` (a script face is Regular only, so
 bold or italic text in it stays Regular rather than being smeared or slanted) and, for a
-right-to-left family, ``direction``.
+right-to-left family, ``direction``. A family with a required line height sets it in the class.
 fonts.json states the same facts for a consumer that reads data: per family the
-name, the class, the files, the direction, the OpenType features and ``codepoints``, the table of
-every character the face draws (tools/codepoint_order.py defines it). fonts.json is
+name, the class, the files, the direction, the OpenType features, any required line height and ``codepoints``, the table of
+drawn characters and shared invisible sound codes. fonts.json is
 written in the layout Prettier gives it, so formatting it changes nothing. Both files come from the one table below, so a class and its
 features cannot disagree.
 """
@@ -26,6 +26,7 @@ from fontTools.ttLib import TTFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import codepoint_order  # noqa: E402
+import shared_invisibles  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 WIDTH = 80
@@ -49,6 +50,13 @@ FAMILIES = {
     "PirzathHand-Regular": {
         "scriptKind": "sound",
         "slug": "pirzath-hand",
+        "direction": "ltr",
+        "features": [],
+    },
+    "Merazan-Regular": {
+        "scriptKind": "sound",
+        "slug": "merazan",
+        "lineHeight": 1.725,
         "direction": "ltr",
         "features": [],
     },
@@ -153,6 +161,8 @@ def class_rule(ttf: Path) -> str:
         f"    font-feature-settings: {features};",
         "    font-synthesis: none;",
     ]
+    if "lineHeight" in fact:
+        lines.append(f"    line-height: {fact['lineHeight']};")
     if fact["direction"] == "rtl":
         lines.append("    direction: rtl;")
     lines.append("}")
@@ -183,7 +193,11 @@ def manifest_entry(ttf: Path, variant: dict | None = None) -> dict:
         "direction": fact["direction"],
         "features": features,
     }
+    if "lineHeight" in fact:
+        entry["lineHeight"] = fact["lineHeight"]
     entry["codepoints"] = codepoint_order.table(ttf.stem)
+    if fact["scriptKind"] == "sound":
+        entry["codepoints"] += shared_invisibles.sound_rows()
     return entry
 
 
