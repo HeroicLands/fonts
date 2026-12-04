@@ -315,7 +315,10 @@ def check(font: Path) -> list[str]:
     cmap = tt.getBestCmap()
     listed = {cp(r["codepoint"]): r["glyph"] for f in found for r in f.get("codepoints") or []}
     problems += cmap_problems(font, cmap, listed)
-    problems += substitution_problems(font, tt, set(listed.values()))
+    problems += substitution_problems(font, tt, {
+        r["glyph"] for f in found for r in f.get("codepoints", [])
+        if not shared_invisibles.is_sound_row(r)
+    })
     for family in found:
         label = family["name"]
         rows = family.get("codepoints")
@@ -324,6 +327,8 @@ def check(font: Path) -> list[str]:
             continue
         problems += block_problems(label, rows)
         expected = codepoint_order.table(stem)
+        if FAMILIES[stem]["scriptKind"] == "sound":
+            expected += shared_invisibles.sound_rows()
         if rows != expected:
             problems.append(f"fonts.json: error: {label}: the codepoints table differs from tools/codepoint_order.py")
         glyph_of = {}

@@ -21,10 +21,11 @@ Each font draws only its own characters, on code points of its own, so ordinary 
 
 The sound-script fonts also carry shared invisible characters for sounds, stress,
 compound boundaries and tone. These characters preserve encoded text without
-adding ink or width, and do not interrupt the script's normal shaping. They are
-intentionally absent from the visible character charts and the `fonts.json`
-character lists. Their code points come from the shared encoding registry in
-`@heroiclands/package-build`; they are not characters to type from a chart.
+adding ink or width, and do not interrupt the script's normal shaping. Each
+sound font's `fonts.json` character list includes the shared `SOUND_*` codes;
+the visible charts omit them. Stress, the compound boundary and tone come from
+the shared encoding registry in `@heroiclands/package-build` and need no font
+code. Semaron Kuriale's chart lists its `STRESS` and `SHORT` controls.
 
 ## Download
 
@@ -63,7 +64,7 @@ Set the character's font to the matching font, or it shows as an empty box. To t
 
 ## For programs
 
-The fonts are on npm as `@heroiclands/fonts`, with the font files, `fonts.css`, the `fonts.json` manifest and the charts. The manifest lists each font’s chart characters with their code points, names and codes; shared invisible metadata uses the encoding registry described above:
+The fonts are on npm as `@heroiclands/fonts`, with the font files, `fonts.css`, the `fonts.json` manifest and the charts. The manifest lists each font’s chart characters with their code points, names and codes; sound fonts also list shared invisible sound codes as controls:
 
 ```sh
 npm install @heroiclands/fonts

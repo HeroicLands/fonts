@@ -15,6 +15,8 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 
 import sound_coverage as guard
+import charts
+import charts_guard
 
 
 class CoverageTest(unittest.TestCase):
@@ -128,6 +130,36 @@ class CoverageTest(unittest.TestCase):
         registry["families"].pop()
         with self.assertRaisesRegex(ValueError, "variants absent"):
             guard.sound_files(registry)
+
+    def test_shared_sound_rows_are_independent(self):
+        rows = guard.shared_invisibles.sound_rows()
+        original = rows[0]["code"]
+        rows[0]["code"] = "OTHER"
+        rows.pop()
+        self.assertEqual(guard.shared_invisibles.sound_rows()[0]["code"], original)
+
+    def test_missing_published_sound_is_rejected(self):
+        registry = json.loads((guard.ROOT / "fonts.json").read_text())
+        target = next(v for v in registry["families"] if v["files"]["ttf"] == self.file)
+        target["codepoints"] = [row for row in target["codepoints"] if row.get("code") != "SOUND_AI"]
+        with self.assertRaisesRegex(ValueError, "shared sound codes differ"):
+            guard.sound_files(registry)
+
+    def test_native_sound_named_glyph_remains_visible(self):
+        registry = json.loads((guard.ROOT / "fonts.json").read_text())
+        target = next(v for v in registry["families"] if v["files"]["ttf"] == self.file)
+        native = next(row for row in target["codepoints"] if row["kind"] != "control")
+        native["code"] = "SOUND_DRUM"
+        self.assertIn(native, charts.chart_rows(target))
+        self.assertIn(self.file, guard.sound_files(registry))
+
+    def test_script_local_name_cannot_name_shared_sound(self):
+        registry = json.loads((guard.ROOT / "fonts.json").read_text())
+        target = next(v for v in registry["families"] if v["files"]["ttf"] == self.file)
+        point = guard.shared_invisibles.sound_rows()[0]["codepoint"]
+        with patch.object(charts_guard.codepoint_order, "names", return_value={point: "LOCAL SOUND"}):
+            failures, _ = charts_guard.name_problems([target])
+        self.assertTrue(any(point in message and "no row" in message for message in failures))
 
 
 if __name__ == "__main__":

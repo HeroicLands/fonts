@@ -13,7 +13,7 @@ bold or italic text in it stays Regular rather than being smeared or slanted) an
 right-to-left family, ``direction``.
 fonts.json states the same facts for a consumer that reads data: per family the
 name, the class, the files, the direction, the OpenType features and ``codepoints``, the table of
-every character the face draws (tools/codepoint_order.py defines it). fonts.json is
+drawn characters and shared invisible sound codes. fonts.json is
 written in the layout Prettier gives it, so formatting it changes nothing. Both files come from the one table below, so a class and its
 features cannot disagree.
 """
@@ -26,6 +26,7 @@ from fontTools.ttLib import TTFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import codepoint_order  # noqa: E402
+import shared_invisibles  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 WIDTH = 80
@@ -184,6 +185,8 @@ def manifest_entry(ttf: Path, variant: dict | None = None) -> dict:
         "features": features,
     }
     entry["codepoints"] = codepoint_order.table(ttf.stem)
+    if fact["scriptKind"] == "sound":
+        entry["codepoints"] += shared_invisibles.sound_rows()
     return entry
 
 

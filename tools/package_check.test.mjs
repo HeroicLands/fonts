@@ -4,15 +4,38 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { fontCodes } from "@heroiclands/package-build/engine/encoding-notes";
+import {
+    compileEncoding,
+    encodeText,
+    decodeText,
+} from "@heroiclands/package-build/engine/encoding";
 
 import { findings, packedPaths } from "./package_check.mjs";
 
 const css = readFileSync(new URL("../fonts.css", import.meta.url), "utf8");
 const manifest = JSON.parse(readFileSync(new URL("../fonts.json", import.meta.url), "utf8"));
+
 const check = (text) =>
     findings({ packed: [], files: [], css: text, fontFiles: [], manifest, exports: {} }).filter(
         (message) => message.includes("font-synthesis") || message.includes("rule for"),
     );
+
+test("a published invisible sound code supports an exact encoding", () => {
+    const codes = fontCodes({ manifest }, "qalezu-hand");
+    const data = {
+        language: "demo",
+        font: "qalezu-hand",
+        mappings: { ai: "SOUND_AI" },
+        rules: { normalization: "NFC", matching: "longest-first", roundTrip: "exact" },
+    };
+    const options = { codes, sounds: ["ai"] };
+    const encoding = compileEncoding(data, options);
+    assert.equal(decodeText(encoding, encodeText(encoding, "ai")), "ai");
+    const missing = { ...codes };
+    delete missing.SOUND_AI;
+    assert.throws(() => compileEncoding(data, { ...options, codes: missing }), /SOUND_AI/);
+});
 
 test("every family's class turns font synthesis off", () => {
     assert.deepEqual(check(css), []);

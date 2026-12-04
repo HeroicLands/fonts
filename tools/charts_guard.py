@@ -38,7 +38,7 @@ def sheet_problems(entry: dict, md: str, svgs: dict[str, str], glyphs: set[str],
     folder = charts.FOLDERS[entry["class"]]
     where = f"charts/{folder}.md"
     out = []
-    rows = {charts.hexcode(r): r for r in entry["codepoints"]}
+    rows = {charts.hexcode(r): r for r in charts.chart_rows(entry)}
     for hex_, row in rows.items():
         cp = charts.code(row)
         cells = [c.strip() for line in md.split("\n") if f"U+{hex_}.svg)" in line for c in line.split("|")]
@@ -74,7 +74,7 @@ def name_problems(entries: list[dict]) -> tuple[list[str], list[str]]:
     for entry in entries:
         script = codepoint_order.SCRIPTS[Path(entry["files"]["ttf"]).stem]
         used = seen.setdefault(script, {})
-        for row in entry["codepoints"]:
+        for row in charts.chart_rows(entry):
             name = row.get("name")
             if name is None:
                 findings.append(
@@ -94,7 +94,7 @@ def name_problems(entries: list[dict]) -> tuple[list[str], list[str]]:
     rows_by_script: dict[str, set[str]] = {}
     for entry in entries:
         script = codepoint_order.SCRIPTS[Path(entry["files"]["ttf"]).stem]
-        rows_by_script.setdefault(script, set()).update(r["codepoint"] for r in entry["codepoints"])
+        rows_by_script.setdefault(script, set()).update(r["codepoint"] for r in charts.chart_rows(entry))
     for script, rows in rows_by_script.items():
         for cp in codepoint_order.names(script):
             if cp not in rows:

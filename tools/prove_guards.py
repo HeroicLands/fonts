@@ -510,6 +510,13 @@ def prove_codes() -> int:
     def other(m):
         family(m, "Pirzath Carved")["codepoints"][0]["code"] = "OTHER"
 
+    def wrong_sound(m):
+        rows = family(m, "Pirzath Carved")["codepoints"]
+        next(row for row in rows if guard.shared_invisibles.is_sound_row(row))["code"] = "OTHER"
+
+    def sound_on_logographic(m):
+        family(m, "Khelathi Zethu Glyphs")["codepoints"].append(guard.shared_invisibles.sound_rows()[0])
+
     def badly_written(m):
         family(m, "Qalezu Hand")["codepoints"][0]["code"] = "LA-GUN"
 
@@ -536,6 +543,8 @@ def prove_codes() -> int:
     cases = [
         ("with one character's code removed", on_manifest(lose)),
         ("with a code that is not the code table's", on_manifest(other)),
+        ("with a shared sound code differing from the registry", on_manifest(wrong_sound)),
+        ("with a shared sound code on a logographic face", on_manifest(sound_on_logographic)),
         ("with a code outside [A-Za-z0-9_]", on_manifest(badly_written)),
         ("with two characters of a face on one code", on_manifest(shared)),
         ("with two code points of a table on one code", on_tables(shared_table)),
