@@ -286,6 +286,21 @@ jobs:
                       if [ -f "$dir/simplify-probe.json" ]; then
                           cat "$dir/simplify-probe.json"
                       fi
+                      if [ -s "$input" ]; then
+                          repeat_dir="$dir/repeated-simplification"
+                          if env -u PYTHONHOME -u PYTHONPATH LD_LIBRARY_PATH="$runtime_lib" "$python" tools/veldikko/python315_diagnostic.py probe-simplify "$repeat_dir" --input "$input" --repetitions 512 > "$dir/repeated-simplification.log" 2>&1; then
+                              printf 'Exit status: 0\n' >> "$dir/repeated-simplification.log"
+                          else
+                              code=$?
+                              printf 'Exit status: %s\n' "$code" >> "$dir/repeated-simplification.log"
+                              result=1
+                          fi
+                          printf '\n--- %s repeated simplification ---\n' "$version"
+                          cat "$dir/repeated-simplification.log"
+                          if [ -f "$repeat_dir/simplify-probe.json" ]; then
+                              cat "$repeat_dir/simplify-probe.json"
+                          fi
+                      fi
                       if env -u PYTHONHOME -u PYTHONPATH LD_LIBRARY_PATH="$runtime_lib" "$python" tools/veldikko/python315_diagnostic.py probe-drawing-boundary "$dir" > "$dir/drawing-boundary-probe.log" 2>&1; then
                           printf 'Exit status: 0\n' >> "$dir/drawing-boundary-probe.log"
                       else

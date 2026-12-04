@@ -405,7 +405,7 @@ def probe_drawing_boundary(out, target_outline=308):
     print(json.dumps(evidence, indent=2))
 
 
-def probe_simplify(out, input_file):
+def probe_simplify(out, input_file, repetitions=1):
     """Check finder availability around one captured path in a fresh process."""
     out.mkdir(parents=True, exist_ok=True)
     raw = input_file.read_bytes()
@@ -427,16 +427,19 @@ def probe_simplify(out, input_file):
     evidence = {"input_sha256": hashlib.sha256(raw).hexdigest(), "hull_count": len(hulls)}
     try:
         evidence["before_path"] = finder_state()
-        path = strokes._polys(hulls)
         evidence["before_simplify"] = finder_state()
-        try:
-            path.simplify(fix_winding=True)
-        except Exception as error:
-            evidence["simplify_result"] = {"status": "exception", "type": type(error).__name__, "message": str(error)}
-            evidence["after_simplify"] = finder_state()
-            raise
-        else:
-            evidence["simplify_result"] = {"status": "returned"}
+        for iteration in range(1, repetitions + 1):
+            path = strokes._polys(hulls)
+            try:
+                path.simplify(fix_winding=True)
+            except Exception as error:
+                evidence["simplify_result"] = {"status": "exception", "iteration": iteration, "type": type(error).__name__, "message": str(error)}
+                evidence["after_simplify"] = finder_state()
+                raise
+            if any(item["origin"] is None for item in finder_state()):
+                evidence["first_missing_iteration"] = iteration
+                break
+        evidence["simplify_result"] = {"status": "returned", "iterations": iteration}
         evidence["after_simplify"] = finder_state()
     finally:
         (out / "simplify-probe.json").write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
@@ -510,6 +513,7 @@ def main():
     parser.add_argument("operation", choices=("render", "trace-render", "trace-boundaries", "compare", "probe-import", "probe-snapshot", "probe-drawing", "probe-simplify", "probe-drawing-boundary"), help="render sheets, probe the renderer, or compare recorded sheets")
     parser.add_argument("output", type=Path, help="evidence directory for the selected operation")
     parser.add_argument("--input", type=Path, help="captured hulls for the simplify probe")
+    parser.add_argument("--repetitions", type=int, default=1, help="number of fresh path simplifications to probe (1–512)")
     args = parser.parse_args()
     if args.operation == "render":
         render(args.output)
@@ -522,7 +526,9 @@ def main():
     elif args.operation == "probe-simplify":
         if args.input is None:
             parser.error("probe-simplify requires --input")
-        probe_simplify(args.output, args.input)
+        if not 1 <= args.repetitions <= 512:
+            parser.error("--repetitions must be between 1 and 512")
+        probe_simplify(args.output, args.input, args.repetitions)
     elif args.operation.startswith("probe-"):
         probe_stage(args.operation.removeprefix("probe-"), args.output)
     else:
