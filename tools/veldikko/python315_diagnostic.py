@@ -366,7 +366,7 @@ def trace_boundaries(out, target_outline=308):
             print(f"Could not record boundary trace: {error}", file=sys.stderr)
 
 
-def probe_drawing_boundary(out, target_outline=308):
+def probe_drawing_boundary(out, target_outline=308, details=False):
     """Run the drawing sequence through the selected outline in a fresh process."""
     out.mkdir(parents=True, exist_ok=True)
     original = strokes.outline
@@ -380,13 +380,45 @@ def probe_drawing_boundary(out, target_outline=308):
                         .find_spec("PIL.PngImagePlugin"), "origin", None)
                 for path in sys.modules["PIL"].__path__]
 
+    def finder_details():
+        """Record the inputs and cache of a fresh finder without loading a plugin."""
+        entries = []
+        for path in sys.modules["PIL"].__path__:
+            finder = importlib.machinery.FileFinder(path, *_get_supported_file_loaders())
+            spec = finder.find_spec("PIL.PngImagePlugin")
+            candidate = os.path.join(path, "PngImagePlugin.py")
+            listing = os.listdir(path)
+            try:
+                stat = os.stat(candidate)
+                candidate_stat = {"mode": stat.st_mode, "size": stat.st_size, "inode": stat.st_ino}
+            except OSError as error:
+                candidate_stat = {"error": f"{type(error).__name__}: {error}"}
+            entries.append({
+                "path": path,
+                "origin": getattr(spec, "origin", None),
+                "candidate_is_file": os.path.isfile(candidate),
+                "candidate_stat": candidate_stat,
+                "candidate_in_listing": "PngImagePlugin.py" in listing,
+                "listing_count": len(listing),
+                "png_entries": sorted(name for name in listing if "png" in name.lower()),
+                "finder_path_cache_contains_candidate": "PngImagePlugin.py" in getattr(finder, "_path_cache", ()),
+                "finder_loaders": [(suffix, getattr(loader, "__name__", repr(loader)))
+                                   for suffix, loader in getattr(finder, "_loaders", ())],
+                "source_suffixes": list(importlib.machinery.SOURCE_SUFFIXES),
+            })
+        return entries
+
     def bounded_outline(*args, **kwargs):
         evidence["outlines"] += 1
         if evidence["outlines"] == target_outline:
             evidence["before_outline"] = finder_state()
+            if details:
+                evidence["before_details"] = finder_details()
         result = original(*args, **kwargs)
         if evidence["outlines"] == target_outline:
             evidence["after_outline"] = finder_state()
+            if details:
+                evidence["after_details"] = finder_details()
             raise BoundaryReached
         return result
 
@@ -401,7 +433,8 @@ def probe_drawing_boundary(out, target_outline=308):
             raise RuntimeError("drawing finished before the target outline")
     finally:
         strokes.outline = original
-        (out / "drawing-boundary-probe.json").write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
+        filename = "finder-details-probe.json" if details else "drawing-boundary-probe.json"
+        (out / filename).write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(evidence, indent=2))
 
 
@@ -516,7 +549,7 @@ def compare(root):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("operation", choices=("render", "trace-render", "trace-boundaries", "compare", "probe-import", "probe-snapshot", "probe-drawing", "probe-simplify", "probe-drawing-boundary"), help="render sheets, probe the renderer, or compare recorded sheets")
+    parser.add_argument("operation", choices=("render", "trace-render", "trace-boundaries", "compare", "probe-import", "probe-snapshot", "probe-drawing", "probe-simplify", "probe-drawing-boundary", "probe-finder-details"), help="render sheets, probe the renderer, or compare recorded sheets")
     parser.add_argument("output", type=Path, help="evidence directory for the selected operation")
     parser.add_argument("--input", type=Path, help="captured hulls for the simplify probe")
     parser.add_argument("--repetitions", type=int, default=1, help="number of fresh path simplifications to probe (1–512)")
@@ -529,6 +562,8 @@ def main():
         trace_boundaries(args.output)
     elif args.operation == "probe-drawing-boundary":
         probe_drawing_boundary(args.output)
+    elif args.operation == "probe-finder-details":
+        probe_drawing_boundary(args.output, details=True)
     elif args.operation == "probe-simplify":
         if args.input is None:
             parser.error("probe-simplify requires --input")

@@ -314,6 +314,18 @@ jobs:
                       if [ -f "$dir/drawing-boundary-probe.json" ]; then
                           cat "$dir/drawing-boundary-probe.json"
                       fi
+                      if env -u PYTHONHOME -u PYTHONPATH LD_LIBRARY_PATH="$runtime_lib" "$python" tools/veldikko/python315_diagnostic.py probe-finder-details "$dir" > "$dir/finder-details-probe.log" 2>&1; then
+                          printf 'Exit status: 0\n' >> "$dir/finder-details-probe.log"
+                      else
+                          code=$?
+                          printf 'Exit status: %s\n' "$code" >> "$dir/finder-details-probe.log"
+                          result=1
+                      fi
+                      printf '\n--- %s finder details probe ---\n' "$version"
+                      cat "$dir/finder-details-probe.log"
+                      if [ -f "$dir/finder-details-probe.json" ]; then
+                          cat "$dir/finder-details-probe.json"
+                      fi
                   done
                   exit "$result"
             - name: Show Pillow registry evidence
