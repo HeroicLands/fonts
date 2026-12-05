@@ -1,0 +1,367 @@
+name: Python 3.15 specimen diagnostic
+
+# This manual diagnostic uses isolated virtual environments. Ordinary font builds
+# use Python 3.13 and continue to reject Python 3.15.
+on:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+jobs:
+    specimen:
+        name: Compare Veldikko sheets across Python versions
+        runs-on: lint
+        timeout-minutes: 55
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+              with:
+                  persist-credentials: false
+            - name: Create the evidence directory
+              run: mkdir -p "$RUNNER_TEMP/veldikko-python315"/{python313,python3150,python3152}
+            - run: npm ci
+            - name: Prepare the Python 3.13 control
+              run: |
+                  dir="$RUNNER_TEMP/veldikko-python315/python313"
+                  python3.13 -VV > "$dir/python-version.txt"
+                  python3.13 -m venv "$dir/venv"
+                  python="$dir/venv/bin/python"
+                  trap '"$python" -m pip freeze > "$dir/python-packages.txt"' EXIT
+                  if "$python" -m pip install --only-binary=:all: -r tools/veldikko/diagnostic-requirements.txt > "$dir/pip-install.log" 2>&1; then
+                      cat "$dir/pip-install.log"
+                  else
+                      code=$?
+                      cat "$dir/pip-install.log"
+                      exit "$code"
+                  fi
+                  "$python" -m pip check
+                  "$python" tools/veldikko/test_python315_diagnostic.py
+            - name: Render the Python 3.13 control
+              if: ${{ !cancelled() }}
+              run: |
+                  dir="$RUNNER_TEMP/veldikko-python315/python313"
+                  python="$dir/venv/bin/python"
+                  "$python" -VV > "$dir/python-version.txt"
+                  "$python" -m pip freeze > "$dir/python-packages.txt"
+                  for stage in import snapshot drawing; do
+                      if "$python" tools/veldikko/python315_diagnostic.py "probe-$stage" "$dir" > "$dir/stage-$stage.log" 2>&1; then
+                          printf 'Exit status: 0\n' >> "$dir/stage-$stage.log"
+                      else
+                          probe_code=$?
+                          printf 'Exit status: %s\n' "$probe_code" >> "$dir/stage-$stage.log"
+                      fi
+                      cat "$dir/stage-$stage.log"
+                  done
+                  probe() {
+                      if "$python" -c 'import json, sys; from PIL import Image; before = {"extension": dict(Image.EXTENSION), "save": sorted(Image.SAVE)}; initialized = Image.init(); print(json.dumps({"before_init": before, "init_result": initialized, "registered_extensions": Image.registered_extensions(), "save": sorted(Image.SAVE), "loaded_pil_modules": sorted(name for name in sys.modules if name == "PIL" or name.startswith("PIL.")), "sys_path": sys.path}, indent=2)); from PIL import PngImagePlugin; print("PNG plugin import succeeded")' > "$dir/png-import-$1.log" 2>&1; then
+                          printf 'Exit status: 0\n' >> "$dir/png-import-$1.log"
+                      else
+                          probe_code=$?
+                          printf 'Exit status: %s\n' "$probe_code" >> "$dir/png-import-$1.log"
+                      fi
+                  }
+                  if "$python" tools/veldikko/python315_diagnostic.py trace-boundaries "$dir/boundaries" > "$dir/boundary-trace.log" 2>&1; then
+                      echo "Boundary renderer succeeded"
+                  else
+                      echo "Boundary renderer failed; see boundary-trace.log"
+                  fi
+                  cat "$dir/boundary-trace.log"
+                  if [ -f "$dir/boundaries/boundary-trace.json" ]; then
+                      cat "$dir/boundaries/boundary-trace.json"
+                      cp "$dir/boundaries/boundary-trace.json" "$dir/boundary-trace.json"
+                  fi
+                  probe before
+                  if "$python" tools/veldikko/python315_diagnostic.py render "$dir" > "$dir/render.log" 2>&1; then
+                      code=0
+                  else
+                      code=$?
+                  fi
+                  probe after
+                  cat "$dir/render.log"
+                  exit "$code"
+            - name: Verify the Python 3.15.0 release archive
+              id: archive3150
+              if: ${{ !cancelled() }}
+              run: |
+                  dir="$RUNNER_TEMP/veldikko-python315/python3150"
+                  archive="$RUNNER_TEMP/python-3.15.0.tar.gz"
+                  curl --fail --silent --show-error --location --max-time 300 -o "$archive" 'https://github.com/actions/python-versions/releases/download/3.15.0-38076878863/python-3.15.0-linux-24.04-x64.tar.gz'
+                  printf '%s  %s\n' '29cfca35b6fea4cd098c57fadf982d4c6a784b924fa102c6e16c6f94e27769c9' "$archive" | sha256sum -c -
+                  sha256sum "$archive" > "$dir/release-archive-sha256.txt"
+                  printf '%s\n' 'The verified release archive is checked independently of setup-python; it does not attest the cached installation.' > "$dir/archive-provenance.txt"
+            - name: Set up Python 3.15.0
+              id: python3150
+              if: ${{ !cancelled() && steps.archive3150.outcome == 'success' }}
+              uses: https://github.com/actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548 # v6.1.0
+              with:
+                  python-version: "3.15.0"
+                  architecture: x64
+                  check-latest: false
+            - name: Prepare and render Python 3.15.0
+              if: ${{ !cancelled() && steps.python3150.outcome == 'success' }}
+              env:
+                  PYTHON: ${{ steps.python3150.outputs.python-path }}
+              run: |
+                  dir="$RUNNER_TEMP/veldikko-python315/python3150"
+                  "$PYTHON" -VV > "$dir/python-version.txt"
+                  readlink -f "$PYTHON" > "$dir/runtime-path.txt"
+                  sha256sum "$PYTHON" > "$dir/runtime-sha256.txt"
+                  "$PYTHON" -m venv "$dir/venv"
+                  python="$dir/venv/bin/python"
+                  trap '"$python" -m pip freeze > "$dir/python-packages.txt"' EXIT
+                  if "$python" -m pip install --only-binary=:all: -r tools/veldikko/diagnostic-requirements.txt > "$dir/pip-install.log" 2>&1; then
+                      cat "$dir/pip-install.log"
+                  else
+                      code=$?
+                      cat "$dir/pip-install.log"
+                      exit "$code"
+                  fi
+                  "$python" -m pip check
+                  "$python" -m pip freeze > "$dir/python-packages.txt"
+                  for stage in import snapshot drawing; do
+                      if "$python" tools/veldikko/python315_diagnostic.py "probe-$stage" "$dir" > "$dir/stage-$stage.log" 2>&1; then
+                          printf 'Exit status: 0\n' >> "$dir/stage-$stage.log"
+                      else
+                          probe_code=$?
+                          printf 'Exit status: %s\n' "$probe_code" >> "$dir/stage-$stage.log"
+                      fi
+                      cat "$dir/stage-$stage.log"
+                  done
+                  probe() {
+                      if "$python" -c 'import json, sys; from PIL import Image; before = {"extension": dict(Image.EXTENSION), "save": sorted(Image.SAVE)}; initialized = Image.init(); print(json.dumps({"before_init": before, "init_result": initialized, "registered_extensions": Image.registered_extensions(), "save": sorted(Image.SAVE), "loaded_pil_modules": sorted(name for name in sys.modules if name == "PIL" or name.startswith("PIL.")), "sys_path": sys.path}, indent=2)); from PIL import PngImagePlugin; print("PNG plugin import succeeded")' > "$dir/png-import-$1.log" 2>&1; then
+                          printf 'Exit status: 0\n' >> "$dir/png-import-$1.log"
+                      else
+                          probe_code=$?
+                          printf 'Exit status: %s\n' "$probe_code" >> "$dir/png-import-$1.log"
+                      fi
+                  }
+                  if "$python" tools/veldikko/python315_diagnostic.py trace-boundaries "$dir/boundaries" > "$dir/boundary-trace.log" 2>&1; then
+                      echo "Boundary renderer succeeded"
+                  else
+                      echo "Boundary renderer failed; see boundary-trace.log"
+                  fi
+                  cat "$dir/boundary-trace.log"
+                  if [ -f "$dir/boundaries/boundary-trace.json" ]; then
+                      cat "$dir/boundaries/boundary-trace.json"
+                      cp "$dir/boundaries/boundary-trace.json" "$dir/boundary-trace.json"
+                  fi
+                  probe before
+                  if "$python" tools/veldikko/python315_diagnostic.py render "$dir" > "$dir/render.log" 2>&1; then
+                      code=0
+                  else
+                      code=$?
+                  fi
+                  probe after
+                  cat "$dir/render.log"
+                  exit "$code"
+            - name: Verify the Python 3.15.2 release archive
+              id: archive3152
+              if: ${{ !cancelled() }}
+              run: |
+                  dir="$RUNNER_TEMP/veldikko-python315/python3152"
+                  archive="$RUNNER_TEMP/python-3.15.2.tar.gz"
+                  curl --fail --silent --show-error --location --max-time 300 -o "$archive" 'https://github.com/actions/python-versions/releases/download/3.15.2-40340363276/python-3.15.2-linux-24.04-x64.tar.gz'
+                  printf '%s  %s\n' 'a945ca657bf4efeac7483c0c82381448d3b651a8d0e49be421c71fd53085cd01' "$archive" | sha256sum -c -
+                  sha256sum "$archive" > "$dir/release-archive-sha256.txt"
+                  printf '%s\n' 'The verified release archive is checked independently of setup-python; it does not attest the cached installation.' > "$dir/archive-provenance.txt"
+            - name: Set up Python 3.15.2
+              id: python3152
+              if: ${{ !cancelled() && steps.archive3152.outcome == 'success' }}
+              uses: https://github.com/actions/setup-python@83679a892e2d95755f2dac6acb0bfd1e9ac5d548 # v6.1.0
+              with:
+                  python-version: "3.15.2"
+                  architecture: x64
+                  check-latest: false
+            - name: Prepare and render Python 3.15.2
+              if: ${{ !cancelled() && steps.python3152.outcome == 'success' }}
+              env:
+                  PYTHON: ${{ steps.python3152.outputs.python-path }}
+              run: |
+                  dir="$RUNNER_TEMP/veldikko-python315/python3152"
+                  "$PYTHON" -VV > "$dir/python-version.txt"
+                  readlink -f "$PYTHON" > "$dir/runtime-path.txt"
+                  sha256sum "$PYTHON" > "$dir/runtime-sha256.txt"
+                  "$PYTHON" -m venv "$dir/venv"
+                  python="$dir/venv/bin/python"
+                  trap '"$python" -m pip freeze > "$dir/python-packages.txt"' EXIT
+                  if "$python" -m pip install --only-binary=:all: -r tools/veldikko/diagnostic-requirements.txt > "$dir/pip-install.log" 2>&1; then
+                      cat "$dir/pip-install.log"
+                  else
+                      code=$?
+                      cat "$dir/pip-install.log"
+                      exit "$code"
+                  fi
+                  "$python" -m pip check
+                  "$python" -m pip freeze > "$dir/python-packages.txt"
+                  for stage in import snapshot drawing; do
+                      if "$python" tools/veldikko/python315_diagnostic.py "probe-$stage" "$dir" > "$dir/stage-$stage.log" 2>&1; then
+                          printf 'Exit status: 0\n' >> "$dir/stage-$stage.log"
+                      else
+                          probe_code=$?
+                          printf 'Exit status: %s\n' "$probe_code" >> "$dir/stage-$stage.log"
+                      fi
+                      cat "$dir/stage-$stage.log"
+                  done
+                  probe() {
+                      if "$python" -c 'import json, sys; from PIL import Image; before = {"extension": dict(Image.EXTENSION), "save": sorted(Image.SAVE)}; initialized = Image.init(); print(json.dumps({"before_init": before, "init_result": initialized, "registered_extensions": Image.registered_extensions(), "save": sorted(Image.SAVE), "loaded_pil_modules": sorted(name for name in sys.modules if name == "PIL" or name.startswith("PIL.")), "sys_path": sys.path}, indent=2)); from PIL import PngImagePlugin; print("PNG plugin import succeeded")' > "$dir/png-import-$1.log" 2>&1; then
+                          printf 'Exit status: 0\n' >> "$dir/png-import-$1.log"
+                      else
+                          probe_code=$?
+                          printf 'Exit status: %s\n' "$probe_code" >> "$dir/png-import-$1.log"
+                      fi
+                  }
+                  if "$python" tools/veldikko/python315_diagnostic.py trace-boundaries "$dir/boundaries" > "$dir/boundary-trace.log" 2>&1; then
+                      echo "Boundary renderer succeeded"
+                  else
+                      echo "Boundary renderer failed; see boundary-trace.log"
+                  fi
+                  cat "$dir/boundary-trace.log"
+                  if [ -f "$dir/boundaries/boundary-trace.json" ]; then
+                      cat "$dir/boundaries/boundary-trace.json"
+                      cp "$dir/boundaries/boundary-trace.json" "$dir/boundary-trace.json"
+                  fi
+                  probe before
+                  if "$python" tools/veldikko/python315_diagnostic.py render "$dir" > "$dir/render.log" 2>&1; then
+                      code=0
+                  else
+                      code=$?
+                  fi
+                  probe after
+                  cat "$dir/render.log"
+                  exit "$code"
+            - name: Probe captured simplification in fresh processes
+              if: ${{ !cancelled() }}
+              run: |
+                  root="$RUNNER_TEMP/veldikko-python315"
+                  input="$root/python313/boundaries/target-hulls.json"
+                  if [ -s "$input" ]; then
+                      cp "$input" "$root/python313/target-hulls.json"
+                  fi
+                  result=0
+                  for version in python313 python3150 python3152; do
+                      dir="$root/$version"
+                      python="$dir/venv/bin/python"
+                      if [ "$version" = python313 ]; then
+                          runtime_lib=
+                      else
+                          if ! runtime=$(cat "$dir/runtime-path.txt") || [ -z "$runtime" ]; then
+                              printf 'Cannot read the runtime path for %s\n' "$version" | tee "$dir/simplify-probe.log" >&2
+                              result=1
+                              continue
+                          fi
+                          runtime_lib="$(dirname "$(dirname "$runtime")")/lib"
+                      fi
+                      if [ ! -s "$input" ]; then
+                          printf 'The control did not capture the target hulls\nExit status: 1\n' > "$dir/simplify-probe.log"
+                          result=1
+                      elif env -u PYTHONHOME -u PYTHONPATH LD_LIBRARY_PATH="$runtime_lib" "$python" tools/veldikko/python315_diagnostic.py probe-simplify "$dir" --input "$input" > "$dir/simplify-probe.log" 2>&1; then
+                          printf 'Exit status: 0\n' >> "$dir/simplify-probe.log"
+                      else
+                          code=$?
+                          printf 'Exit status: %s\n' "$code" >> "$dir/simplify-probe.log"
+                          result=1
+                      fi
+                      printf '\n--- %s simplify probe ---\n' "$version"
+                      cat "$dir/simplify-probe.log"
+                      if [ -f "$dir/simplify-probe.json" ]; then
+                          cat "$dir/simplify-probe.json"
+                      fi
+                      if [ -s "$input" ]; then
+                          repeat_dir="$dir/repeated-simplification"
+                          if env -u PYTHONHOME -u PYTHONPATH LD_LIBRARY_PATH="$runtime_lib" "$python" tools/veldikko/python315_diagnostic.py probe-simplify "$repeat_dir" --input "$input" --repetitions 128 > "$dir/repeated-simplification.log" 2>&1; then
+                              printf 'Exit status: 0\n' >> "$dir/repeated-simplification.log"
+                          else
+                              code=$?
+                              printf 'Exit status: %s\n' "$code" >> "$dir/repeated-simplification.log"
+                              result=1
+                          fi
+                          printf '\n--- %s repeated simplification ---\n' "$version"
+                          cat "$dir/repeated-simplification.log"
+                          if [ -f "$repeat_dir/simplify-probe.json" ]; then
+                              cat "$repeat_dir/simplify-probe.json"
+                              cp "$repeat_dir/simplify-probe.json" "$dir/repeated-simplification.json"
+                          fi
+                          for limit in 32 128 512 1024 3026; do
+                              reduced_dir="$dir/reduced-$limit"
+                              if env -u PYTHONHOME -u PYTHONPATH LD_LIBRARY_PATH="$runtime_lib" "$python" tools/veldikko/python315_diagnostic.py probe-simplify "$reduced_dir" --input "$input" --hull-limit "$limit" --repetitions 128 > "$dir/reduced-$limit.log" 2>&1; then
+                                  printf 'Exit status: 0\n' >> "$dir/reduced-$limit.log"
+                              else
+                                  code=$?
+                                  printf 'Exit status: %s\n' "$code" >> "$dir/reduced-$limit.log"
+                                  result=1
+                              fi
+                              printf '\n--- %s first %s hulls ---\n' "$version" "$limit"
+                              cat "$dir/reduced-$limit.log"
+                              if [ -f "$reduced_dir/simplify-probe.json" ]; then
+                                  cp "$reduced_dir/simplify-probe.json" "$dir/reduced-$limit.json"
+                              fi
+                          done
+                      fi
+                      if env -u PYTHONHOME -u PYTHONPATH LD_LIBRARY_PATH="$runtime_lib" "$python" tools/veldikko/python315_diagnostic.py probe-finder-details "$dir" > "$dir/finder-details-probe.log" 2>&1; then
+                          printf 'Exit status: 0\n' >> "$dir/finder-details-probe.log"
+                      else
+                          code=$?
+                          printf 'Exit status: %s\n' "$code" >> "$dir/finder-details-probe.log"
+                          result=1
+                      fi
+                      printf '\n--- %s finder details probe ---\n' "$version"
+                      cat "$dir/finder-details-probe.log"
+                      if [ -f "$dir/finder-details-probe.json" ]; then
+                          cat "$dir/finder-details-probe.json"
+                      fi
+                  done
+                  exit "$result"
+            - name: Show Pillow registry evidence
+              if: ${{ !cancelled() }}
+              run: |
+                  root="$RUNNER_TEMP/veldikko-python315"
+                  for version in python313 python3150 python3152; do
+                      for name in png-import-before.log png-import-after.log render-before-state.json render-after-state.json render-failure-state.json; do
+                          file="$root/$version/$name"
+                          if [ -f "$file" ]; then
+                              printf '\n--- %s/%s ---\n' "$version" "$name"
+                              cat "$file"
+                          fi
+                      done
+                  done
+            - name: Compare Python dependency versions
+              if: ${{ !cancelled() }}
+              run: |
+                  dir="$RUNNER_TEMP/veldikko-python315"
+                  result=0
+                  for version in python3150 python3152; do
+                      if diff -u "$dir/python313/python-packages.txt" "$dir/$version/python-packages.txt" > "$dir/$version/dependency-diff.txt"; then
+                          echo "$version dependencies match the control"
+                      else
+                          code=$?
+                          cat "$dir/$version/dependency-diff.txt"
+                          result="$code"
+                      fi
+                  done
+                  exit "$result"
+            - name: Compare all rendered sheets
+              if: ${{ !cancelled() }}
+              run: |
+                  dir="$RUNNER_TEMP/veldikko-python315"
+                  "$dir/python313/venv/bin/python" tools/veldikko/python315_diagnostic.py compare "$dir"
+            - name: Retain diagnostic evidence
+              if: ${{ !cancelled() }}
+              uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+              with:
+                  name: veldikko-python315
+                  path: |
+                      ${{ runner.temp }}/veldikko-python315/python313/*.png
+                      ${{ runner.temp }}/veldikko-python315/python313/*.json
+                      ${{ runner.temp }}/veldikko-python315/python313/*.txt
+                      ${{ runner.temp }}/veldikko-python315/python313/*.log
+                      ${{ runner.temp }}/veldikko-python315/python3150/*.png
+                      ${{ runner.temp }}/veldikko-python315/python3150/*.json
+                      ${{ runner.temp }}/veldikko-python315/python3150/*.txt
+                      ${{ runner.temp }}/veldikko-python315/python3150/*.log
+                      ${{ runner.temp }}/veldikko-python315/python3152/*.png
+                      ${{ runner.temp }}/veldikko-python315/python3152/*.json
+                      ${{ runner.temp }}/veldikko-python315/python3152/*.txt
+                      ${{ runner.temp }}/veldikko-python315/python3152/*.log
+                      ${{ runner.temp }}/veldikko-python315/diff-*.png
+                  if-no-files-found: warn
+                  retention-days: 30
