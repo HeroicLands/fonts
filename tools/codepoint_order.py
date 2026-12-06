@@ -338,7 +338,7 @@ CEREMONIAL = _ceremonial()
 
 MERAZAN = (0xF0500, 0xF05FF, [(r["kind"], int(r["codepoint"][2:], 16), [r["glyph"]]) for r in json.loads((ROOT / "tools/merazan/encoding.json").read_text())["glyphs"]])
 
-# Font file stem -> block.
+# Font file stem or PostScript name -> block.
 LTR = {
     "Merazan-Regular": MERAZAN,
     "SemaronKuriale-Regular": SEMARON,

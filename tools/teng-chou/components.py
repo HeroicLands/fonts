@@ -29,7 +29,7 @@ one brush.
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import pathops
 
@@ -211,11 +211,12 @@ def render_parts(parts, style: S.Style = S.REGULAR) -> pathops.Path:
     return S.outline(tracks, style)
 
 
-def weight_for(strokes: int) -> S.Style:
-    """The brush for a character of ``strokes`` strokes: a dense character is written
-    with a slightly finer brush, as a font's are, so it does not clot."""
-    w = S.REGULAR.weight * max(0.74, min(1.0, 1.08 - 0.022 * strokes))
-    return S.Style(weight=w)
+def weight_for(strokes: int, base: S.Style = S.REGULAR) -> S.Style:
+    """The tool for a character of ``strokes`` strokes: ``base`` with a dense character
+    written slightly finer, as a font's are, so it does not clot. Every other field of
+    ``base`` is kept."""
+    w = base.weight * max(0.74, min(1.0, 1.08 - 0.022 * strokes))
+    return replace(base, weight=w)
 
 
 def stroke_count(cid: str, position: str = "S") -> int:

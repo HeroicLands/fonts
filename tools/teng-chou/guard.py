@@ -20,15 +20,17 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
 import codepoint_order  # noqa: E402
+import face  # noqa: E402
 import texts  # noqa: E402
 
 ROOT = HERE.parent.parent
-FONT = ROOT / "fonts" / "TengChou-Regular.ttf"
+POSTSCRIPT = "TengChou-Regular"
+FONT = ROOT / "fonts" / f"{POSTSCRIPT}.ttf"
 
 
-def table() -> dict[str, str]:
-    """Glyph name -> its character."""
-    return {r["glyph"]: chr(int(r["codepoint"][2:], 16)) for r in codepoint_order.ltr_table("TengChou-Regular")}
+def table(postscript: str = POSTSCRIPT) -> dict[str, str]:
+    """Glyph name -> its character, for the code point table of the face named ``postscript``."""
+    return {r["glyph"]: chr(int(r["codepoint"][2:], 16)) for r in codepoint_order.ltr_table(postscript)}
 
 
 def shape(font: hb.Font, text: str, direction: str) -> list[int]:
@@ -42,12 +44,15 @@ def shape(font: hb.Font, text: str, direction: str) -> list[int]:
 
 
 def run(path: Path) -> list[str]:
+    try:
+        chars = table(face.name(path))
+    except face.NotTengChou as e:
+        return [str(e)]
     data = path.read_bytes()
     font = hb.Font(hb.Face(data))
     from fontTools.ttLib import TTFont
 
     order = TTFont(str(path)).getGlyphOrder()
-    chars = table()
     failures = []
     lines = [(" ".join(line), line) for line in texts.TANTSOU + texts.JURTHATI]
     for label, parts in lines:

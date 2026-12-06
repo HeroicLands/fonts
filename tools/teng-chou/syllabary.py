@@ -29,7 +29,7 @@ points.
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import pathops
 
@@ -280,9 +280,10 @@ def tracks_of(syllable: str):
     return tracks
 
 
-def style() -> S.Style:
-    return S.Style(weight=S.REGULAR.weight * WEIGHT)
+def style(base: S.Style = S.REGULAR) -> S.Style:
+    """The tool of a sign: ``base`` at the syllabary's fraction of its weight."""
+    return replace(base, weight=base.weight * WEIGHT)
 
 
-def render(syllable: str) -> pathops.Path:
-    return Y.outline(tracks_of(syllable), style())
+def render(syllable: str, base: S.Style = S.REGULAR) -> pathops.Path:
+    return Y.outline(tracks_of(syllable), style(base))

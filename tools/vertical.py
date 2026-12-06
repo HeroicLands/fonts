@@ -235,9 +235,13 @@ def target_units(face: str, upem: int) -> float:
     return (X_HEIGHT if FACES[face]["target"] == "x" else CAP_HEIGHT) * upem
 
 
-def check(path: Path) -> list[str]:
-    """Return the problems of the built font at path, each ``path: error: message``."""
-    face = stem(path)
+def check(path: Path, face: str | None = None) -> list[str]:
+    """Return the problems of the built font at path, each ``path: error: message``.
+
+    ``face`` is the key of ``FACES`` the font is checked against; it defaults to the
+    stem of the file name.
+    """
+    face = face or stem(path)
     font = TTFont(str(path))
     upem = font["head"].unitsPerEm
     hhea, os2 = font["hhea"], font["OS/2"]
@@ -301,7 +305,7 @@ def check(path: Path) -> list[str]:
             err(f"{name} reaches y {high:g}, above the ascent {ASCENT}")
         if low < DESCENT:
             err(f"{name} reaches y {low:g}, below the descent {DESCENT}")
-    problems += column_problems(path, font)
+    problems += column_problems(path, font, face)
     return problems
 
 
@@ -309,9 +313,9 @@ def check(path: Path) -> list[str]:
 COLUMNS = {"TengChou": ("tc.", "js.")}
 
 
-def column_problems(path: Path, font: TTFont) -> list[str]:
+def column_problems(path: Path, font: TTFont, face: str | None = None) -> list[str]:
     """What is wrong with the vertical metrics of a face written in columns."""
-    face = stem(path)
+    face = face or stem(path)
     if face not in COLUMNS:
         return []
     if "vhea" not in font or "vmtx" not in font:

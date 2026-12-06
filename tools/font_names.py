@@ -88,11 +88,17 @@ def records(font: TTFont, platform: tuple) -> dict[int, str]:
     }
 
 
-def check(path: Path) -> list[str]:
+def check(path: Path, name: str | None = None) -> list[str]:
+    """Return the problems of the built font at path, each ``path: error: message``.
+
+    ``name`` is the file name its family is recorded under in ``FAMILIES``; it defaults
+    to the name of the file at ``path``.
+    """
     path = Path(path)
-    family = FAMILIES.get(path.name)
+    name = name or path.name
+    family = FAMILIES.get(name)
     if family is None:
-        return [f"{path}: error: no family name is recorded for {path.name}; add it to FAMILIES in tools/font_names.py"]
+        return [f"{path}: error: no family name is recorded for {name}; add it to FAMILIES in tools/font_names.py"]
     font = TTFont(str(path))
     out = []
 

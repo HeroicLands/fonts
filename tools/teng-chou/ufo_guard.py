@@ -33,7 +33,8 @@ sys.path.insert(0, str(HERE))
 import build_ufo  # noqa: E402
 
 ROOT = build_ufo.ROOT
-UFO = ROOT / "sources" / "TengChou.ufo"
+FACE = build_ufo.BRUSH
+UFO = ROOT / "sources" / FACE.ufo
 NAMES = ROOT / "tools" / "names" / "tengchou.json"
 
 
@@ -94,10 +95,10 @@ def main(argv=None):
     parser().parse_args(argv)
     kept = os.environ.get("TENG_CHOU_UFO_KEEP")
     with tempfile.TemporaryDirectory() as tmp:
-        out = Path(tmp) / "TengChou.ufo"
+        out = Path(tmp) / FACE.ufo
         names = Path(tmp) / "tengchou.json"
-        build_ufo.build(out)
-        build_ufo.write_names(names)
+        build_ufo.build(out, FACE)
+        build_ufo.write_names(names, FACE)
         found = differences(out, names)
         total = len(files(out))
         if found and kept:

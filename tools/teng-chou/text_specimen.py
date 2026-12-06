@@ -24,6 +24,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
+import face  # noqa: E402
 import texts  # noqa: E402
 from render import Renderer, Shaped, label_font  # noqa: E402
 
@@ -126,10 +127,10 @@ def vertical(r: Renderer, out: Path, size=96, body=32):
     return out
 
 
-def tally_sheet(r: Renderer, out: Path):
+def tally_sheet(r: Renderer, out: Path, postscript: str = "TengChou-Regular"):
     """The five stages of the tally large, then counts kept with it: rows of finished
     tallies with one partial at the end, along a line and in columns."""
-    cp = {row["glyph"]: chr(int(row["codepoint"][2:], 16)) for row in texts.codepoint_order.ltr_table("TengChou-Regular")}
+    cp = {row["glyph"]: chr(int(row["codepoint"][2:], 16)) for row in texts.codepoint_order.ltr_table(postscript)}
     stage = [cp[f"tc.tally{n}"] for n in range(1, 6)]
     counts = [23, 17, 9, 31]
     W, H = 2000, 1300
@@ -165,12 +166,17 @@ def main():
     ap.add_argument("--font", default=str(ROOT / "fonts" / "TengChou-Regular.ttf"))
     ap.add_argument("--out", default=str(ROOT / "specimens" / "teng-chou"))
     a = ap.parse_args()
+    try:
+        name = face.name(Path(a.font))
+    except face.NotTengChou as e:
+        print(f"{a.font}: error: {e}")
+        sys.exit(1)
     r = Renderer(Path(a.font))
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     print(horizontal(r, out / "text.png"))
     print(vertical(r, out / "text-vertical.png"))
-    print(tally_sheet(r, out / "tally.png"))
+    print(tally_sheet(r, out / "tally.png", name))
 
 
 if __name__ == "__main__":

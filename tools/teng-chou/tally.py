@@ -73,6 +73,8 @@ def strokes_of(count: int):
     return groups[:count]
 
 
-def render(count: int, style: S.Style | None = None) -> pathops.Path:
+def render(count: int, style: S.Style | None = None, base: S.Style = S.REGULAR) -> pathops.Path:
+    """The outline of the tally at ``count``: in ``style`` when one is given, otherwise in
+    ``base`` thinned for the tally's stroke count."""
     tracks = [t for _, _, g in strokes_of(count) for t in g]
-    return Y.outline(tracks, style or K.weight_for(len(STROKES)))
+    return Y.outline(tracks, style or K.weight_for(len(STROKES), base))

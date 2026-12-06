@@ -86,8 +86,8 @@ class MissingTableTest(unittest.TestCase):
         absent = self.root / "absent.json"
         with patch.object(ufo_guard, "ROOT", self.root), patch.object(ufo_guard, "UFO", self.root / "committed.ufo"), patch.object(
             ufo_guard, "NAMES", absent
-        ), patch.object(ufo_guard.build_ufo, "build", side_effect=lambda out: (Path(out).mkdir(), (Path(out) / "metainfo.plist").write_bytes(b"same"))), patch.object(
-            ufo_guard.build_ufo, "write_names", side_effect=lambda path: Path(path).write_text("{}")
+        ), patch.object(ufo_guard.build_ufo, "build", side_effect=lambda out, face=None: (Path(out).mkdir(), (Path(out) / "metainfo.plist").write_bytes(b"same"))), patch.object(
+            ufo_guard.build_ufo, "write_names", side_effect=lambda path, face=None: Path(path).write_text("{}")
         ):
             code, out, _ = run([])
         self.assertEqual(code, 1)

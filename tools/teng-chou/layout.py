@@ -492,16 +492,18 @@ def outline(tracks, style: S.Style) -> pathops.Path:
     raise pathops.PathOpsError("the character's outline could not be simplified")
 
 
-def render(formula: str, overrides=None, style: S.Style | None = None) -> pathops.Path:
+def render(formula: str, overrides=None, style: S.Style | None = None, base: S.Style = S.REGULAR) -> pathops.Path:
+    """The outline of ``formula``: in ``style`` when one is given, otherwise in ``base``
+    thinned for the character's stroke count."""
     tracks, _, count = tracks_of(formula, overrides)
-    return outline(tracks, style or K.weight_for(count))
+    return outline(tracks, style or K.weight_for(count, base))
 
 
-def render_char(morpheme: str, style: S.Style | None = None) -> pathops.Path:
+def render_char(morpheme: str, style: S.Style | None = None, base: S.Style = S.REGULAR) -> pathops.Path:
     import characters as C
 
     ch = C.BY_MORPHEME[morpheme]
-    return render(ch.formula, ch.overrides, style)
+    return render(ch.formula, ch.overrides, style, base)
 
 
 def describe(formula: str, overrides=None) -> list[str]:

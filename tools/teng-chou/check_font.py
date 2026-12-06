@@ -28,6 +28,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
 import codepoint_order  # noqa: E402
+import face  # noqa: E402
 import font_names  # noqa: E402
 import notdef_box  # noqa: E402
 import vertical  # noqa: E402
@@ -56,11 +57,15 @@ def short_edges(glyf, name) -> int:
 
 def check(path: Path) -> list[str]:
     problems = []
+    try:
+        postscript = face.name(path)
+    except face.NotTengChou as e:
+        return [f"{path}: error: {e}"]
+    rows = codepoint_order.ltr_table(postscript)
     font = TTFont(str(path))
     order = set(font.getGlyphOrder())
     cmap = font.getBestCmap()
     glyf = font["glyf"]
-    rows = codepoint_order.ltr_table("TengChou-Regular")
     for row in rows:
         code, name = int(row["codepoint"][2:], 16), row["glyph"]
         if cmap.get(code) != name:
@@ -78,8 +83,8 @@ def check(path: Path) -> list[str]:
         if cmap.get(cp) != "ignorable":
             problems.append(f"U+{cp:04X} must map to the empty glyph 'ignorable'")
     problems += [line.split(": error: ", 1)[1] for line in notdef_box.check(path)]
-    problems += [line.split(": error: ", 1)[1] for line in font_names.check(path)]
-    problems += [line.split(": error: ", 1)[1] for line in vertical.check(path)]
+    problems += [line.split(": error: ", 1)[1] for line in font_names.check(path, f"{postscript}.ttf")]
+    problems += [line.split(": error: ", 1)[1] for line in vertical.check(path, postscript.split("-")[0])]
     woff2 = path.with_suffix(".woff2")
     if not woff2.exists():
         problems.append(f"{woff2.name} is missing")
@@ -91,7 +96,10 @@ def check(path: Path) -> list[str]:
 def main():
     path = Path(sys.argv[1]) if len(sys.argv) > 1 else FONT
     problems = check(path)
-    rows = codepoint_order.ltr_table("TengChou-Regular")
+    try:
+        rows = codepoint_order.ltr_table(face.name(path))
+    except face.NotTengChou:
+        rows = []
     kinds = {k: sum(1 for r in rows if r["kind"] == k) for k in ("character", "syllable")}
     for p in problems:
         print(p)
