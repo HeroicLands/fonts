@@ -1,7 +1,7 @@
 name: CI
 
 # CI checks hooks, source hygiene, package contents and font-specific guards.
-# Rebuilt fonts, stylesheet, manifest and specimen pages must match committed outputs.
+# Rebuilt fonts, stylesheet, manifest, charts, specimens and README must match committed outputs.
 # Shared metadata coverage, mutation checks and HarfBuzz transparency run against
 # the pinned guide and current fonts; transition comparisons are explicit proofs.
 
@@ -133,10 +133,10 @@ jobs:
                   path: ${{ runner.temp }}/khelathi-zethu-ufo/
                   if-no-files-found: ignore
                   retention-days: 30
-            - name: Committed fonts, stylesheet, manifest and specimen pages match the build
+            - name: Committed fonts, stylesheet, manifest, charts, specimens and README match the build
               run: |
-                  git diff --exit-code -- fonts/ fonts.css fonts.json specimens/pages/ specimens/*.md README.md
-                  test -z "$(git ls-files --others --exclude-standard -- fonts.css fonts.json specimens/pages/ specimens/)"
+                  git diff --exit-code -- fonts/ fonts.css fonts.json charts/ specimens/ README.md
+                  test -z "$(git ls-files --others --exclude-standard -- fonts/ fonts.css fonts.json charts/ specimens/ README.md)"
               if: ${{ !startsWith(github.event.pull_request.title, 'WIP:') && steps.ready.outcome == 'success' && (success()) }}
 
             - name: Check shared sound coverage against the pronunciation guide
@@ -178,25 +178,30 @@ jobs:
                   fi
 
             # Download the run's rebuilt-fonts artifact from Gitea Actions. Check
-            # source-sha.txt against the intended commit and run shasum -a 256 -c
-            # SHA256SUMS inside the extracted directory before copying generated outputs.
+            # source-sha.txt (the pull request head, or the pushed commit) against the
+            # intended commit and run shasum -a 256 -c SHA256SUMS inside the extracted
+            # directory before copying generated outputs. merge-sha.txt names the commit
+            # the runner built, which is the forge's merge of the head into the base on a
+            # pull request. The artifact holds every output the comparison step checks,
+            # at the same relative paths.
             - name: Record rebuilt font provenance
               id: font_artifact
               if: ${{ !cancelled() && !startsWith(github.event.pull_request.title, 'WIP:') && steps.ready.outcome == 'success' && steps.build.outcome == 'success' }}
               env:
                   SOURCE_DATE_EPOCH: 1767225600
+                  SOURCE_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
               run: |
                   set -eu
                   artifact="$RUNNER_TEMP/rebuilt-fonts"
-                  mkdir -p "$artifact/fonts" "$artifact/passages" "$artifact/specimens/pages"
+                  mkdir -p "$artifact/fonts" "$artifact/charts" "$artifact/specimens/pages" "$artifact/specimens/readme"
                   cp fonts/*.ttf fonts/*.woff2 "$artifact/fonts/"
-                  cp fonts.css fonts.json "$artifact/"
+                  cp fonts.css fonts.json README.md "$artifact/"
+                  cp -R charts/. "$artifact/charts/"
                   cp specimens/*.md "$artifact/specimens/"
                   cp -R specimens/pages/. "$artifact/specimens/pages/"
-                  for family in helonika-book merazan pirzath-carved pirzath-hand qalezu-hand semaron-kuriale thuravark-carved vedyakshara-classical veldikko; do
-                      cp "specimens/pages/hl-$family-passage.png" "$artifact/passages/"
-                  done
-                  git rev-parse HEAD > "$artifact/source-sha.txt"
+                  cp -R specimens/readme/. "$artifact/specimens/readme/"
+                  printf '%s\n' "$SOURCE_HEAD_SHA" > "$artifact/source-sha.txt"
+                  git rev-parse HEAD > "$artifact/merge-sha.txt"
                   node --version > "$artifact/node-version.txt"
                   .venv/bin/python --version > "$artifact/python-version.txt"
                   .venv/bin/pip freeze > "$artifact/python-packages.txt"

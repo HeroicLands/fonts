@@ -135,6 +135,26 @@ Build the fonts into `fonts/`. The build is reproducible, so the committed fonts
 PATH=.venv/bin:$PATH ./build.sh
 ```
 
+CI rebuilds everything in `build.sh` and fails when any committed output differs: `fonts/`, `fonts.css`, `fonts.json`, `charts/`, `specimens/` and `README.md`, and an output the build writes that is not committed. The run's `rebuilt-fonts` artifact, kept 30 days, holds every generated output at the same relative paths. The `specimens/readme/` images come from that artifact: a build on macOS draws the same pixels but writes different PNG bytes from CI's Linux image, so a local build never satisfies the comparison for them. To adopt the artifact after a failed comparison:
+
+1. Download the artifact from the run's page in Gitea Actions and extract it into an empty directory.
+2. Read `source-sha.txt`. It is the pull request head (or the pushed commit) that the build is of; it must be the commit you mean to correct. `merge-sha.txt` is the commit the runner built, which on a pull request is the forge's merge of the head into the base.
+3. Inside the extracted directory run `shasum -a 256 -c SHA256SUMS`; every line must say `OK`.
+4. Mirror the generated paths into the checkout from its top level, with `x` naming the extracted directory. The generated directories are mirrored with deletion, so a chart page or glyph file the build no longer writes is removed; the generated files are copied:
+
+   ```sh
+   rsync -a --delete "$x/charts/" charts/
+   rsync -a --delete "$x/specimens/pages/" specimens/pages/
+   rsync -a --delete "$x/specimens/readme/" specimens/readme/
+   cp "$x"/fonts/*.ttf "$x"/fonts/*.woff2 fonts/
+   cp "$x"/specimens/*.md specimens/
+   cp "$x/fonts.css" "$x/fonts.json" "$x/README.md" .
+   ```
+
+   Deletion is limited to those three directories. The hand-made sheets and inputs under `specimens/<font>/`, `specimens/texts.json` and `specimens/menu-test.docx` are never deleted or replaced.
+
+5. Stage the generated paths with `git add -A -- fonts/ fonts.css fonts.json charts/ specimens/ README.md`, then review the additions, changes and deletions with `git status` and `git diff --cached --stat` before committing. `git diff` alone omits new files. `specimens/pages/hl-<family>-passage.png` are the passage previews to inspect.
+
 `build.sh` runs `fontmake` and compresses the `.woff2`, once per font (`PirzathCarved` shown), adding Khelathi Zethu Glyphs' quadrat layout between the two with `tools/khelathi-zethu-glyphs/layout.py`, then runs `tools/write_css.py`, which writes `fonts.css` and `fonts.json` from the built fonts' name tables, the name and code tables and one table of per-family facts. `tools/charts.py` then writes `charts/` from `fonts.json` and the built fonts, and rasterizes the chart pages with `resvg-py`, pinned in `requirements.txt`:
 
 ```sh

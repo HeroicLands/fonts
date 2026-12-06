@@ -354,7 +354,10 @@ published sound code and inventory drift. Missing guide input fails the tests; n
 
 The `rebuilt-fonts` artifact includes source provenance, compiler mappings,
 proof mode, counts and failure records, guide coverage and mutation results,
-and native passage previews. CI retains it for 30 days. Evidence collection runs
+and every generated output the committed-output comparison checks: the fonts,
+stylesheet, manifest, charts, specimen pages and images, and README. The
+native passage previews are the `specimens/pages/hl-<family>-passage.png`
+images. `DEVELOPING.md` describes how to verify and adopt the artifact. CI retains it for 30 days. Evidence collection runs
 after a successful build even when a later comparison fails; the failed check
 remains a failure. Acceptance requires successful coverage and proof results,
 matching checksums and source identity, full font/package gates, and inspection
