@@ -145,7 +145,19 @@ of the body.
 | `hook`     | mark  | _u_, _o_: a short fall from the body's foot below the line, its end turned aside and up           | the bend                         | d 160–260, turn 0–1, side −1 or 1           |
 | `rfoot`    | mark  | _r_ after a consonant: a short stroke from the body's foot, down and back to the left             | the whole stroke                 | l 100–200, angle −150 to −100               |
 | `dot`      | mark  | _f_, the soft dot: the reed set down and turned in place, inside a body's counter                 | the dot                          | size 0.7–1.4                                |
-| `bar`      | point | a short upright length of rope standing alone on the line, with none, one or two knots tied in it | the knots                        | h 0.7–1, knots 0–2                          |
+| `bar`      | point | a short upright length of rope standing alone on the line, with none, one or two knots tied in it | the knots                        | h 0.7–1, knots 0–2, pressure 0.55–1         |
+
+- **The dividers are the knotless bar written at rope pressure.** A single divider
+  is one such bar and a double divider is two a fixed gap apart. The track starts
+  above the line, and its height is the one that brings the square cut at its top
+  level with the top of the headline (593), so all ink stays between the line and
+  593; the line box does not change. The bar is a vertical pull against an edge
+  held steep, so rope pressure barely widens it: the divider differs from the
+  plain bar only by its height and place on the line, and from the pause and the
+  stop only by having no knot. A knot is about one pixel at 20 px to the em. The
+  strokes sheet shows them beside the bar at body pressure, the pause and the
+  stop, large and at 48, 24 and 20 px, with the ink widths of the bar at both
+  pressures.
 
 - **The headline spans the sign's whole advance**, so the signs of a word meet in
   one rope. The body keeps the face's sidebearing inside it.

@@ -4,10 +4,12 @@
 
     .venv/bin/python tools/vedyakshara/specimens.py [--out specimens/vedyakshara/strokes.png]
 
-The sheet has four parts: every stroke large, with the guides; every stroke at
+The sheet has five parts: every stroke large, with the guides; every stroke at
 24 and 48 px to the em; rough sign skeletons hanging from a headline at display size,
-one drawn over its own skeleton; and the skeletons run on as words at 48 and
-24 px beside a line of Liberation Mono at the same size, to check the x-height.
+one drawn over its own skeleton; the skeletons run on as words at 48 and
+24 px beside a line of Liberation Mono at the same size, to check the x-height; and
+the dividers: the knotless bar at body and rope pressure, the pause, the stop and
+both dividers, large and at 48, 24 and 20 px.
 The skeletons test how the strokes sit together. They are not signs of the script.
 """
 
@@ -156,13 +158,112 @@ def word(signs, f0=0.0):
 WORDS = [[0, 1], [3, 5, 2], [6, 0, 4], [1, 2, 5, 3], [5, 4]]
 
 
+# -- the dividers ------------------------------------------------------------------------------
+#
+# The knotless bar at rope pressure, standing inside the headline's top and the line: the
+# track starts DIV_Y above the line, and its height is the one that brings the square cut
+# at its top level with HEAD. The cap is measured from the outline rather than assumed, so
+# the bar follows any change to the reed. The double is two such bars DIV_GAP apart.
+
+DIV_Y = 40.0
+DIV_GAP = 130.0
+
+
+def _div_h():
+    """The bar's ``h`` that puts the top of a rope-pressure divider's ink at HEAD."""
+    probe = S.shape("bar", 0, DIV_Y, h=1.0, knots=0, pressure=1.0)
+    top = DIV_Y + S.BAR_SPAN
+    cap = S.outline(probe.tracks).bounds[3] - top
+    return (S.HEAD - DIV_Y - cap) / S.BAR_SPAN
+
+
+DIV_H = _div_h()
+
+
+def divider(f, double=False):
+    """Tracks of the single or double divider with the first bar's axis at ``f``."""
+    tr = S.shape("bar", f, DIV_Y, h=DIV_H, knots=0, pressure=1.0).tracks
+    if double:
+        tr += S.shape("bar", f + DIV_GAP, DIV_Y, h=DIV_H, knots=0, pressure=1.0).tracks
+    return tr
+
+
+def ink_width(tracks):
+    """The width of the ink of ``tracks``, in font units."""
+    lo, _, hi, _ = S.outline(tracks).bounds
+    return hi - lo
+
+
+def check_divider_ink(label, tracks):
+    """Raise unless the ink of ``tracks`` lies between the line and the top of the headline."""
+    _, lo, _, hi = S.outline(tracks).bounds
+    if lo < -0.01 or hi > S.HEAD + 0.01:
+        raise ValueError(f"{label}: ink runs from {lo:.2f} to {hi:.2f}, outside 0 to {S.HEAD:g}")
+    return lo, hi
+
+
+def bar_marks():
+    """(label, tracks, advance) of every mark on the dividers part, in order."""
+    out = [
+        ("bar, body pressure", S.shape("bar", SB + 40, 0, knots=0).tracks, SB + 80 + SB),
+        ("pause: one knot", S.shape("bar", SB + 40, 0, knots=1).tracks, SB + 80 + SB),
+        ("stop: two knots", S.shape("bar", SB + 40, 0, knots=2).tracks, SB + 80 + SB),
+        ("single divider: no knot", divider(SB + 40), SB + 80 + SB),
+        ("double divider: two rope bars", divider(SB + 40, True), SB + 80 + DIV_GAP + SB),
+    ]
+    return out
+
+
+def dividers_part(img, d, y, W):
+    marks = bar_marks()
+    tops = [check_divider_ink(label, tr)[1] for label, tr, _ in marks if "divider" in label]
+    body_w = ink_width(S.shape("bar", 0, 0, knots=0).tracks)
+    rope_w = ink_width(divider(0))
+    d.text((40, y), "The dividers: the knotless bar at rope pressure beside the bar at body pressure, the pause and the stop",
+           fill=INK, font=label_font(32))
+    y += 50
+    d.text((40, y), f"Each divider's ink stays between the line and the top of the headline ({S.HEAD:g}): its highest "
+           f"point is {max(tops):.1f}. The line box does not change. The double is two bars a fixed gap apart.",
+           fill=GREY, font=label_font(22))
+    y += 34
+    d.text((40, y), f"Ink width: {body_w:.1f} units at body pressure, {rope_w:.1f} at rope pressure. The divider differs "
+           "from the plain bar only by its height and place on the line, and from the pause and the stop only by having no knot.",
+           fill=GREY, font=label_font(22))
+    y += 50
+    sc = 0.5
+    oy = y + S.HEAD * sc + 40
+    x = 60
+    for label, tr, adv in marks:
+        guides(d, x - 10, x + adv * sc + 10, oy, sc, full=False)
+        d.line([(x - 10, oy - S.HEAD * sc), (x + adv * sc + 10, oy - S.HEAD * sc)], fill=RED, width=1)
+        draw_path(img, S.outline(tr), x, oy, sc)
+        d.text((x, oy + 60), label, fill=GREY, font=label_font(18))
+        x += adv * sc + 230
+    y = oy + 110
+    for px in (48, 24, 20):
+        scale = px / 1000
+        oy = y + px * 1.2
+        d.line([(40, oy - S.X * scale), (W - 40, oy - S.X * scale)], fill=FAINT)
+        x = 60
+        d.text((x, oy), "xhn", fill=BLUE, font=latin_font(px), anchor="ls")
+        x += px * 2.4
+        for rep in range(3):
+            for _, tr, adv in marks:
+                draw_path(img, S.outline(tr), x, oy, scale)
+                x += adv * scale + px * 0.5
+            x += px * 0.8
+        d.text((40, oy + px * 0.7), f"{px} px: bar, pause, stop, single, double", fill=GREY, font=label_font(18))
+        y += px * 1.8 + 40
+    return y + 30
+
+
 def sheet(out: Path):
     W = 2400
     ids = list(S.STROKES)
     cell = 380
     cols = W // cell
     rows = -(-len(ids) // cols)
-    H = 260 + rows * (cell + 80) + 360 + 2 * 820 + 220 + 1400
+    H = 260 + rows * (cell + 80) + 360 + 2 * 820 + 220 + 1400 + 900
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
     d.text((40, 30), "Vedyakshara — layer 1: the reed strokes", fill=INK, font=label_font(46))
@@ -267,6 +368,8 @@ def sheet(out: Path):
             y += px * 1.8
         d.text((40, y), f"{px} px", fill=GREY, font=label_font(18))
         y += 40
+
+    y = dividers_part(img, d, y + 20, W)
 
     img = img.crop((0, 0, W, int(y + 30)))
     out.parent.mkdir(parents=True, exist_ok=True)

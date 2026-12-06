@@ -207,6 +207,7 @@ def _extent(nib: Nib, heading: float) -> float:
 
 HEAD_W = round(_extent(HAND.nib, 0))  # the headline's weight: a level pull at full pressure
 HEAD = X + HEAD_W  # the top of the headline
+BAR_SPAN = HEAD - 20  # the punctuation bar's track length at h = 1, from the line
 FLAG = 800.0  # the head of a front-vowel flag
 HOOK = -230.0  # the foot of a back-vowel hook and the r-foot
 RAIL = HEAD + 12  # the foot of a flag, sunk into the headline's top
@@ -482,17 +483,20 @@ def s_dot(f, y, size=1.0):
     return Shape([t], (f, y, 0), (f, y, 0))
 
 
-def s_bar(f, y, h=1.0, knots=0):
+def s_bar(f, y, h=1.0, knots=0, pressure=BODY_P):
     """The punctuation bar: a short upright length of rope standing alone on the line,
     as tall as the body and the headline together, by ``h``. ``knots`` ties one or two
-    knots in it: one for the pause, two for the end of a sentence."""
-    top = y + h * (HEAD - 20)
-    t = Track(f, top, BODY_P)
-    t.line(f, y, BODY_P)
+    knots in it: one for the pause, two for the end of a sentence. ``pressure`` is the
+    pressure it is written at: the body's for the pause and the stop, the rope's (1) for
+    a bar with no knot that stands as a divider. The pull is vertical against a steep
+    edge, so pressure changes its width by only a few units."""
+    top = y + h * BAR_SPAN
+    t = Track(f, top, pressure)
+    t.line(f, y, pressure)
     tracks = [t]
     k = int(round(knots))
     for i in range(k):
-        cy = y + (HEAD - 20) * h * (0.5 if k == 1 else (0.36 + 0.30 * i))
+        cy = y + BAR_SPAN * h * (0.5 if k == 1 else (0.36 + 0.30 * i))
         n = Track(f + 4, cy + 32, BODY_P)
         n.arc(f + 4, cy, 34, 32, 90, 90 + 360, BODY_P)
         tracks.append(n)
@@ -566,7 +570,7 @@ STROKES: dict[str, StrokeType] = dict([
     _t("dot", "Soft dot (f)", "mark", s_dot, {"size": (0.7, 1.0, 1.4)},
        "the reed set down and turned in place, inside a body's counter",
        "the dot"),
-    _t("bar", "Punctuation bar", "point", s_bar, {"h": (0.7, 1.0, 1.0), "knots": (0, 0, 2)},
+    _t("bar", "Punctuation bar", "point", s_bar, {"h": (0.7, 1.0, 1.0), "knots": (0, 0, 2), "pressure": (BODY_P, BODY_P, 1.0)},
        "a short upright length of rope standing alone on the line, with none, one or two knots tied in it",
        "the knots"),
 ])
