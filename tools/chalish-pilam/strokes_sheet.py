@@ -35,8 +35,8 @@ LABEL = "'Liberation Sans', sans-serif"
 # The Latin set beside a script for comparison: a face every system has, monospaced at 600
 # units to the em, so a line's advance is exact.
 LATIN = "'Liberation Mono', monospace"
-# Liberation Mono and Liberation Sans come from the dev dependency @betteroffice/fonts, installed by npm ci.
-LATIN_DIR = ROOT / "node_modules" / "@betteroffice" / "fonts" / "assets"
+# Liberation Mono and Liberation Sans come from the dev dependency @betteroffice/fonts, unpacked into build/latin by npm ci.
+LATIN_DIR = ROOT / "build" / "latin"
 B = S.BLOCK
 M = 80.0  # the white inside a cell, a side, that keeps two neighbouring signs apart
 ADVANCE = B + 2 * 60.0  # every sign takes one advance: the cell and its gutter

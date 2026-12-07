@@ -61,9 +61,9 @@ GLYPH_H = 76
 EM = 52
 HEAD_H, ROW_W, TITLE_H, PAD = 34, 34, 56, 16
 HEAVY, THIN = 3, 1
-# Labels use Liberation Sans from the dev dependency @betteroffice/fonts, installed by npm ci.
+# Labels use Liberation Sans from the dev dependency @betteroffice/fonts, unpacked into build/latin by npm ci.
 SANS = "'Liberation Sans', sans-serif"
-LABEL_DIR = ROOT / "node_modules" / "@betteroffice" / "fonts" / "assets"
+LABEL_DIR = ROOT / "build" / "latin"
 INK, GREY = "#161412", "#6b665f"
 
 GLYPH_EM = 40

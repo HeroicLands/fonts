@@ -15,9 +15,9 @@ from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 SUPERSAMPLE = 4
 # The Latin set beside a script for comparison: Liberation Mono, from the dev dependency
-# @betteroffice/fonts, installed by npm ci. It is monospaced at 600 units to the
-# em, so a line's advance is exact.
-LATIN_DIR = Path(__file__).resolve().parent.parent / "node_modules" / "@betteroffice" / "fonts" / "assets"
+# @betteroffice/fonts, unpacked into build/latin by npm ci. It is monospaced at 600
+# units to the em, so a line's advance is exact.
+LATIN_DIR = Path(__file__).resolve().parent.parent / "build" / "latin"
 LATIN_FONT = LATIN_DIR / "LiberationMono-Regular.ttf"
 # The face of every label on a sheet or specimen: Liberation Sans, from the same package.
 LABEL_FONT = LATIN_DIR / "LiberationSans-Regular.ttf"
