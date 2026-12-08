@@ -85,9 +85,15 @@ On a web page, import the stylesheet and name a family:
 
 For Foundry VTT, Typst and the manifest's contents, see [DEVELOPING.md](DEVELOPING.md).
 
+## Andika
+
+The package also carries [Andika](https://software.sil.org/andika/), SIL Global's Latin face, in its regular, italic, bold and bold italic styles, in `fonts/andika/`. It sets the settings' names and the words of their tongues, written in roman letters, apart from the English around them. Its files are SIL's own release, unchanged, and `fonts.css` declares them under the family `Andika`.
+
 ## Licence
 
 The fonts are licensed under the SIL Open Font License 1.1; see `LICENSE`. Under it they may be used, embedded in web pages, documents and books, and bundled with software, without that work taking on the font's licence.
+
+Andika is copyright SIL Global and licensed under the SIL Open Font License 1.1, with the Reserved Font Names "Andika" and "SIL"; see `fonts/andika/OFL.txt`. A modified copy, a subset included, may not carry either name.
 
 ## Developing
 

@@ -16,6 +16,14 @@ name, the class, the files, the direction, the OpenType features, any required l
 drawn characters and shared invisible sound codes. fonts.json is
 written in the layout Prettier gives it, so formatting it changes nothing. Both files come from the one table below, so a class and its
 features cannot disagree.
+
+Each text face, a Latin face this package carries unmodified from its foundry for
+setting text beside the scripts, sits in a directory of its own under ``fonts/``
+with that foundry's licence. Its styles get one @font-face rule each, after the
+script faces' rules, with the weight and style the font file states, and
+fonts.json lists it under ``textFaces``: its name, its family, its licence file
+and its styles, each with its weight, style and files. A text face has no class,
+since it draws ordinary text and needs no feature or direction of its own.
 """
 
 import json
@@ -124,6 +132,17 @@ FAMILIES = {
 }
 
 
+# The text faces, by directory under fonts/. ``licence`` is the foundry's licence file
+# in that directory; ``styles`` are the file stems it ships, each as a WOFF2 and a
+# TrueType file.
+TEXT_FACES = {
+    "andika": {
+        "licence": "OFL.txt",
+        "styles": ["Andika-Regular", "Andika-Italic", "Andika-Bold", "Andika-BoldItalic"],
+    },
+}
+
+
 def family_name(path: Path) -> str:
     names = TTFont(path)["name"]
     for name_id in (16, 1):
@@ -143,6 +162,66 @@ def font_face(ttf: Path) -> str:
         "    font-display: swap;\n"
         "}\n"
     )
+
+
+def text_style(ttf: Path) -> dict:
+    """A text face's style as its file states it: the OS/2 weight class, and italic
+    from the OS/2 selection flags."""
+    os2 = TTFont(ttf)["OS/2"]
+    return {
+        "weight": os2.usWeightClass,
+        "style": "italic" if os2.fsSelection & 1 else "normal",
+    }
+
+
+def text_font_faces() -> list[str]:
+    rules = []
+    for directory, face in TEXT_FACES.items():
+        for stem in face["styles"]:
+            ttf = ROOT / "fonts" / directory / f"{stem}.ttf"
+            style = text_style(ttf)
+            rules.append(
+                "@font-face {\n"
+                f'    font-family: "{family_name(ttf)}";\n'
+                f'    src: url("fonts/{directory}/{stem}.woff2") format("woff2"),\n'
+                f'        url("fonts/{directory}/{stem}.ttf") format("truetype");\n'
+                f"    font-weight: {style['weight']};\n"
+                f"    font-style: {style['style']};\n"
+                "    font-display: swap;\n"
+                "}\n"
+            )
+    return rules
+
+
+def text_manifest_entries() -> list[dict]:
+    entries = []
+    for directory, face in TEXT_FACES.items():
+        styles = []
+        family = None
+        for stem in face["styles"]:
+            ttf = ROOT / "fonts" / directory / f"{stem}.ttf"
+            name = family_name(ttf)
+            if family is not None and name != family:
+                raise SystemExit(f"{ttf}: family {name!r}, but {directory} is {family!r}")
+            family = name
+            styles.append(
+                {
+                    **text_style(ttf),
+                    "files": {
+                        "woff2": f"fonts/{directory}/{stem}.woff2",
+                        "ttf": f"fonts/{directory}/{stem}.ttf",
+                    },
+                }
+            )
+        entries.append(
+            {
+                "name": family,
+                "family": family,
+                "licence": f"fonts/{directory}/{face['licence']}",
+                "styles": styles,
+            }
+        )
+    return entries
 
 
 def facts(ttf: Path) -> dict:
@@ -240,7 +319,7 @@ def variant_class_rule(ttf: Path, variant: dict) -> str:
 
 def main() -> None:
     fonts = sorted((ROOT / "fonts").glob("*.ttf"))
-    rules = "\n".join(font_face(ttf) for ttf in fonts)
+    rules = "\n".join([*(font_face(ttf) for ttf in fonts), *text_font_faces()])
 
     # Generate class rules for main entries and variants
     class_rules = []
@@ -263,7 +342,7 @@ def main() -> None:
             for variant in fact["variants"]:
                 manifest_entries.append(manifest_entry(ttf, variant))
 
-    manifest = {"version": 1, "families": manifest_entries}
+    manifest = {"version": 1, "families": manifest_entries, "textFaces": text_manifest_entries()}
     (ROOT / "fonts.json").write_text(dump(manifest) + "\n", encoding="utf-8")
 
 

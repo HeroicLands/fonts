@@ -16214,5 +16214,46 @@
                 }
             ]
         }
+    ],
+    "textFaces": [
+        {
+            "name": "Andika",
+            "family": "Andika",
+            "licence": "fonts/andika/OFL.txt",
+            "styles": [
+                {
+                    "weight": 400,
+                    "style": "normal",
+                    "files": {
+                        "woff2": "fonts/andika/Andika-Regular.woff2",
+                        "ttf": "fonts/andika/Andika-Regular.ttf"
+                    }
+                },
+                {
+                    "weight": 400,
+                    "style": "italic",
+                    "files": {
+                        "woff2": "fonts/andika/Andika-Italic.woff2",
+                        "ttf": "fonts/andika/Andika-Italic.ttf"
+                    }
+                },
+                {
+                    "weight": 700,
+                    "style": "normal",
+                    "files": {
+                        "woff2": "fonts/andika/Andika-Bold.woff2",
+                        "ttf": "fonts/andika/Andika-Bold.ttf"
+                    }
+                },
+                {
+                    "weight": 700,
+                    "style": "italic",
+                    "files": {
+                        "woff2": "fonts/andika/Andika-BoldItalic.woff2",
+                        "ttf": "fonts/andika/Andika-BoldItalic.ttf"
+                    }
+                }
+            ]
+        }
     ]
 }

@@ -39,7 +39,9 @@ The fonts are published to npm as `@heroiclands/fonts`. The package holds each f
 
 Text in one of these fonts is the font's own code points, inserted from the charts. How a language is written in a font belongs to the thalorna repository, which names each character by its glyph code.
 
-The fonts are licensed under the SIL Open Font License 1.1, which `LICENSE` carries in the package.
+`fonts.json` also lists, under `textFaces`, each Latin text face the package carries for setting text beside the scripts: its `name`, its `family`, its `licence` file and its `styles`, each with its `weight`, its `style` (`normal` or `italic`) and its `files`. A text face lives in a directory of its own under `fonts/`, with its foundry's licence beside its files, and has one `@font-face` rule per style in `fonts.css` and no class. Andika, from SIL Global, is the one text face: `fonts/andika/` holds the regular, italic, bold and bold italic styles of its release as SIL publishes them, TrueType and WOFF2, and SIL's `OFL.txt`. The files are never rebuilt, subset or converted, since a modified copy may not carry the reserved name "Andika"; a new release replaces them whole. `tools/write_css.py` reads each text face's family, weight and style from its files, and its `TEXT_FACES` table names the directory, the licence and the styles. The script tools read only the files directly in `fonts/`, so a text face is in none of their checks.
+
+The fonts are licensed under the SIL Open Font License 1.1, which `LICENSE` carries in the package. Andika keeps SIL's own licence, `fonts/andika/OFL.txt`.
 
 ## Helonika Book
 
@@ -273,7 +275,7 @@ CONFIG.fontDefinitions["Pirzath Carved"] = {
 };
 ```
 
-**Typst.** Point the compiler's font path at the package's `fonts/` folder, and name the family in `#set text(font: "Qalezu Hand")`:
+**Typst.** Point the compiler's font path at the package's `fonts/` folder, which Typst searches with its subdirectories, so Andika is found as well, and name the family in `#set text(font: "Qalezu Hand")`:
 
 ```sh
 typst compile --font-path node_modules/@heroiclands/fonts/fonts book.typ

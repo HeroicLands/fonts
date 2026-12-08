@@ -1,7 +1,7 @@
 {
     "name": "@heroiclands/fonts",
     "version": "2.1.2",
-    "description": "Fonts for the HeroicLands settings' scripts, drawn from scratch and licensed under the SIL OFL 1.1.",
+    "description": "Fonts for the HeroicLands settings' scripts, drawn from scratch and licensed under the SIL OFL 1.1, with SIL's Andika for the settings' names in roman letters.",
     "license": "OFL-1.1",
     "type": "module",
     "exports": {
@@ -13,6 +13,9 @@
     "files": [
         "fonts/*.woff2",
         "fonts/*.ttf",
+        "fonts/*/*.woff2",
+        "fonts/*/*.ttf",
+        "fonts/*/OFL.txt",
         "fonts.css",
         "fonts.json",
         "charts",

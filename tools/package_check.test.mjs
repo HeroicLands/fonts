@@ -95,3 +95,54 @@ test("an empty report yields no paths instead of throwing", () => {
         assert.equal(packedPaths(report), undefined);
     }
 });
+
+test("a text face's fonts and licence are packed beside the script faces", () => {
+    const andika = manifest.textFaces.find((face) => face.family === "Andika");
+    const files = [andika.licence, ...andika.styles.flatMap((style) => Object.values(style.files))];
+    const messages = findings({
+        packed: files,
+        files: [],
+        css,
+        fontFiles: andika.styles.flatMap((style) =>
+            Object.values(style.files).map((file) => file.slice("fonts/".length)),
+        ),
+        manifest: { families: [], textFaces: [andika] },
+        exports: {},
+    });
+    assert.deepEqual(
+        messages.filter((message) => !message.startsWith("fonts.css: names")),
+        [],
+    );
+});
+
+test("a text face's licence that is not packed is a finding", () => {
+    const andika = manifest.textFaces.find((face) => face.family === "Andika");
+    const messages = findings({
+        packed: andika.styles.flatMap((style) => Object.values(style.files)),
+        files: [],
+        css: undefined,
+        fontFiles: [],
+        manifest: { families: [], textFaces: [andika] },
+        exports: {},
+    });
+    assert.deepEqual(messages, [
+        `fonts.json: Andika names "${andika.licence}", which is not packed`,
+    ]);
+});
+
+test("a text face's font with no @font-face rule is a finding", () => {
+    const altered = css.replace(/@font-face \{[^}]*Andika-Bold\.woff2[^}]*\}/, "");
+    const messages = findings({
+        packed: [],
+        files: [],
+        css: altered,
+        fontFiles: ["andika/Andika-Bold.woff2"],
+        manifest: { families: [] },
+        exports: {},
+    });
+    assert.ok(
+        messages.includes(
+            "fonts/andika/Andika-Bold.woff2: no @font-face rule in fonts.css names it",
+        ),
+    );
+});
