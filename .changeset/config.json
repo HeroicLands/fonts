@@ -3,7 +3,7 @@
     "changelog": [
         "@heroiclands/package-build/changelog",
         {
-            "labels": ["New fonts", "Glyphs and drawing", "Codes and characters"]
+            "labels": ["New fonts", "Glyphs and drawing", "Codes and characters", "Publishing"]
         }
     ],
     "commit": false,

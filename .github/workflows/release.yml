@@ -28,8 +28,10 @@ jobs:
                   node-version: ${{ vars.CI_NODE_VERSION || '24' }}
                   registry-url: https://registry.npmjs.org
 
-            # Nothing is compiled: the package ships the committed fonts.
-            - run: npm publish --provenance --access public
+            # Nothing is compiled: the package ships the committed fonts. The
+            # install scripts stay off because `prepare` unpacks the Latin faces
+            # for the drawing tools, which this job neither installs nor needs.
+            - run: npm publish --provenance --access public --ignore-scripts
 
             - name: Create the GitHub Release
               env:
