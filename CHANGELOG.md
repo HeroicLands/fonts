@@ -1,5 +1,11 @@
 # @heroiclands/fonts
 
+## 2.1.3
+
+**New fonts**
+
+- Add SIL's Andika in four styles, with its own licence, to set in-world names and words written in roman letters apart from English.
+
 ## 2.1.2
 
 **New fonts**
