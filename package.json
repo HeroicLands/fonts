@@ -1,6 +1,6 @@
 {
     "name": "@heroiclands/fonts",
-    "version": "2.1.4",
+    "version": "2.1.5",
     "description": "Fonts for the HeroicLands settings' scripts, drawn from scratch and licensed under the SIL OFL 1.1, with SIL's Andika for the settings' names in roman letters.",
     "license": "OFL-1.1",
     "type": "module",
