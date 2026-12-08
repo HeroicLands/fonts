@@ -10842,6 +10842,13 @@
                     "kind": "control"
                 },
                 {
+                    "codepoint": "U+E0117",
+                    "name": "VARIATION SELECTOR-40",
+                    "code": "COMPOUND_BOUNDARY",
+                    "glyph": "shared.invisible",
+                    "kind": "control"
+                },
+                {
                     "codepoint": "U+E0118",
                     "code": "SOUND_A",
                     "glyph": "shared.invisible",

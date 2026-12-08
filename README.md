@@ -26,7 +26,10 @@ adding ink or width, and do not interrupt the script's normal shaping. Each
 sound font's `fonts.json` character list includes the shared `SOUND_*` codes;
 the visible charts omit them. Stress, the compound boundary and tone come from
 the shared encoding registry in `@heroiclands/package-build` and need no font
-code. Semaron Kuriale's chart lists its `STRESS` and `SHORT` controls.
+code. Semaron Kuriale publishes three of these controls as codes, `STRESS`,
+`SHORT` and `COMPOUND_BOUNDARY`, and its chart lists them. The compound boundary
+lets an encoding in a consuming package, such as thalorna's, write a hyphen the
+script does not draw.
 
 ## Download
 

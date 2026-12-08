@@ -10,10 +10,12 @@ for, and the glyphs the font must shape it to; the empty glyphs of the
 default-ignorables are left out, and every copy of the box is named as the box. The
 fixtures cover every letter in both cases, the digraph letters, the long vowels, the
 numerals, the point, the space, the catch on every kind of base and with no base,
-where it prints the box, the default-ignorable characters, which draw nothing, and
-characters the font lacks, which print the box. Besides the glyphs, the guard asserts
+where it prints the box, the default-ignorable characters and the compound boundary,
+which draw nothing, and characters the font lacks, which print the box. Besides the
+glyphs, the guard asserts
 
-- **the widths**: each ``widths`` pair sets as wide with the catch as without it;
+- **the widths**: each ``widths`` pair sets as wide with the catch or the compound
+  boundary as without it;
 - **the marks**: in each ``marks`` fixture every catch takes no advance and is seated
   on its base, high enough to clear it.
 """

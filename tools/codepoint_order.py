@@ -363,6 +363,7 @@ def ltr_table(stem: str) -> list[dict]:
     if stem == "SemaronKuriale-Regular":
         rows.append({"codepoint": "U+E0114", "glyph": "shared.invisible", "kind": "control"})
         rows.append({"codepoint": "U+E0116", "glyph": "ignorable", "kind": "control"})
+        rows.append({"codepoint": "U+E0117", "glyph": "shared.invisible", "kind": "control"})
     return rows
 
 

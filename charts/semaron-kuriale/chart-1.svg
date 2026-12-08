@@ -38,7 +38,11 @@
 <g fill="#161412"></g>
 <text x="44.0" y="95" text-anchor="middle" font-family="'Liberation Sans', sans-serif" font-size="12" fill="#6b665f">E0116</text>
 </g>
-<rect class="undrawn" x="50" y="834" width="88" height="104" fill="url(#hatch)"/>
+<g class="drawn" id="cp-E0117" transform="translate(50 834)">
+<title>VARIATION SELECTOR-40 COMPOUND_BOUNDARY U+E0117</title>
+<g fill="#161412"></g>
+<text x="44.0" y="95" text-anchor="middle" font-family="'Liberation Sans', sans-serif" font-size="12" fill="#6b665f">E0117</text>
+</g>
 <rect class="undrawn" x="50" y="938" width="88" height="104" fill="url(#hatch)"/>
 <rect class="undrawn" x="50" y="1042" width="88" height="104" fill="url(#hatch)"/>
 <rect class="undrawn" x="50" y="1146" width="88" height="104" fill="url(#hatch)"/>

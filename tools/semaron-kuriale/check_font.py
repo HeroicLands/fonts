@@ -15,6 +15,9 @@ vowels with their majuscules, the numerals, the point and the catch. The checks:
 - the names, the OS/2 declarations (tools/font_names.py) and the win metrics
   (tools/notdef_box.py) pass, and the win metrics also enclose the catch where
   it stands on its base;
+- the three codes STRESS, SHORT and COMPOUND_BOUNDARY map to empty glyphs:
+  the stress modifier U+E0114 and the compound boundary U+E0117 to
+  shared.invisible, and the short mark U+E0116 to ignorable;
 - the catch is a zero-advance mark in GDEF, and every base carries a GPOS anchor
   for it;
 - the .woff2 beside the .ttf opens and carries the same glyphs.
@@ -79,9 +82,13 @@ def check(path: Path) -> list[str]:
     for cp in IGNORABLES:
         if cmap.get(cp) != "ignorable":
             problems.append(f"U+{cp:04X} must map to the empty glyph 'ignorable'")
-    for cp, what, glyph in ((0xE0114, "stress", "shared.invisible"), (0xE0116, "short", "ignorable")):
+    for cp, what, glyph in (
+        (0xE0114, "stress modifier", "shared.invisible"),
+        (0xE0116, "short mark", "ignorable"),
+        (0xE0117, "compound boundary", "shared.invisible"),
+    ):
         if cmap.get(cp) != glyph:
-            problems.append(f"the {what} modifier U+{cp:04X} must map to the empty glyph {glyph}")
+            problems.append(f"the {what} U+{cp:04X} must map to the empty glyph {glyph}")
     for name in EMPTY - {"space"}:
         if name not in order or glyf[name].numberOfContours != 0 or hmtx[name][0] != 0:
             problems.append(f"{name} must be in the font, empty and without advance")

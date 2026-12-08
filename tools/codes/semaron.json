@@ -90,5 +90,6 @@
     "U+F0290": "NYELIS_MIN",
     "U+F0291": "NYELIS_MAJ",
     "U+E0114": "STRESS",
-    "U+E0116": "SHORT"
+    "U+E0116": "SHORT",
+    "U+E0117": "COMPOUND_BOUNDARY"
 }

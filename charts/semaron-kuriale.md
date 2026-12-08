@@ -1,6 +1,6 @@
 # Semaron Kuriale
 
-92 characters, U+E0114 to U+F0291, in the font `Semaron Kuriale`.
+93 characters, U+E0114 to U+F0291, in the font `Semaron Kuriale`.
 
 ## Code chart
 
@@ -16,6 +16,7 @@
 | --- | --- | --- | --- | --- | --- |
 | VARIATION SELECTOR-37 | `STRESS` | ![U+E0114](semaron-kuriale/glyphs/U+E0114.svg) | U+E0114 | `&#917780;` | `&#xE0114;` |
 | VARIATION SELECTOR-39 | `SHORT` | ![U+E0116](semaron-kuriale/glyphs/U+E0116.svg) | U+E0116 | `&#917782;` | `&#xE0116;` |
+| VARIATION SELECTOR-40 | `COMPOUND_BOUNDARY` | ![U+E0117](semaron-kuriale/glyphs/U+E0117.svg) | U+E0117 | `&#917783;` | `&#xE0117;` |
 
 ### Letters
 

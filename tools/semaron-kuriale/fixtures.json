@@ -1944,9 +1944,21 @@
                 "l",
                 "k"
             ]
+        },
+        {
+            "codes": "DEKAZU_MIN ANKRON_MIN COMPOUND_BOUNDARY KALPEZA_MIN",
+            "glyphs": [
+                "d",
+                "a",
+                "k"
+            ]
         }
     ],
     "widths": [
+        [
+            "DEKAZU_MIN ANKRON_MIN COMPOUND_BOUNDARY KALPEZA_MIN",
+            "DEKAZU_MIN ANKRON_MIN KALPEZA_MIN"
+        ],
         [
             "KALPEZA_MIN CATCH ANKRON_MIN RONETHOS_MIN ANKRON_MIN LIZELA_MIN ZARGON_MIN ORNETHE_MIN NELAMIS_MIN",
             "KALPEZA_MIN ANKRON_MIN RONETHOS_MIN ANKRON_MIN LIZELA_MIN ZARGON_MIN ORNETHE_MIN NELAMIS_MIN"
