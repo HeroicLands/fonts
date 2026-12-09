@@ -73,7 +73,7 @@ BLOCKS = [
     {
         "start": 0xF0400,
         "end": 0xF04FF,
-        "use": "Vedyakshara: consonants, independent vowels, vowel signs, the cut, the soft dot, digits and bars",
+        "use": "Vedyakshara: consonants, independent vowels, vowel signs, the cut, the soft dot, digits, bars and dividers",
         "direction": "left to right",
         "families": ["Vedyakshara Classical"],
     },

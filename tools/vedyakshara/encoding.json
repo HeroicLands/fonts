@@ -49,7 +49,9 @@
     {"glyph": "num.8", "codepoint": "U+F0448", "kind": "digit", "spelling": "8"},
     {"glyph": "num.9", "codepoint": "U+F0449", "kind": "digit", "spelling": "9"},
     {"glyph": "pause", "codepoint": "U+F0450", "kind": "point", "sound": "the pause: the bar with one knot"},
-    {"glyph": "stop", "codepoint": "U+F0451", "kind": "point", "sound": "the end of a sentence: the bar with two knots"}
+    {"glyph": "stop", "codepoint": "U+F0451", "kind": "point", "sound": "the end of a sentence: the bar with two knots"},
+    {"glyph": "divider", "codepoint": "U+F0452", "kind": "point", "sound": "the single divider, which closes a metrical division such as a stanza: the knotless bar at rope pressure"},
+    {"glyph": "ddivider", "codepoint": "U+F0453", "kind": "point", "sound": "the double divider, which closes a larger unit such as a canto: two knotless bars at rope pressure"}
   ],
   "fused": [
     {"glyph": "nda", "parts": ["na", "da"]},

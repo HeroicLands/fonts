@@ -32,7 +32,10 @@ build:
 The vowels are marks placed on anchors: a flag over the right end for _i_ and
 over the middle for _e_, a hook under the right for _u_ and under the middle for
 _o_, both for _ai_ and _au_. The digits stand free of the rope on the line;
-shonya, zero, is a hollow lozenge.
+shonya, zero, is a hollow lozenge. The bars and the dividers stand free of the
+rope too: the pause and the stop are the bar with one and two knots, and the
+single and double divider are one and two knotless bars at rope pressure, topped
+level with the headline.
 
 This module draws; it does not shape. ``write`` segments romanized Vedyari only
 so that specimens can set real words.
@@ -493,6 +496,44 @@ def point(knots: int) -> Glyph:
     """The bar: none, one knot (the pause) or two (the end of a sentence)."""
     tr = S.s_bar(SB + 40, 0, knots=knots).tracks
     return Glyph(f"bar.{knots}", tr, SB + 80 + SB, {})
+
+
+# -- the dividers ------------------------------------------------------------------------------
+#
+# The knotless bar at rope pressure, standing between the line and the top of the headline:
+# the track starts DIV_Y above the line, and its height is the one that brings the square cut
+# at its top level with HEAD. The cap is measured from the outline rather than assumed, so the
+# bar follows any change to the reed. The double divider is two such bars DIV_GAP apart.
+
+DIV_Y = 40.0
+DIV_GAP = 130.0
+
+
+def _div_h():
+    """The bar's ``h`` that puts the top of a rope-pressure divider's ink at HEAD."""
+    probe = S.shape("bar", 0, DIV_Y, h=1.0, knots=0, pressure=1.0)
+    top = DIV_Y + S.BAR_SPAN
+    cap = S.outline(probe.tracks).bounds[3] - top
+    return (S.HEAD - DIV_Y - cap) / S.BAR_SPAN
+
+
+DIV_H = _div_h()
+
+
+def divider_tracks(f, double=False):
+    """Tracks of the single or double divider with the first bar's axis at ``f``."""
+    tr = S.shape("bar", f, DIV_Y, h=DIV_H, knots=0, pressure=1.0).tracks
+    if double:
+        tr += S.shape("bar", f + DIV_GAP, DIV_Y, h=DIV_H, knots=0, pressure=1.0).tracks
+    return tr
+
+
+def divider(double: bool = False) -> Glyph:
+    """The single divider, which closes a metrical division such as a stanza, or the
+    double, which closes a larger unit such as a canto. Each stands free of the rope on
+    the bars' spacing: an even margin either side of its ink and no kerning."""
+    adv = SB + 80 + (DIV_GAP if double else 0) + SB
+    return Glyph("ddivider" if double else "divider", divider_tracks(SB + 40, double), adv, {})
 
 
 # -- writing romanized Vedyari, for the specimens ------------------------------------------------

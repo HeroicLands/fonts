@@ -1,6 +1,6 @@
 # Vedyakshara Classical
 
-49 characters, U+F0400 to U+F0451, in the font `Vedyakshara Classical`.
+51 characters, U+F0400 to U+F0453, in the font `Vedyakshara Classical`.
 
 ## Code chart
 
@@ -76,3 +76,5 @@
 | --- | --- | --- | --- | --- | --- |
 | VEDYAKSHARA PAUSE | `PAUSE` | ![U+F0450](vedyakshara-classical/glyphs/U+F0450.svg) | U+F0450 | `&#984144;` | `&#xF0450;` |
 | VEDYAKSHARA FULL STOP | `STOP` | ![U+F0451](vedyakshara-classical/glyphs/U+F0451.svg) | U+F0451 | `&#984145;` | `&#xF0451;` |
+| VEDYAKSHARA SINGLE DIVIDER | `SINGLE_DIVIDER` | ![U+F0452](vedyakshara-classical/glyphs/U+F0452.svg) | U+F0452 | `&#984146;` | `&#xF0452;` |
+| VEDYAKSHARA DOUBLE DIVIDER | `DOUBLE_DIVIDER` | ![U+F0453](vedyakshara-classical/glyphs/U+F0453.svg) | U+F0453 | `&#984147;` | `&#xF0453;` |

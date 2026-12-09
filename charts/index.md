@@ -14,5 +14,5 @@ Each font has a sheet of every character it draws: a code chart laid out like Un
 - [Teng Chou](teng-chou.md): 374 characters on 4 chart pages
 - [Thuravark Carved](thuravark-carved.md): 45 characters on 1 chart page
 - [Thuravark Carved Bound](thuravark-carved-bound.md): 45 characters on 1 chart page
-- [Vedyakshara Classical](vedyakshara-classical.md): 49 characters on 1 chart page
+- [Vedyakshara Classical](vedyakshara-classical.md): 51 characters on 1 chart page
 - [Veldikko](veldikko.md): 35 characters on 1 chart page

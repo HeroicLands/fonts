@@ -19,6 +19,11 @@ font, Vedyakshara Classical.
 ## The rulings
 
 - **Left to right.**
+- **The dividers are characters of the block, never Devanagari's.** The single
+  and the double divider take code points of their own, U+F0452 and U+F0453,
+  and are drawn from the reed's own bar. The font maps neither U+0964 nor
+  U+0965, the Devanagari danda and double danda, so a text that needs a divider
+  writes the font's own character.
 - **A Brahmic sibling of Devanagari at a glance, never a copy.** The likeness
   lives in the page texture: a headline every sign hangs from, unbroken across a
   word and broken by a space; vertical stems hanging from it; vowel signs above
@@ -157,7 +162,11 @@ of the body.
   stop only by having no knot. A knot is about one pixel at 20 px to the em. The
   strokes sheet shows them beside the bar at body pressure, the pause and the
   stop, large and at 48, 24 and 20 px, with the ink widths of the bar at both
-  pressures.
+  pressures. `letters.divider` builds both for the font from the same
+  construction the sheet draws, `letters.divider_tracks`: the first bar's axis
+  stands where the bars' does, 84 units in, and the advance is the bars' 168
+  units, with the 130-unit gap added for the double. A divider takes no kerning;
+  a word space beside it is the text's.
 
 - **The headline spans the sign's whole advance**, so the signs of a word meet in
   one rope. The body keeps the face's sidebearing inside it.
@@ -308,7 +317,7 @@ Four rules draw the nineteen:
 - **Every other pair** (_nda shta nta tka_): the first body stands over the
   second, both at half height, on the second sign's right part.
 
-### The vowel signs and the digits
+### The vowel signs, the digits, the bars and the dividers
 
 The vowel signs stand on anchors every sign carries: the _i_ flag over its right
 end and the _e_ flag over its middle; the _u_ hook under its right and the _o_
@@ -323,13 +332,21 @@ falling from its left, _7_ a level head and a stem falling from its left end,
 _8_ an arch on two legs with the feet turned out, _9_ a stem with two level
 strokes reaching back from it, at the head and the middle.
 
+The bars and the dividers stand free of the rope on the line too. The pause is the
+bar with one knot and the full stop the bar with two, at body pressure. The single
+divider is the knotless bar at rope pressure, topped level with the headline, and
+the double divider two such bars a fixed gap apart; each is one character, never
+two singles side by side.
+
 ### The specimen
 
 `specimens/vedyakshara/letters.png` holds every consonant, _fa_ and every fused
 sign in its forms (four, or three for a fused C + r sign); the independent vowels; _ka_ with each vowel sign and
-the vowel signs on other signs; the digits and the bars; every sign at 48 and 24
-px after Liberation Mono; fifteen words and four sample phrases from the Vedyari
-note at display size, compounds solid; and the same at 48, 24 and 20 px after
+the vowel signs on other signs; the digits, the bars and the dividers; every sign
+at 48 and 24 px after Liberation Mono; fifteen words and four sample phrases from
+the Vedyari note at display size, compounds solid, and a verse of two stanzas, the
+first closed by the single divider and the second by the double; and the same at
+48, 24 and 20 px after
 their roman spelling. The specimen splits the roman spelling itself; the font
 and its rules are layer 3.
 
@@ -358,6 +375,7 @@ U+F04FF, left to right. One code point stands for each character of the script:
 | U+F0439         | the soft dot: _pa_ softened to _f_                                 |
 | U+F0440–U+F0449 | the digits 0 to 9                                                  |
 | U+F0450–U+F0451 | the bars: the pause, with one knot, and the full stop, with two    |
+| U+F0452–U+F0453 | the dividers: the single divider and the double divider            |
 
 The fused signs and the half, final and r-foot forms are not characters. Text holds
 the consonants with the cut between them, as Devanagari text does, and the font
@@ -378,12 +396,12 @@ consonants each is drawn from. The character names are in `tools/names/vedyaksha
    _r_ is fused never meets this rule, and so has no r-foot form.
 5. A sign with the cut is its half form before a consonant,
 6. and its final form anywhere else: at the end of a word, or before a space,
-   a bar or a digit.
+   a bar, a divider or a digit.
 7. After a sign, _ai_ is the _e_ and _i_ flags and _au_ the _o_ and _u_ hooks, and
    each hook takes the neck that reaches the lowest ink of the body above it. The
    necks run in steps of ten units.
 8. A vowel sign, the cut or the soft dot after anything that cannot carry it, a
-   space, a bar, a digit or an independent vowel, is the box. Standing first in a
+   space, a bar, a divider, a digit or an independent vowel, is the box. Standing first in a
    run, with nothing before it, it draws as itself, so a chart shows every sign.
 
 `mark` places each flag and hook by mark-to-base attachment on its sign's anchors:
@@ -412,9 +430,11 @@ is kept as straight lines, sampled closely enough to read as curves at every siz
 A consonant carries _a_; another vowel after it is its vowel sign, a vowel at the
 start of a word is its own sign, and the cut after a consonant takes its vowel away.
 _pa_ with the soft dot is _fa_. The bar with one knot is the pause, and the bar with
-two the full stop. Every character has a glyph code in `tools/codes/vedyakshara.json`:
-`KA`, `SIGN_I`, `CUT`, `SOFT_DOT`, `PAUSE` and `STOP` among them. How Vedyari is
-written in these characters belongs to thalorna.
+two the full stop. The single divider closes a metrical division such as a stanza,
+and the double divider a larger unit such as a canto. Every character has a glyph
+code in `tools/codes/vedyakshara.json`: `KA`, `SIGN_I`, `CUT`, `SOFT_DOT`, `PAUSE`,
+`STOP`, `SINGLE_DIVIDER` and `DOUBLE_DIVIDER` among them. How Vedyari is written in
+these characters, and which breaks in a text take a divider, belongs to thalorna.
 
 ### Building and checking
 
@@ -427,14 +447,21 @@ written in these characters belongs to thalorna.
 - `check_font.py` checks the character map against the encoding, that every form
   exists and is reached by its rule, that every flag and hook stands on its
   sign's anchor and every hook's neck meets the body, and that a mark after a
-  space is the box.
+  space is the box. For the dividers it checks that each maps to its own glyph
+  with ink between the line and the top of the headline and an advance of its
+  own, that the single divider is one bar and the double two, that neither
+  outline matches the other or a bar's, that a final form stands before each and
+  that a vowel sign or the cut after either is the box.
 - `guard.py` writes every form of the Vedyari lexicon through the encoding and
   asserts the glyphs the font shapes it to, from an account of the rules above
   written in Python; its fixtures in `fixtures.json` hold real words and
-  phrases, and two forms with letters the script does not write.
-- `font_sheets.py` renders `specimens/vedyakshara/text.png`: Vedyari words and
-  the sample phrases, shaped by HarfBuzz from the built font, at display size and
-  at 48, 24 and 20 px after their roman spelling in Liberation Mono.
+  phrases, two forms with letters the script does not write, a final form
+  before each divider, a vowel sign and the cut after a divider, and a verse
+  closed by both dividers.
+- `font_sheets.py` renders `specimens/vedyakshara/text.png`: Vedyari words, the
+  sample phrases and a verse closed by both dividers, shaped by HarfBuzz from the
+  built font, at display size and at 48, 24 and 20 px after their roman spelling
+  in Liberation Mono.
 - `tools/prove_guards.py` proves the guard and the font check fail the font
   without GSUB, the font check without GPOS, and the vertical guard with the
   Windows metrics cut to the line box.

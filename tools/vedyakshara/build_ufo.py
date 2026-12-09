@@ -6,7 +6,8 @@
 
 Every character of ``encoding.json`` is drawn on its code point by ``letters.py``
 in the one reed (``strokes.HAND``): the consonants, the independent vowels, the
-vowel signs, the cut, the soft dot, the digits and the two bars. The forms the
+vowel signs, the cut, the soft dot, the digits, the two bars and the two
+dividers. The forms the
 face draws from the characters around them have no code point: _fa_, the fused
 signs (``encoding.json``'s ``fused``), the half and final form of every
 consonant, of _fa_ and of every fused sign, the r-foot form of each of them that
@@ -191,6 +192,17 @@ MARK_DRAWINGS = {
 }
 
 
+# The points on their code points: the bars with their knots and the dividers.
+POINT_DRAWINGS = {
+    "pause": lambda: L.point(1),
+    "stop": lambda: L.point(2),
+    "divider": lambda: L.divider(),
+    "ddivider": lambda: L.divider(double=True),
+}
+
+POINT_NAMES = {"pause": "PAUSE", "stop": "FULL STOP", "divider": "SINGLE DIVIDER", "ddivider": "DOUBLE DIVIDER"}
+
+
 def placements(bases, rfoot):
     """Each base that carries vowel signs, with its anchors and the necks its hooks take:
     {glyph: (sign, anchors, neck under the right, neck under the middle)}."""
@@ -289,7 +301,7 @@ def build(out: Path) -> Path:
         elif kind == "digit":
             put(name, L.digit(name.split(".")[1]), "base")
         elif kind == "point":
-            put(name, L.point(1 if name == "pause" else 2), "base")
+            put(name, POINT_DRAWINGS[name](), "base")
     for b in ["fa"] + [f["glyph"] for f in enc["fused"]]:
         put(b, L.sign(b), "base")
     for b in bases:
@@ -418,7 +430,8 @@ def _hooks(places) -> list[str]:
 def write_names(path: Path = ROOT / "tools" / "names" / "vedyakshara.json") -> Path:
     """The character names: ``VEDYAKSHARA LETTER <SPELLING>``, ``VEDYAKSHARA VOWEL SIGN
     <VOWEL>``, ``VEDYAKSHARA SIGN CUT``, ``VEDYAKSHARA SIGN SOFT DOT``,
-    ``VEDYAKSHARA DIGIT <NUMBER>``, ``VEDYAKSHARA PAUSE`` and ``VEDYAKSHARA FULL STOP``."""
+    ``VEDYAKSHARA DIGIT <NUMBER>``, ``VEDYAKSHARA PAUSE``, ``VEDYAKSHARA FULL STOP``,
+    ``VEDYAKSHARA SINGLE DIVIDER`` and ``VEDYAKSHARA DOUBLE DIVIDER``."""
     digits = "ZERO ONE TWO THREE FOUR FIVE SIX SEVEN EIGHT NINE".split()
     names = {}
     for r in encoding()["glyphs"]:
@@ -434,7 +447,7 @@ def write_names(path: Path = ROOT / "tools" / "names" / "vedyakshara.json") -> P
         elif g == "dot":
             label = "SIGN SOFT DOT"
         else:
-            label = {"pause": "PAUSE", "stop": "FULL STOP"}[g]
+            label = POINT_NAMES[g]
         names[r["codepoint"]] = f"VEDYAKSHARA {label}"
     path.write_text(json.dumps(names, indent=4, ensure_ascii=False) + "\n", encoding="utf-8")
     return path

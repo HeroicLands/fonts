@@ -116,6 +116,18 @@
         {
             "roman": "tesk‼ tesk! tesk?",
             "codes": "TA SIGN_E SA CUT KA CUT STOP U+0020 TA SIGN_E SA CUT KA CUT STOP U+0020 TA SIGN_E SA CUT KA CUT STOP"
+        },
+        {
+            "roman": "agarana dulipati, vandikana //",
+            "codes": "A GA RA NA U+0020 DA SIGN_U LA SIGN_I PA TA SIGN_I PAUSE U+0020 VA NA CUT DA SIGN_I KA NA U+0020 SINGLE_DIVIDER"
+        },
+        {
+            "roman": "vedyaram tivayu, tarajisum ***",
+            "codes": "VA SIGN_E DA CUT YA RA MA CUT U+0020 TA SIGN_I VA YA SIGN_U PAUSE U+0020 TA RA JA SIGN_I SA SIGN_U MA CUT U+0020 DOUBLE_DIVIDER"
+        },
+        {
+            "roman": "agarana dulipati, vandikana // vedyaram tivayu, tarajisum ***",
+            "codes": "A GA RA NA U+0020 DA SIGN_U LA SIGN_I PA TA SIGN_I PAUSE U+0020 VA NA CUT DA SIGN_I KA NA U+0020 SINGLE_DIVIDER U+0020 VA SIGN_E DA CUT YA RA MA CUT U+0020 TA SIGN_I VA YA SIGN_U PAUSE U+0020 TA RA JA SIGN_I SA SIGN_U MA CUT U+0020 DOUBLE_DIVIDER"
         }
     ]
 }

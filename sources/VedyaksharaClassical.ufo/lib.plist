@@ -50,6 +50,8 @@
       <string>num.9</string>
       <string>pause</string>
       <string>stop</string>
+      <string>divider</string>
+      <string>ddivider</string>
       <string>fa</string>
       <string>nda</string>
       <string>dra</string>
@@ -257,6 +259,10 @@
       <key>da.final</key>
       <string>base</string>
       <key>da.half</key>
+      <string>base</string>
+      <key>ddivider</key>
+      <string>base</string>
+      <key>divider</key>
       <string>base</string>
       <key>dot</key>
       <string>mark</string>

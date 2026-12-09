@@ -47,5 +47,7 @@
     "U+F0448": "DIGIT_EIGHT",
     "U+F0449": "DIGIT_NINE",
     "U+F0450": "PAUSE",
-    "U+F0451": "STOP"
+    "U+F0451": "STOP",
+    "U+F0452": "SINGLE_DIVIDER",
+    "U+F0453": "DOUBLE_DIVIDER"
 }

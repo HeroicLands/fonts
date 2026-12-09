@@ -206,6 +206,83 @@
                 "ka.final",
                 "stop"
             ]
+        },
+        {
+            "codes": "LA MA CUT SINGLE_DIVIDER",
+            "glyphs": [
+                "la",
+                "ma.final",
+                "divider"
+            ]
+        },
+        {
+            "codes": "TA SIGN_E SA CUT KA CUT DOUBLE_DIVIDER",
+            "glyphs": [
+                "ta",
+                "vs.e",
+                "sa.half",
+                "ka.final",
+                "ddivider"
+            ]
+        },
+        {
+            "codes": "KA SINGLE_DIVIDER SIGN_I DOUBLE_DIVIDER CUT",
+            "glyphs": [
+                "ka",
+                "divider",
+                "notdef.box",
+                "ddivider",
+                "notdef.box"
+            ]
+        },
+        {
+            "codes": "A GA RA NA U+0020 DA SIGN_U LA SIGN_I PA TA SIGN_I PAUSE U+0020 VA NA CUT DA SIGN_I KA NA U+0020 SINGLE_DIVIDER U+0020 VA SIGN_E DA CUT YA RA MA CUT U+0020 TA SIGN_I VA YA SIGN_U PAUSE U+0020 TA RA JA SIGN_I SA SIGN_U MA CUT U+0020 DOUBLE_DIVIDER",
+            "glyphs": [
+                "a",
+                "ga",
+                "ra",
+                "na",
+                "space",
+                "da",
+                "hook.u",
+                "la",
+                "vs.i",
+                "pa",
+                "ta",
+                "vs.i",
+                "pause",
+                "space",
+                "va",
+                "nda",
+                "vs.i",
+                "ka",
+                "na",
+                "space",
+                "divider",
+                "space",
+                "va",
+                "vs.e",
+                "dya",
+                "ra",
+                "ma.final",
+                "space",
+                "ta",
+                "vs.i",
+                "va",
+                "ya",
+                "hook.u",
+                "pause",
+                "space",
+                "ta",
+                "ra",
+                "ja",
+                "vs.i",
+                "sa",
+                "hook.u",
+                "ma.final",
+                "space",
+                "ddivider"
+            ]
         }
     ]
 }

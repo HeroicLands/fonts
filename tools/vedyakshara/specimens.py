@@ -23,6 +23,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / "tools"))
+import letters as L  # noqa: E402
 import strokes as S  # noqa: E402
 from render import label_font, latin_font  # noqa: E402
 
@@ -160,32 +161,12 @@ WORDS = [[0, 1], [3, 5, 2], [6, 0, 4], [1, 2, 5, 3], [5, 4]]
 
 # -- the dividers ------------------------------------------------------------------------------
 #
-# The knotless bar at rope pressure, standing inside the headline's top and the line: the
-# track starts DIV_Y above the line, and its height is the one that brings the square cut
-# at its top level with HEAD. The cap is measured from the outline rather than assumed, so
-# the bar follows any change to the reed. The double is two such bars DIV_GAP apart.
+# The knotless bar at rope pressure, standing between the line and the top of the headline, as
+# ``letters.py`` builds it for the font: one bar for the single divider, two DIV_GAP apart
+# for the double. The sheet and the font share that one construction.
 
-DIV_Y = 40.0
-DIV_GAP = 130.0
-
-
-def _div_h():
-    """The bar's ``h`` that puts the top of a rope-pressure divider's ink at HEAD."""
-    probe = S.shape("bar", 0, DIV_Y, h=1.0, knots=0, pressure=1.0)
-    top = DIV_Y + S.BAR_SPAN
-    cap = S.outline(probe.tracks).bounds[3] - top
-    return (S.HEAD - DIV_Y - cap) / S.BAR_SPAN
-
-
-DIV_H = _div_h()
-
-
-def divider(f, double=False):
-    """Tracks of the single or double divider with the first bar's axis at ``f``."""
-    tr = S.shape("bar", f, DIV_Y, h=DIV_H, knots=0, pressure=1.0).tracks
-    if double:
-        tr += S.shape("bar", f + DIV_GAP, DIV_Y, h=DIV_H, knots=0, pressure=1.0).tracks
-    return tr
+divider = L.divider_tracks
+DIV_GAP = L.DIV_GAP
 
 
 def ink_width(tracks):

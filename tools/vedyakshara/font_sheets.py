@@ -5,9 +5,13 @@
     .venv/bin/python tools/vedyakshara/font_sheets.py [--font fonts/VedyaksharaClassical-Regular.ttf]
 
 ``specimens/vedyakshara/text.png``: words and sample phrases from the Vedyari note,
-their code points stored in ``tools/texts/vedyakshara-classical.json``, shaped by HarfBuzz from the
-built font, at display size and at 48, 24 and 20 px, each after its roman spelling
-in Liberation Mono at the same size, with the shared x-height ruled across both.
+and a verse of two stanzas, the first closed by the single divider and the second
+by the double, their code points stored in ``tools/texts/vedyakshara-classical.json``,
+shaped by HarfBuzz from the built font. The words stand at display size, the verse
+at display size a stanza to a line, and everything at 48, 24 and 20 px after its
+roman spelling in Liberation Mono at the same size, with the shared x-height ruled
+across both. In the roman spelling, ``//`` stands for the single divider and ``***``
+for the double.
 Nothing here draws from the generator: what is shown is the font.
 """
 
@@ -34,16 +38,19 @@ WORDS = ["vedyara", "dvarna", "suryadvar", "rajepur", "chendra", "karmija", "shr
          "padmavali", "purnakala", "adanshreni", "foshu", "aisu", "ganoka-shalda"]
 PHRASES = ["agarana dulipati, vandikana.", "vedyaram tivayu, tarajisum.", "vastuna karmata vanisa?",
            "rituta samarvana ushti.", "bhaktir ushtami dulitara."]
+STANZAS = ["agarana dulipati, vandikana //", "vedyaram tivayu, tarajisum ***"]
+VERSE = " ".join(STANZAS)
 
 
 def sheet(out: Path, r: WrittenRenderer) -> Path:
     W = 2400
-    img = Image.new("RGB", (W, 3000), PAPER)
+    img = Image.new("RGB", (W, 6000), PAPER)
     d = ImageDraw.Draw(img)
     d.text((40, 30), "Vedyakshara Classical — the built font", fill=INK, font=label_font(46))
-    d.text((40, 94), "Vedyari words and the sample phrases of the Vedyari note, written in glyph codes "
-           "and shaped by HarfBuzz from fonts/VedyaksharaClassical-Regular.ttf.", fill=GREY, font=label_font(22))
-    texts = [" ".join(WORDS[:5]), " ".join(WORDS[5:10]), " ".join(WORDS[10:])] + PHRASES
+    d.text((40, 94), "Vedyari words and the sample phrases of the Vedyari note, and a verse closed by both dividers, "
+           "written in glyph codes and shaped by HarfBuzz from fonts/VedyaksharaClassical-Regular.ttf.", fill=GREY,
+           font=label_font(22))
+    texts = [" ".join(WORDS[:5]), " ".join(WORDS[5:10]), " ".join(WORDS[10:])] + PHRASES + [VERSE]
     y = 170
     size = 96
     x = 60
@@ -55,6 +62,11 @@ def sheet(out: Path, r: WrittenRenderer) -> Path:
         d.text((x, y + size + 70), w, fill=GREY, font=label_font(20))
         x += width + 80
     y += 260
+    for stanza in STANZAS:
+        r.text(img, 60, y + size, stanza, size, INK, direction="ltr")
+        d.text((60, y + size + 70), stanza, fill=GREY, font=label_font(20))
+        y += 210
+    y += 50
     for px in (48, 24, 20):
         for t in texts:
             base = y + px * 1.2

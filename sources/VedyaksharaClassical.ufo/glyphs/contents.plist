@@ -42,6 +42,10 @@
     <string>da.final.glif</string>
     <key>da.half</key>
     <string>da.half.glif</string>
+    <key>ddivider</key>
+    <string>ddivider.glif</string>
+    <key>divider</key>
+    <string>divider.glif</string>
     <key>dot</key>
     <string>dot.glif</string>
     <key>dra</key>

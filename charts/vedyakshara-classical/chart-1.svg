@@ -306,8 +306,16 @@
 <g fill="#161412"><path transform="translate(39.63 59.28) scale(0.05200 -0.05200)" d="M85 -34 67 -30Q60 -17 57.5 -20.5Q55 -24 55.0 -33.0Q55 -42 56.5 -45.0Q58 -48 60.5 -34.5Q63 -21 64.5 21.0Q66 63 66 144Q36 153 37.0 173.5Q38 194 45 218Q47 224 48.5 231.5Q50 239 53 246Q55 251 56.5 254.5Q58 258 62 261Q63 262 64.5 263.0Q66 264 66 265V316Q36 325 37.0 345.5Q38 366 45 390Q49 404 52.5 416.0Q56 428 66 437Q66 473 65.0 491.5Q64 510 64.0 520.5Q64 531 65.5 542.5Q67 554 73 576Q75 584 77.0 592.0Q79 600 83 607L101 603Q107 591 109.5 593.5Q112 596 112.0 603.5Q112 611 110.5 613.0Q109 615 107.0 602.0Q105 589 103.5 552.0Q102 515 102 443Q137 434 138.0 414.5Q139 395 131 366Q130 359 127.5 351.0Q125 343 122 335Q119 327 111 320L102 315Q101 304 101.5 293.0Q102 282 102 271Q137 263 138.0 243.0Q139 223 131 194Q127 180 122.5 164.5Q118 149 102 143Q102 105 103.0 85.5Q104 66 104.5 54.5Q105 43 103.0 31.5Q101 20 95 -3Q93 -10 91.5 -18.5Q90 -27 85 -34Z"/></g>
 <text x="44.0" y="95" text-anchor="middle" font-family="'Liberation Sans', sans-serif" font-size="12" fill="#6b665f">F0451</text>
 </g>
-<rect class="undrawn" x="490" y="314" width="88" height="104" fill="url(#hatch)"/>
-<rect class="undrawn" x="490" y="418" width="88" height="104" fill="url(#hatch)"/>
+<g class="drawn" id="cp-F0452" transform="translate(490 314)">
+<title>VEDYAKSHARA SINGLE DIVIDER SINGLE_DIVIDER U+F0452</title>
+<g fill="#161412"><path transform="translate(39.63 59.28) scale(0.05200 -0.05200)" d="M65 8V521V524L66 528L73 556L81 584L82 589L84 591L85 592L86 593L94 591L102 589L103 588V586V72V70L102 65L95 37L87 9L86 5L84 2L83 1L82 0L74 2L66 5L65 6Z"/></g>
+<text x="44.0" y="95" text-anchor="middle" font-family="'Liberation Sans', sans-serif" font-size="12" fill="#6b665f">F0452</text>
+</g>
+<g class="drawn" id="cp-F0453" transform="translate(490 418)">
+<title>VEDYAKSHARA DOUBLE DIVIDER DOUBLE_DIVIDER U+F0453</title>
+<g fill="#161412"><path transform="translate(36.25 59.28) scale(0.05200 -0.05200)" d="M65 8V521V524L66 528L73 556L81 584L82 589L84 591L85 592L86 593L94 591L102 589L103 588V586V72V70L102 65L95 37L87 9L86 5L84 2L83 1L82 0L74 2L66 5L65 6ZM195 8V521V524L196 528L203 556L211 584L212 589L214 591L215 592L216 593L224 591L232 589L233 588V586V72V70L232 65L225 37L217 9L216 5L214 2L213 1L212 0L204 2L196 5L195 6Z"/></g>
+<text x="44.0" y="95" text-anchor="middle" font-family="'Liberation Sans', sans-serif" font-size="12" fill="#6b665f">F0453</text>
+</g>
 <rect class="undrawn" x="490" y="522" width="88" height="104" fill="url(#hatch)"/>
 <rect class="undrawn" x="490" y="626" width="88" height="104" fill="url(#hatch)"/>
 <rect class="undrawn" x="490" y="730" width="88" height="104" fill="url(#hatch)"/>

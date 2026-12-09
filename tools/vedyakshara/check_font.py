@@ -5,10 +5,10 @@
     .venv/bin/python tools/vedyakshara/check_font.py [fonts/VedyaksharaClassical-Regular.ttf]
 
 - **The character map** is exactly the encoding: the consonants, the independent
-  vowels, the vowel signs, the cut, the soft dot, the digits and the two bars on
-  their code points, the space, the default-ignorables on one empty glyph, and
-  every code point of the Latin ranges on the box (tools/notdef_box.py), so a Latin
-  letter prints the box.
+  vowels, the vowel signs, the cut, the soft dot, the digits, the two bars and
+  the two dividers on their code points, the space, the default-ignorables on one
+  empty glyph, and every code point of the Latin ranges on the box
+  (tools/notdef_box.py), so a Latin letter prints the box.
 - **The glyphs.** Every glyph but the space and the ignorables has an outline.
   Every consonant, _fa_ and fused sign has its half and final forms, and every one
   but _ra_, the fused signs ending in _r_ and the consonants that fuse with _r_ its
@@ -20,6 +20,12 @@
   form before _ra_. Each flag and hook stands at its sign's anchor, and each hook's
   neck reaches the lowest ink of the body above it. A vowel sign, the cut or the
   soft dot after a space is the box. The ignorables shape to nothing.
+- **The dividers.** The single and the double divider each map to a glyph of
+  their own, with ink that stands between the line and the top of _ka_'s
+  headline and an advance of its own. The single divider is one bar, the double
+  two, and no two of the dividers and the bars share an outline. A sign with the
+  cut before either divider is its final form, a divider shapes to itself, and a
+  vowel sign or the cut after either is the box.
 - **The name table** carries the licence, and the .woff2 beside the .ttf carries
   the same glyphs.
 """
@@ -76,6 +82,57 @@ def touches(glyphset, name, x, y) -> bool:
         if pen.getResult():
             return True
     return False
+
+
+DIVIDERS = ("divider", "ddivider")
+BARS = ("pause", "stop")
+
+
+def outline_of(glyf, name):
+    """The glyph's points, contour ends and flags, to tell two outlines apart."""
+    g = glyf[name]
+    coords, ends, flags = g.getCoordinates(glyf)
+    return list(coords), list(ends), bytes(flags)
+
+
+def check_dividers(font, hbf, order, char) -> list[str]:
+    """The single and the double divider: drawn, placed, spaced and shaped as points."""
+    problems = []
+    glyf, hmtx = font["glyf"], font["hmtx"]
+    head = glyf["ka"].yMax  # the top of the headline
+    for name in DIVIDERS:
+        g = glyf[name]
+        adv, lsb = hmtx[name]
+        if g.numberOfContours == 0:
+            problems.append(f"{name} has no outline")
+            continue
+        if g.yMin < 0 or g.yMax > head:
+            problems.append(f"{name}: ink runs from {g.yMin} to {g.yMax}, outside the line and the headline top {head}")
+        if lsb <= 0 or g.xMax >= adv:
+            problems.append(f"{name}: ink from {g.xMin} to {g.xMax} is not inside its advance {adv}")
+    if problems:
+        return problems
+    single, double = glyf["divider"].numberOfContours, glyf["ddivider"].numberOfContours
+    if double != 2 * single:
+        problems.append(f"the double divider has {double} contours, expected twice the single divider's {single}")
+    if hmtx["ddivider"][0] <= hmtx["divider"][0]:
+        problems.append(f"the double divider's advance {hmtx['ddivider'][0]} is not wider than the single's "
+                        f"{hmtx['divider'][0]}")
+    points = DIVIDERS + BARS
+    for i, a in enumerate(points):
+        for b in points[i + 1:]:
+            if outline_of(glyf, a) == outline_of(glyf, b):
+                problems.append(f"{a} and {b} share one outline")
+
+    cut, la = char["cut"], char["la"]
+    for name in DIVIDERS:
+        mark = char[name]
+        for text, expect in ((mark, [name]), (la + cut + mark, ["la.final", name]),
+                             (mark + char["vs.i"], [name, notdef_box.BOX]), (mark + cut, [name, notdef_box.BOX])):
+            got = names(hbf, order, text)
+            if got != expect:
+                problems.append(f"{name} in place shapes to {got}, expected {expect}")
+    return problems
 
 
 def check(path: Path) -> list[str]:
@@ -187,6 +244,8 @@ def check(path: Path) -> list[str]:
         got = names(hbf, order, " " + char[m])
         if got != ["space", notdef_box.BOX]:
             problems.append(f"{m} after a space shapes to {got}, expected the box")
+
+    problems += check_dividers(font, hbf, order, char)
 
     ign = "".join(chr(int(c[2:], 16)) for c in enc["ignorables"]["codepoints"])
     buf = hb.Buffer()

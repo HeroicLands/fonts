@@ -15374,6 +15374,20 @@
                     "kind": "point"
                 },
                 {
+                    "codepoint": "U+F0452",
+                    "name": "VEDYAKSHARA SINGLE DIVIDER",
+                    "code": "SINGLE_DIVIDER",
+                    "glyph": "divider",
+                    "kind": "point"
+                },
+                {
+                    "codepoint": "U+F0453",
+                    "name": "VEDYAKSHARA DOUBLE DIVIDER",
+                    "code": "DOUBLE_DIVIDER",
+                    "glyph": "ddivider",
+                    "kind": "point"
+                },
+                {
                     "codepoint": "U+E0118",
                     "code": "SOUND_A",
                     "glyph": "shared.invisible",
