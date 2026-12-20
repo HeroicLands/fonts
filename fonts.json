@@ -13165,6 +13165,405 @@
                     "kind": "character"
                 },
                 {
+                    "codepoint": "U+F111F",
+                    "name": "TENG CHOU CHARACTER HEI",
+                    "code": "HEI",
+                    "glyph": "tc.hei",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F1120",
+                    "name": "TENG CHOU CHARACTER CHYE",
+                    "code": "CHYE",
+                    "glyph": "tc.chye",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F1121",
+                    "name": "TENG CHOU CHARACTER DAN",
+                    "code": "DAN",
+                    "glyph": "tc.dan",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F1122",
+                    "name": "TENG CHOU CHARACTER DIN",
+                    "code": "DIN",
+                    "glyph": "tc.din",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F1123",
+                    "name": "TENG CHOU CHARACTER DENG",
+                    "code": "DENG",
+                    "glyph": "tc.deng",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F1124",
+                    "name": "TENG CHOU CHARACTER FO",
+                    "code": "FO",
+                    "glyph": "tc.fo",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F1125",
+                    "name": "TENG CHOU CHARACTER MAU",
+                    "code": "MAU",
+                    "glyph": "tc.mau",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F1126",
+                    "name": "TENG CHOU CHARACTER MWI",
+                    "code": "MWI",
+                    "glyph": "tc.mwi",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F1127",
+                    "name": "TENG CHOU CHARACTER MYAU",
+                    "code": "MYAU",
+                    "glyph": "tc.myau",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F1128",
+                    "name": "TENG CHOU CHARACTER NWEN",
+                    "code": "NWEN",
+                    "glyph": "tc.nwen",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F1129",
+                    "name": "TENG CHOU CHARACTER BONG",
+                    "code": "BONG",
+                    "glyph": "tc.bong",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F112A",
+                    "name": "TENG CHOU CHARACTER BYAU",
+                    "code": "BYAU",
+                    "glyph": "tc.byau",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F112B",
+                    "name": "TENG CHOU CHARACTER GENG",
+                    "code": "GENG",
+                    "glyph": "tc.geng",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F112C",
+                    "name": "TENG CHOU CHARACTER GONG",
+                    "code": "GONG",
+                    "glyph": "tc.gong",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F112D",
+                    "name": "TENG CHOU CHARACTER GYAU",
+                    "code": "GYAU",
+                    "glyph": "tc.gyau",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F112E",
+                    "name": "TENG CHOU CHARACTER KEI",
+                    "code": "KEI",
+                    "glyph": "tc.kei",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F112F",
+                    "name": "TENG CHOU CHARACTER KAN",
+                    "code": "KAN",
+                    "glyph": "tc.kan",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F1130",
+                    "name": "TENG CHOU CHARACTER KING",
+                    "code": "KING",
+                    "glyph": "tc.king",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F1131",
+                    "name": "TENG CHOU CHARACTER KYAU",
+                    "code": "KYAU",
+                    "glyph": "tc.kyau",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F1132",
+                    "name": "TENG CHOU CHARACTER FAU",
+                    "code": "FAU",
+                    "glyph": "tc.fau",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F1133",
+                    "name": "TENG CHOU CHARACTER FWI",
+                    "code": "FWI",
+                    "glyph": "tc.fwi",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F1134",
+                    "name": "TENG CHOU CHARACTER FYE",
+                    "code": "FYE",
+                    "glyph": "tc.fye",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F1135",
+                    "name": "TENG CHOU CHARACTER FAN",
+                    "code": "FAN",
+                    "glyph": "tc.fan",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F1136",
+                    "name": "TENG CHOU CHARACTER FING",
+                    "code": "FING",
+                    "glyph": "tc.fing",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F1137",
+                    "name": "TENG CHOU CHARACTER FWEN",
+                    "code": "FWEN",
+                    "glyph": "tc.fwen",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F1138",
+                    "name": "TENG CHOU CHARACTER FYAU",
+                    "code": "FYAU",
+                    "glyph": "tc.fyau",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F1139",
+                    "name": "TENG CHOU CHARACTER BAI",
+                    "code": "BAI",
+                    "glyph": "tc.bai",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F113A",
+                    "name": "TENG CHOU CHARACTER SWO",
+                    "code": "SWO",
+                    "glyph": "tc.swo",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F113B",
+                    "name": "TENG CHOU CHARACTER FIN",
+                    "code": "FIN",
+                    "glyph": "tc.fin",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F113C",
+                    "name": "TENG CHOU CHARACTER SONG",
+                    "code": "SONG",
+                    "glyph": "tc.song",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F113D",
+                    "name": "TENG CHOU CHARACTER SHING",
+                    "code": "SHING",
+                    "glyph": "tc.shing",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F113E",
+                    "name": "TENG CHOU CHARACTER BYE",
+                    "code": "BYE",
+                    "glyph": "tc.bye",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F113F",
+                    "name": "TENG CHOU CHARACTER TYAU",
+                    "code": "TYAU",
+                    "glyph": "tc.tyau",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F1140",
+                    "name": "TENG CHOU CHARACTER CHO",
+                    "code": "CHO",
+                    "glyph": "tc.cho",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F1141",
+                    "name": "TENG CHOU CHARACTER CHA",
+                    "code": "CHA",
+                    "glyph": "tc.cha",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F1142",
+                    "name": "TENG CHOU CHARACTER SHONG",
+                    "code": "SHONG",
+                    "glyph": "tc.shong",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F1143",
+                    "name": "TENG CHOU CHARACTER RYE",
+                    "code": "RYE",
+                    "glyph": "tc.rye",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F1144",
+                    "name": "TENG CHOU CHARACTER HYAU",
+                    "code": "HYAU",
+                    "glyph": "tc.hyau",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F1145",
+                    "name": "TENG CHOU CHARACTER JAI",
+                    "code": "JAI",
+                    "glyph": "tc.jai",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F1146",
+                    "name": "TENG CHOU CHARACTER GWAN",
+                    "code": "GWAN",
+                    "glyph": "tc.gwan",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F1147",
+                    "name": "TENG CHOU CHARACTER GIN",
+                    "code": "GIN",
+                    "glyph": "tc.gin",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F1148",
+                    "name": "TENG CHOU CHARACTER DYE",
+                    "code": "DYE",
+                    "glyph": "tc.dye",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F1149",
+                    "name": "TENG CHOU CHARACTER FI",
+                    "code": "FI",
+                    "glyph": "tc.fi",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F114A",
+                    "name": "TENG CHOU CHARACTER FWO",
+                    "code": "FWO",
+                    "glyph": "tc.fwo",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F114B",
+                    "name": "TENG CHOU CHARACTER MYE",
+                    "code": "MYE",
+                    "glyph": "tc.mye",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F114C",
+                    "name": "TENG CHOU CHARACTER DYAU",
+                    "code": "DYAU",
+                    "glyph": "tc.dyau",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F114D",
+                    "name": "TENG CHOU CHARACTER NYAU",
+                    "code": "NYAU",
+                    "glyph": "tc.nyau",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F114E",
+                    "name": "TENG CHOU CHARACTER GWING",
+                    "code": "GWING",
+                    "glyph": "tc.gwing",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F114F",
+                    "name": "TENG CHOU CHARACTER MAN",
+                    "code": "MAN",
+                    "glyph": "tc.man",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F1150",
+                    "name": "TENG CHOU CHARACTER DING",
+                    "code": "DING",
+                    "glyph": "tc.ding",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F1151",
+                    "name": "TENG CHOU CHARACTER TWO",
+                    "code": "TWO",
+                    "glyph": "tc.two",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F1152",
+                    "name": "TENG CHOU CHARACTER ZHWI",
+                    "code": "ZHWI",
+                    "glyph": "tc.zhwi",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F1153",
+                    "name": "TENG CHOU CHARACTER GWEI",
+                    "code": "GWEI",
+                    "glyph": "tc.gwei",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F1154",
+                    "name": "TENG CHOU CHARACTER GWAU",
+                    "code": "GWAU",
+                    "glyph": "tc.gwau",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F1155",
+                    "name": "TENG CHOU CHARACTER GWAI",
+                    "code": "GWAI",
+                    "glyph": "tc.gwai",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F1156",
+                    "name": "TENG CHOU CHARACTER GWA",
+                    "code": "GWA",
+                    "glyph": "tc.gwa",
+                    "kind": "character"
+                },
+                {
+                    "codepoint": "U+F1157",
+                    "name": "TENG CHOU CHARACTER FENG",
+                    "code": "FENG",
+                    "glyph": "tc.feng",
+                    "kind": "character"
+                },
+                {
                     "codepoint": "U+F2000",
                     "name": "TENG CHOU SYLLABLE A",
                     "code": "a",

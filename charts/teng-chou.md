@@ -1,6 +1,6 @@
 # Teng Chou
 
-374 characters, U+F1000 to U+F2056, in the font `Teng Chou`.
+431 characters, U+F1000 to U+F2056, in the font `Teng Chou`.
 
 ## Code chart
 
@@ -302,6 +302,63 @@
 | TENG CHOU CHARACTER TSO | `TSO` | ![U+F111C](teng-chou/glyphs/U+F111C.svg) | U+F111C | `&#987420;` | `&#xF111C;` |
 | TENG CHOU CHARACTER GAU | `GAU` | ![U+F111D](teng-chou/glyphs/U+F111D.svg) | U+F111D | `&#987421;` | `&#xF111D;` |
 | TENG CHOU CHARACTER GEI | `GEI` | ![U+F111E](teng-chou/glyphs/U+F111E.svg) | U+F111E | `&#987422;` | `&#xF111E;` |
+| TENG CHOU CHARACTER HEI | `HEI` | ![U+F111F](teng-chou/glyphs/U+F111F.svg) | U+F111F | `&#987423;` | `&#xF111F;` |
+| TENG CHOU CHARACTER CHYE | `CHYE` | ![U+F1120](teng-chou/glyphs/U+F1120.svg) | U+F1120 | `&#987424;` | `&#xF1120;` |
+| TENG CHOU CHARACTER DAN | `DAN` | ![U+F1121](teng-chou/glyphs/U+F1121.svg) | U+F1121 | `&#987425;` | `&#xF1121;` |
+| TENG CHOU CHARACTER DIN | `DIN` | ![U+F1122](teng-chou/glyphs/U+F1122.svg) | U+F1122 | `&#987426;` | `&#xF1122;` |
+| TENG CHOU CHARACTER DENG | `DENG` | ![U+F1123](teng-chou/glyphs/U+F1123.svg) | U+F1123 | `&#987427;` | `&#xF1123;` |
+| TENG CHOU CHARACTER FO | `FO` | ![U+F1124](teng-chou/glyphs/U+F1124.svg) | U+F1124 | `&#987428;` | `&#xF1124;` |
+| TENG CHOU CHARACTER MAU | `MAU` | ![U+F1125](teng-chou/glyphs/U+F1125.svg) | U+F1125 | `&#987429;` | `&#xF1125;` |
+| TENG CHOU CHARACTER MWI | `MWI` | ![U+F1126](teng-chou/glyphs/U+F1126.svg) | U+F1126 | `&#987430;` | `&#xF1126;` |
+| TENG CHOU CHARACTER MYAU | `MYAU` | ![U+F1127](teng-chou/glyphs/U+F1127.svg) | U+F1127 | `&#987431;` | `&#xF1127;` |
+| TENG CHOU CHARACTER NWEN | `NWEN` | ![U+F1128](teng-chou/glyphs/U+F1128.svg) | U+F1128 | `&#987432;` | `&#xF1128;` |
+| TENG CHOU CHARACTER BONG | `BONG` | ![U+F1129](teng-chou/glyphs/U+F1129.svg) | U+F1129 | `&#987433;` | `&#xF1129;` |
+| TENG CHOU CHARACTER BYAU | `BYAU` | ![U+F112A](teng-chou/glyphs/U+F112A.svg) | U+F112A | `&#987434;` | `&#xF112A;` |
+| TENG CHOU CHARACTER GENG | `GENG` | ![U+F112B](teng-chou/glyphs/U+F112B.svg) | U+F112B | `&#987435;` | `&#xF112B;` |
+| TENG CHOU CHARACTER GONG | `GONG` | ![U+F112C](teng-chou/glyphs/U+F112C.svg) | U+F112C | `&#987436;` | `&#xF112C;` |
+| TENG CHOU CHARACTER GYAU | `GYAU` | ![U+F112D](teng-chou/glyphs/U+F112D.svg) | U+F112D | `&#987437;` | `&#xF112D;` |
+| TENG CHOU CHARACTER KEI | `KEI` | ![U+F112E](teng-chou/glyphs/U+F112E.svg) | U+F112E | `&#987438;` | `&#xF112E;` |
+| TENG CHOU CHARACTER KAN | `KAN` | ![U+F112F](teng-chou/glyphs/U+F112F.svg) | U+F112F | `&#987439;` | `&#xF112F;` |
+| TENG CHOU CHARACTER KING | `KING` | ![U+F1130](teng-chou/glyphs/U+F1130.svg) | U+F1130 | `&#987440;` | `&#xF1130;` |
+| TENG CHOU CHARACTER KYAU | `KYAU` | ![U+F1131](teng-chou/glyphs/U+F1131.svg) | U+F1131 | `&#987441;` | `&#xF1131;` |
+| TENG CHOU CHARACTER FAU | `FAU` | ![U+F1132](teng-chou/glyphs/U+F1132.svg) | U+F1132 | `&#987442;` | `&#xF1132;` |
+| TENG CHOU CHARACTER FWI | `FWI` | ![U+F1133](teng-chou/glyphs/U+F1133.svg) | U+F1133 | `&#987443;` | `&#xF1133;` |
+| TENG CHOU CHARACTER FYE | `FYE` | ![U+F1134](teng-chou/glyphs/U+F1134.svg) | U+F1134 | `&#987444;` | `&#xF1134;` |
+| TENG CHOU CHARACTER FAN | `FAN` | ![U+F1135](teng-chou/glyphs/U+F1135.svg) | U+F1135 | `&#987445;` | `&#xF1135;` |
+| TENG CHOU CHARACTER FING | `FING` | ![U+F1136](teng-chou/glyphs/U+F1136.svg) | U+F1136 | `&#987446;` | `&#xF1136;` |
+| TENG CHOU CHARACTER FWEN | `FWEN` | ![U+F1137](teng-chou/glyphs/U+F1137.svg) | U+F1137 | `&#987447;` | `&#xF1137;` |
+| TENG CHOU CHARACTER FYAU | `FYAU` | ![U+F1138](teng-chou/glyphs/U+F1138.svg) | U+F1138 | `&#987448;` | `&#xF1138;` |
+| TENG CHOU CHARACTER BAI | `BAI` | ![U+F1139](teng-chou/glyphs/U+F1139.svg) | U+F1139 | `&#987449;` | `&#xF1139;` |
+| TENG CHOU CHARACTER SWO | `SWO` | ![U+F113A](teng-chou/glyphs/U+F113A.svg) | U+F113A | `&#987450;` | `&#xF113A;` |
+| TENG CHOU CHARACTER FIN | `FIN` | ![U+F113B](teng-chou/glyphs/U+F113B.svg) | U+F113B | `&#987451;` | `&#xF113B;` |
+| TENG CHOU CHARACTER SONG | `SONG` | ![U+F113C](teng-chou/glyphs/U+F113C.svg) | U+F113C | `&#987452;` | `&#xF113C;` |
+| TENG CHOU CHARACTER SHING | `SHING` | ![U+F113D](teng-chou/glyphs/U+F113D.svg) | U+F113D | `&#987453;` | `&#xF113D;` |
+| TENG CHOU CHARACTER BYE | `BYE` | ![U+F113E](teng-chou/glyphs/U+F113E.svg) | U+F113E | `&#987454;` | `&#xF113E;` |
+| TENG CHOU CHARACTER TYAU | `TYAU` | ![U+F113F](teng-chou/glyphs/U+F113F.svg) | U+F113F | `&#987455;` | `&#xF113F;` |
+| TENG CHOU CHARACTER CHO | `CHO` | ![U+F1140](teng-chou/glyphs/U+F1140.svg) | U+F1140 | `&#987456;` | `&#xF1140;` |
+| TENG CHOU CHARACTER CHA | `CHA` | ![U+F1141](teng-chou/glyphs/U+F1141.svg) | U+F1141 | `&#987457;` | `&#xF1141;` |
+| TENG CHOU CHARACTER SHONG | `SHONG` | ![U+F1142](teng-chou/glyphs/U+F1142.svg) | U+F1142 | `&#987458;` | `&#xF1142;` |
+| TENG CHOU CHARACTER RYE | `RYE` | ![U+F1143](teng-chou/glyphs/U+F1143.svg) | U+F1143 | `&#987459;` | `&#xF1143;` |
+| TENG CHOU CHARACTER HYAU | `HYAU` | ![U+F1144](teng-chou/glyphs/U+F1144.svg) | U+F1144 | `&#987460;` | `&#xF1144;` |
+| TENG CHOU CHARACTER JAI | `JAI` | ![U+F1145](teng-chou/glyphs/U+F1145.svg) | U+F1145 | `&#987461;` | `&#xF1145;` |
+| TENG CHOU CHARACTER GWAN | `GWAN` | ![U+F1146](teng-chou/glyphs/U+F1146.svg) | U+F1146 | `&#987462;` | `&#xF1146;` |
+| TENG CHOU CHARACTER GIN | `GIN` | ![U+F1147](teng-chou/glyphs/U+F1147.svg) | U+F1147 | `&#987463;` | `&#xF1147;` |
+| TENG CHOU CHARACTER DYE | `DYE` | ![U+F1148](teng-chou/glyphs/U+F1148.svg) | U+F1148 | `&#987464;` | `&#xF1148;` |
+| TENG CHOU CHARACTER FI | `FI` | ![U+F1149](teng-chou/glyphs/U+F1149.svg) | U+F1149 | `&#987465;` | `&#xF1149;` |
+| TENG CHOU CHARACTER FWO | `FWO` | ![U+F114A](teng-chou/glyphs/U+F114A.svg) | U+F114A | `&#987466;` | `&#xF114A;` |
+| TENG CHOU CHARACTER MYE | `MYE` | ![U+F114B](teng-chou/glyphs/U+F114B.svg) | U+F114B | `&#987467;` | `&#xF114B;` |
+| TENG CHOU CHARACTER DYAU | `DYAU` | ![U+F114C](teng-chou/glyphs/U+F114C.svg) | U+F114C | `&#987468;` | `&#xF114C;` |
+| TENG CHOU CHARACTER NYAU | `NYAU` | ![U+F114D](teng-chou/glyphs/U+F114D.svg) | U+F114D | `&#987469;` | `&#xF114D;` |
+| TENG CHOU CHARACTER GWING | `GWING` | ![U+F114E](teng-chou/glyphs/U+F114E.svg) | U+F114E | `&#987470;` | `&#xF114E;` |
+| TENG CHOU CHARACTER MAN | `MAN` | ![U+F114F](teng-chou/glyphs/U+F114F.svg) | U+F114F | `&#987471;` | `&#xF114F;` |
+| TENG CHOU CHARACTER DING | `DING` | ![U+F1150](teng-chou/glyphs/U+F1150.svg) | U+F1150 | `&#987472;` | `&#xF1150;` |
+| TENG CHOU CHARACTER TWO | `TWO` | ![U+F1151](teng-chou/glyphs/U+F1151.svg) | U+F1151 | `&#987473;` | `&#xF1151;` |
+| TENG CHOU CHARACTER ZHWI | `ZHWI` | ![U+F1152](teng-chou/glyphs/U+F1152.svg) | U+F1152 | `&#987474;` | `&#xF1152;` |
+| TENG CHOU CHARACTER GWEI | `GWEI` | ![U+F1153](teng-chou/glyphs/U+F1153.svg) | U+F1153 | `&#987475;` | `&#xF1153;` |
+| TENG CHOU CHARACTER GWAU | `GWAU` | ![U+F1154](teng-chou/glyphs/U+F1154.svg) | U+F1154 | `&#987476;` | `&#xF1154;` |
+| TENG CHOU CHARACTER GWAI | `GWAI` | ![U+F1155](teng-chou/glyphs/U+F1155.svg) | U+F1155 | `&#987477;` | `&#xF1155;` |
+| TENG CHOU CHARACTER GWA | `GWA` | ![U+F1156](teng-chou/glyphs/U+F1156.svg) | U+F1156 | `&#987478;` | `&#xF1156;` |
+| TENG CHOU CHARACTER FENG | `FENG` | ![U+F1157](teng-chou/glyphs/U+F1157.svg) | U+F1157 | `&#987479;` | `&#xF1157;` |
 
 ### Syllables
 

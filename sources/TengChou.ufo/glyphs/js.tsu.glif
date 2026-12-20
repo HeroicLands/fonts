@@ -6,11 +6,11 @@
     <contour>
       <point x="248" y="114"/>
       <point x="233" y="118"/>
-      <point x="220" y="111" type="curve"/>
+      <point x="220" y="112" type="curve"/>
       <point x="239" y="92"/>
       <point x="270" y="75"/>
       <point x="295" y="66" type="curve"/>
-      <point x="306" y="62"/>
+      <point x="306" y="63"/>
       <point x="317" y="58"/>
       <point x="327" y="66" type="curve"/>
       <point x="329" y="76"/>
@@ -19,14 +19,14 @@
       <point x="312" y="207"/>
       <point x="312" y="325"/>
       <point x="317" y="442" type="curve"/>
-      <point x="319" y="480"/>
+      <point x="319" y="479"/>
       <point x="321" y="517"/>
       <point x="324" y="554" type="curve"/>
       <point x="324" y="564"/>
       <point x="329" y="600"/>
       <point x="328" y="607" type="curve"/>
       <point x="324" y="626"/>
-      <point x="271" y="664"/>
+      <point x="271" y="663"/>
       <point x="252" y="649" type="curve"/>
       <point x="251" y="642"/>
       <point x="253" y="640"/>
@@ -47,23 +47,23 @@
       <point x="401" y="344" type="curve"/>
       <point x="447" y="336"/>
       <point x="493" y="337"/>
-      <point x="540" y="333" type="curve"/>
-      <point x="553" y="332"/>
+      <point x="539" y="333" type="curve"/>
+      <point x="552" y="332"/>
       <point x="565" y="330"/>
       <point x="578" y="327" type="curve"/>
       <point x="586" y="325"/>
       <point x="594" y="322"/>
-      <point x="603" y="322" type="curve"/>
+      <point x="602" y="322" type="curve"/>
       <point x="615" y="322"/>
       <point x="643" y="341"/>
       <point x="658" y="345" type="curve"/>
       <point x="644" y="350"/>
       <point x="627" y="354"/>
       <point x="613" y="358" type="curve"/>
-      <point x="579" y="368"/>
+      <point x="578" y="368"/>
       <point x="548" y="378"/>
       <point x="512" y="380" type="curve"/>
-      <point x="480" y="381"/>
+      <point x="479" y="381"/>
       <point x="447" y="379"/>
       <point x="415" y="379" type="curve"/>
       <point x="402" y="380"/>

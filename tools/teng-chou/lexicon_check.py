@@ -14,7 +14,7 @@ the forms the lexicon gives; with ``--thalorna <checkout> --write`` it rewrites
 the table from the lexicon.
 
 The one character with no lexicon root is ``wuo`` (U+F1024), the Jurthati warrior
-character; it is the only character absent from the table.
+character; it is the only character below the tally absent from the table.
 """
 
 from __future__ import annotations
@@ -36,6 +36,12 @@ LEXICON = "assets/content/Skills/Languages/Tantsou_Language.md"
 ENCODING = "tanttengchouenc"
 FIRST, LAST = 0xF1000, 0xF1FFF
 UNROOTED = {"U+F1024": "wuo"}
+TALLY, AFTER_TALLY = 0xF10D5, 0xF10DA
+
+
+def codepoint(index: int) -> int:
+    """The code point of the character at ``index`` in ``characters.py``: the tally's five stages stand between."""
+    return FIRST + index if FIRST + index < TALLY else AFTER_TALLY + index - (TALLY - FIRST)
 
 
 def lexicon_forms(checkout: Path) -> dict[str, str]:
@@ -56,7 +62,7 @@ def lexicon_forms(checkout: Path) -> dict[str, str]:
 
 def check_table(pairs: dict[str, str]) -> list[str]:
     problems = []
-    names = {f"U+{FIRST + i:X}": c.morpheme for i, c in enumerate(characters.CHARACTERS)}
+    names = {f"U+{codepoint(i):X}": c.morpheme for i, c in enumerate(characters.CHARACTERS)}
     for cp, form in pairs.items():
         if names.get(cp) != form:
             problems.append(f"{TABLE.name}: error: {cp} is the lexicon root {form}, the character there is {names.get(cp)}")

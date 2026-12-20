@@ -455,7 +455,7 @@ components: `{fire}` is a pictograph, `⿰{sun}{moon}` a meaning compound,
 `⿰{water}‹mong›` a meaning component beside a sound component. The layout engine,
 `tools/teng-chou/layout.py`, reads the formula, divides the square between its
 parts, fits each part to its share, applies the contextual stroke rules and lays
-the brush along the result. `tools/teng-chou/characters.py` holds the 282
+the brush along the result. `tools/teng-chou/characters.py` holds the 339
 characters as formulas, with the Tantsou lexicon's gloss for each, in the order of
 their code points.
 
@@ -484,9 +484,9 @@ A formula that is a meaning compound's own formula is that compound, so _leng_ i
 drawn the same alone and inside _seng_ and _re_. A compound drawn stroke by stroke,
 _wai_ (ten), stands as its own drawing.
 
-The 282 characters use these layouts: ⿰ 181 (175 meaning and sound, 6 meaning
-compounds), ⿱ 56, a single component 27, ⿺ 6, ⿵ 4, ⿸ 3, ⿳ 2, ⿴ 2 and ⿻ 1.
-Left-right and top-bottom carry 84% of the set, and every enclosure is rare.
+The 339 characters use these layouts: ⿰ 221 (213 meaning and sound, 8 meaning
+compounds), ⿱ 69, a single component 27, ⿺ 8, ⿸ 5, ⿵ 4, ⿳ 2, ⿴ 2 and ⿻ 1.
+Left-right and top-bottom carry 86% of the set, and every enclosure is rare.
 
 ### Boxes
 
@@ -586,12 +586,14 @@ Two characters are set by their data rather than by an override:
 
 ### The character set
 
-282 characters: the 87 roots Tantsou had, the 109 roots of the core vocabulary,
+339 characters: the 87 roots Tantsou had, the 109 roots of the core vocabulary,
 17 roots that exist to write foreign names, the 67 roots of the extended
-vocabulary, 48 content roots and 19 grammar words, and the 2 roots the Tantsou verse
-needs, _gau_ (stone) and _gei_ (to seek). By kind, 27 are pictographs,
-26 meaning compounds and 229 a meaning component with a sound component. A
-character carries 2 to 15 strokes, 9 at the median. `tools/teng-chou/guard.py`
+vocabulary, 48 content roots and 19 grammar words, the 2 roots the Tantsou verse
+needs, _gau_ (stone) and _gei_ (to seek), 45 lexicon roots of feeling, quality,
+action and common things, from _hei_ (joy) to _mye_ (full), and 12 roots of office,
+place and people, from _dyau_ (to break) to _feng_ (the Senali). By kind, 27 are
+pictographs, 28 meaning compounds and 284 a meaning component with a sound
+component. A character carries 2 to 16 strokes, 9 at the median. `tools/teng-chou/guard.py`
 sets the passages of `tools/teng-chou/texts.py` through the built font, horizontally
 and in columns, and fails a character with no code point or a line that does not
 shape to exactly its characters. No two characters share a formula, and
@@ -708,8 +710,9 @@ The whole UFO, and the font built from it, is regenerated together.
   within 1.2 units, about a fifth of the points the polygon had.
 - **Code points.** The first 213 characters stand at U+F1000 to U+F10D4, the five
   stages of the tally at U+F10D5 to U+F10D9, and every later character from
-  U+F10DA (the 67 of the extended vocabulary fill U+F10DA to U+F111C, and _gau_ and
-  _gei_ stand at U+F111D and U+F111E); the syllabary starts at U+F2000. Each follows the order of its data
+  U+F10DA (the 67 of the extended vocabulary fill U+F10DA to U+F111C, _gau_ and
+  _gei_ stand at U+F111D and U+F111E, the 45 lexicon roots fill U+F111F to
+  U+F114B, and the 12 that follow fill U+F114C to U+F1157); the syllabary starts at U+F2000. Each follows the order of its data
   file, so a new character or sign is added at the end of its file and none is
   renumbered. Glyphs are
   `tc.<morpheme>`, `tc.tally1` to `tc.tally5` and `js.<syllable>`; names are
