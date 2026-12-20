@@ -3,9 +3,10 @@ name: Build and release
 # The only GitHub workflow. GitHub mirrors Gitea, so a `v<version>` tag pushed
 # on Gitea arrives here. This workflow builds the fonts from that tag and cuts
 # the GitHub Release with what it built attached: every font as TrueType and
-# WOFF2, `fonts-<version>.zip` with its `.sha256` (the file consumers pin),
-# `charts.zip`, and the README sample images and specimen pages. It does not
-# publish to npm; the package receives no new versions (HeroicLands/fonts#227).
+# WOFF2, `fonts-<version>.zip` with its `.sha256` (the file consumers pin), and
+# `fonts-<version>.pdf` (the text specimens and every character with its code
+# point). It does not publish to npm; the package receives no new versions
+# (HeroicLands/fonts#227).
 # Every check runs on Gitea before the tag exists.
 #
 # Run by hand (workflow_dispatch) with no tag it builds and packs everything the
@@ -89,6 +90,14 @@ jobs:
                       --version "${{ steps.version.outputs.version }}" \
                       --out "$RUNNER_TEMP/release-assets"
                   cat "$RUNNER_TEMP/release-assets/fonts-${{ steps.version.outputs.version }}.zip.sha256"
+
+            - name: Build the PDF of specimens and code charts
+              env:
+                  SOURCE_DATE_EPOCH: 1767225600
+              run: |
+                  .venv/bin/python tools/fonts_pdf.py \
+                      --version "${{ steps.version.outputs.version }}" \
+                      --out "$RUNNER_TEMP/release-assets"
 
             - name: Keep the files of a rehearsal
               if: ${{ steps.version.outputs.tag == '' }}

@@ -13,11 +13,11 @@ Writes to the output directory:
   package was (``fonts.json``, ``fonts.css``, ``fonts/``), so an extracted copy
   can stand in for an installed package. It is the file consumers pin, so it
   holds nothing a build does not read.
-- ``charts.zip``: the charts, which are large and which consumers do not fetch.
-- every README sample (``specimens/readme/*.png``) and specimen page
-  (``specimens/pages/*``) as a flat file, so the README can link to them.
 
-The zips are deterministic: members are sorted, timestamps are fixed to
+The PDF of every character and the text specimens is written by
+``tools/fonts_pdf.py``, not here.
+
+The zip is deterministic: members are sorted, timestamps are fixed to
 ``SOURCE_DATE_EPOCH`` (default 2026-01-01) and permissions are normalised, so
 the checksum of a given tree does not depend on the machine.
 """
@@ -27,7 +27,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import os
-import shutil
 import sys
 import time
 import zipfile
@@ -38,8 +37,6 @@ ROOT = Path(__file__).resolve().parent.parent
 # The zip's top-level members. fonts.json is the manifest package-build reads.
 FILES = ["fonts.json", "fonts.css", "LICENSE", "README.md"]
 TREES = ["fonts"]
-FLAT = ["specimens/readme", "specimens/pages"]
-FONT_SUFFIXES = {".ttf", ".woff2"}
 
 
 def _stamp() -> tuple[int, int, int, int, int, int]:
@@ -90,17 +87,9 @@ def main(argv: list[str] | None = None) -> int:
     name = f"fonts-{args.version}.zip"
     digest = write_zip(out / name, _members(root, TREES, FILES))
     (out / f"{name}.sha256").write_text(f"{digest}  {name}\n", encoding="utf-8")
-    write_zip(out / "charts.zip", _members(root, ["charts"], []))
-
-    flat = 0
-    for tree in FLAT:
-        for path in sorted((root / tree).glob("*")):
-            if path.is_file() and path.suffix not in FONT_SUFFIXES:
-                shutil.copy2(path, out / path.name)
-                flat += 1
 
     print(f"{name}: {digest}")
-    print(f"charts.zip and {flat} specimen images written to {out}")
+    print(f"written to {out}")
     return 0
 
 
