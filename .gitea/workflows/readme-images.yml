@@ -1,0 +1,84 @@
+name: README images
+
+# The README shows a header image and one sample image per font. They are built
+# here, on the runner, and committed by the release bot in a pull request; a
+# developer never commits them, so the bytes cannot depend on a developer's
+# machine (HeroicLands/fonts#227). Run on each release tag and by hand. The
+# pull request is opened from `bot/readme-images`, which the bot rewrites each
+# run, and it changes nothing but `docs/images/`. With no change to the
+# images, no pull request is opened.
+on:
+    push:
+        tags: ["v*"]
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+jobs:
+    images:
+        name: Build and propose the README images
+        # The lint runner's 60-minute limit; the build is long.
+        runs-on: lint
+        steps:
+            # The bot's token is persisted by the checkout, so the branch is
+            # pushed as the bot and starts the repository's workflows.
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+              with:
+                  ref: main
+                  token: ${{ secrets.RELEASE_BOT_TOKEN }}
+                  fetch-depth: 0
+
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+              with:
+                  node-version: ${{ vars.CI_NODE_VERSION || '24' }}
+                  cache: npm
+            # `npm ci` runs `prepare`, which unpacks the Latin faces the
+            # specimen build draws its labels with.
+            - run: npm ci
+
+            - name: Create the virtual environment
+              run: |
+                  python3.13 -m venv .venv
+                  .venv/bin/pip install -r requirements.txt
+
+            - name: Build the fonts and the sample images
+              env:
+                  SOURCE_DATE_EPOCH: 1767225600
+              run: PATH="$PWD/.venv/bin:$PATH" ./build.sh
+
+            - name: Draw the header and gather the images
+              env:
+                  SOURCE_DATE_EPOCH: 1767225600
+              run: |
+                  set -euo pipefail
+                  mkdir -p docs/images
+                  .venv/bin/python tools/readme_header.py --out docs/images/header.png
+                  cp specimens/readme/hl-*.png docs/images/
+
+            - name: Propose the images
+              env:
+                  TOKEN: ${{ secrets.RELEASE_BOT_TOKEN }}
+                  API: ${{ github.api_url }}
+                  REPO: ${{ github.repository }}
+              run: |
+                  set -euo pipefail
+                  git add -A docs/images
+                  if git diff --cached --quiet; then
+                      echo "The README images are unchanged; no pull request."
+                      exit 0
+                  fi
+                  git config user.name "$(git log -1 --format=%an origin/main)"
+                  git config user.email "$(git log -1 --format=%ae origin/main)"
+                  git switch -C bot/readme-images
+                  git commit -m "Refresh the README images"
+                  git push --force origin bot/readme-images
+                  open="$(curl -fsS -H "Authorization: token $TOKEN" "$API/repos/$REPO/pulls?state=open&limit=50" |
+                      python3 -c 'import json,sys; print(sum(1 for p in json.load(sys.stdin) if p["head"]["ref"]=="bot/readme-images"))')"
+                  if [ "$open" != 0 ]; then
+                      echo "The pull request for bot/readme-images is open; the push updated it."
+                      exit 0
+                  fi
+                  curl -fsS -X POST -H "Authorization: token $TOKEN" -H "Content-Type: application/json" \
+                      "$API/repos/$REPO/pulls" \
+                      -d '{"title":"Refresh the README images","head":"bot/readme-images","base":"main","body":"The header and the per-font samples, built by the README images workflow on the runner from main. Changes nothing but docs/images/."}'
