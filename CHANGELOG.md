@@ -1,5 +1,10 @@
 # @heroiclands/fonts
 
+## 2.1.8
+
+- The release job builds the fonts from the tag and attaches `fonts-<version>.zip` with its `.sha256`, `charts.zip`, the README sample images and the specimen pages to the GitHub Release.
+- The release no longer publishes to npm.
+
 ## 2.1.7
 
 - Add 57 Teng Chou characters at U+F111F to U+F1157 for Tantsou roots that had none, from _hei_ (joy) to _feng_ (the Senali).
