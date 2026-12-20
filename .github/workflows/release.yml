@@ -8,13 +8,21 @@ name: Build and release
 # publish to npm; the package receives no new versions (HeroicLands/fonts#227).
 # Every check runs on Gitea before the tag exists.
 #
-# Run by hand (workflow_dispatch) it builds and packs everything the same way
-# but creates no Release; the files are kept as a workflow artifact instead, so
-# a release can be rehearsed before a tag is pushed.
+# Run by hand (workflow_dispatch) with no tag it builds and packs everything the
+# same way but creates no Release; the files are kept as a workflow artifact
+# instead, so a release can be rehearsed before a tag is pushed. Run by hand
+# with `tag` set to an existing tag (for example `v2.1.8`) it builds that tag and
+# creates its Release, which is how a release whose job failed is redone without
+# moving the tag.
 on:
     push:
         tags: ["v*"]
     workflow_dispatch:
+        inputs:
+            tag:
+                description: "An existing tag to build and release, such as v2.1.8. Leave empty to rehearse without creating a Release."
+                required: false
+                default: ""
 
 permissions:
     # contents: write -> create the GitHub Release
@@ -26,12 +34,16 @@ jobs:
         timeout-minutes: 90
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+              with:
+                  ref: ${{ inputs.tag || github.ref }}
 
             - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
               with:
                   node-version: ${{ vars.CI_NODE_VERSION || '24' }}
                   cache: npm
-            - run: npm ci --ignore-scripts
+            # `npm ci` runs `prepare`, which unpacks the Latin faces the specimen
+            # build draws its labels with.
+            - run: npm ci
 
             # Python 3.13: ordinary builds reject 3.15 (see DEVELOPING.md).
             - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -46,14 +58,19 @@ jobs:
 
             - name: Read the version
               id: version
+              env:
+                  INPUT_TAG: ${{ inputs.tag }}
               run: |
                   set -euo pipefail
                   version="$(node -p "require('./package.json').version")"
-                  if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
-                      echo "The tag $GITHUB_REF_NAME does not match package.json version $version." >&2
+                  tag="${INPUT_TAG:-}"
+                  if [ -z "$tag" ] && [ "$GITHUB_REF_TYPE" = tag ]; then tag="$GITHUB_REF_NAME"; fi
+                  if [ -n "$tag" ] && [ "$tag" != "v$version" ]; then
+                      echo "The tag $tag does not match package.json version $version." >&2
                       exit 1
                   fi
                   echo "version=$version" >> "$GITHUB_OUTPUT"
+                  echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
             - name: Build the fonts, charts and specimens
               env:
@@ -74,7 +91,7 @@ jobs:
                   cat "$RUNNER_TEMP/release-assets/fonts-${{ steps.version.outputs.version }}.zip.sha256"
 
             - name: Keep the files of a rehearsal
-              if: ${{ github.ref_type != 'tag' }}
+              if: ${{ steps.version.outputs.tag == '' }}
               uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
               with:
                   name: release-files
@@ -82,12 +99,13 @@ jobs:
                   retention-days: 14
 
             - name: Create the GitHub Release
-              if: ${{ github.ref_type == 'tag' }}
+              if: ${{ steps.version.outputs.tag != '' }}
               env:
                   GH_TOKEN: ${{ github.token }}
+                  RELEASE_TAG: ${{ steps.version.outputs.tag }}
               run: |
                   set -euo pipefail
                   awk '/^## /{c++; if (c>=2) exit; next} c==1{print}' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
-                  gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" \
+                  gh release create "$RELEASE_TAG" --verify-tag --title "$RELEASE_TAG" \
                       --notes-file "$RUNNER_TEMP/notes.md" \
                       fonts/*.ttf fonts/*.woff2 "$RUNNER_TEMP"/release-assets/*
