@@ -1,43 +1,93 @@
-name: Publish to npm
+name: Build and release
 
 # The only GitHub workflow. GitHub mirrors Gitea, so a `v<version>` tag pushed
-# on Gitea arrives here; this workflow publishes that version to npm and cuts
-# its GitHub Release, with every font attached as TrueType and WOFF2 and the charts as charts.zip. Every check runs on Gitea before the tag exists.
+# on Gitea arrives here. This workflow builds the fonts from that tag and cuts
+# the GitHub Release with what it built attached: every font as TrueType and
+# WOFF2, `fonts-<version>.zip` with its `.sha256` (the file consumers pin),
+# `charts.zip`, and the README sample images and specimen pages. It does not
+# publish to npm; the package receives no new versions (HeroicLands/fonts#227).
+# Every check runs on Gitea before the tag exists.
 #
-# The file name is load-bearing. npm Trusted Publishing binds the publisher to
-# the repository `HeroicLands/fonts` and the workflow file
-# `release.yml`, with no environment. There is no NPM_TOKEN.
+# Run by hand (workflow_dispatch) it builds and packs everything the same way
+# but creates no Release; the files are kept as a workflow artifact instead, so
+# a release can be rehearsed before a tag is pushed.
 on:
     push:
         tags: ["v*"]
+    workflow_dispatch:
 
 permissions:
     # contents: write -> create the GitHub Release
-    # id-token: write -> npm Trusted Publishing (OIDC)
     contents: write
-    id-token: write
 
 jobs:
-    publish:
+    release:
         runs-on: ubuntu-latest
+        timeout-minutes: 90
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
             - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
               with:
                   node-version: ${{ vars.CI_NODE_VERSION || '24' }}
-                  registry-url: https://registry.npmjs.org
+                  cache: npm
+            - run: npm ci --ignore-scripts
 
-            # Nothing is compiled: the package ships the committed fonts. The
-            # install scripts stay off because `prepare` unpacks the Latin faces
-            # for the drawing tools, which this job neither installs nor needs.
-            - run: npm publish --provenance --access public --ignore-scripts
+            # Python 3.13: ordinary builds reject 3.15 (see DEVELOPING.md).
+            - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+              with:
+                  python-version: "3.13"
+            - name: Install the image tool the specimen build calls
+              run: sudo apt-get update && sudo apt-get install -y --no-install-recommends librsvg2-bin
+            - name: Create the virtual environment
+              run: |
+                  python3.13 -m venv .venv
+                  .venv/bin/pip install -r requirements.txt
+
+            - name: Read the version
+              id: version
+              run: |
+                  set -euo pipefail
+                  version="$(node -p "require('./package.json').version")"
+                  if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$version" ]; then
+                      echo "The tag $GITHUB_REF_NAME does not match package.json version $version." >&2
+                      exit 1
+                  fi
+                  echo "version=$version" >> "$GITHUB_OUTPUT"
+
+            - name: Build the fonts, charts and specimens
+              env:
+                  SOURCE_DATE_EPOCH: 1767225600
+              run: PATH="$PWD/.venv/bin:$PATH" ./build.sh
+
+            # What ships must be what Gitea's CI checked. The fonts, manifest and
+            # stylesheet this runner built have to equal the committed ones; a
+            # difference stops the release before anything is published.
+            - name: The built fonts equal the committed fonts
+              run: git diff --exit-code -- fonts/ fonts.css fonts.json
+
+            - name: Pack the release files
+              run: |
+                  .venv/bin/python tools/release_assets.py \
+                      --version "${{ steps.version.outputs.version }}" \
+                      --out "$RUNNER_TEMP/release-assets"
+                  cat "$RUNNER_TEMP/release-assets/fonts-${{ steps.version.outputs.version }}.zip.sha256"
+
+            - name: Keep the files of a rehearsal
+              if: ${{ github.ref_type != 'tag' }}
+              uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+              with:
+                  name: release-files
+                  path: ${{ runner.temp }}/release-assets/
+                  retention-days: 14
 
             - name: Create the GitHub Release
+              if: ${{ github.ref_type == 'tag' }}
               env:
                   GH_TOKEN: ${{ github.token }}
               run: |
                   set -euo pipefail
                   awk '/^## /{c++; if (c>=2) exit; next} c==1{print}' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
-                  zip -qr "$RUNNER_TEMP/charts.zip" charts
-                  gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md" fonts/*.ttf fonts/*.woff2 "$RUNNER_TEMP/charts.zip"
+                  gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" \
+                      --notes-file "$RUNNER_TEMP/notes.md" \
+                      fonts/*.ttf fonts/*.woff2 "$RUNNER_TEMP"/release-assets/*
