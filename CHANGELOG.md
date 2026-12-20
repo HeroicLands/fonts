@@ -1,5 +1,9 @@
 # @heroiclands/fonts
 
+## 2.1.7
+
+- Add 57 Teng Chou characters at U+F111F to U+F1157 for Tantsou roots that had none, from _hei_ (joy) to _feng_ (the Senali).
+
 ## 2.1.6
 
 **Codes and characters**
