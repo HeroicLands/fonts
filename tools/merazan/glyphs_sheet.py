@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(HERE))
-from render import Renderer, Shaped, label_font, latin_font  # noqa: E402
+from render import Renderer, Shaped, text_font  # noqa: E402
 from strokes_sheet import reed  # noqa: E402
 
 PAPER = (248, 244, 236)
@@ -126,7 +126,7 @@ def main():
     renderer = Renderer(ROOT / "fonts/QalezuHand-Regular.ttf")
     page = Image.new("RGB", (1900, 3450), PAPER)
     d = ImageDraw.Draw(page)
-    title, label, small = label_font(34), label_font(22), label_font(19)
+    title, label, small = text_font(34), text_font(22), text_font(19)
     d.text((50, 24), "Merazan glyphs: inherited signs and reed pointing", fill=INK, font=title)
     d.text((50, 70), "Left to right, with vowel points.", fill=GREY, font=label)
     signs = ["l", "r", "t", "d", "z", "s", "g", "k", "n", "th", "m", "q", "kh", "gh", "h", "sh", "p", "b", "f", "v", "w", "y", "catch", "tj"]
@@ -154,7 +154,7 @@ def main():
     d.text((50, 2035), "Reading sizes: the same word beside Latin; pointing is included", fill=GREY, font=label)
     for i, em in enumerate((48, 32, 24)):
         y = 2100 + i * 120
-        d.text((50, y + 25), f"{em} px   notary", fill=INK, font=latin_font(em))
+        d.text((50, y + 25), f"{em} px   notary", fill=INK, font=text_font(em))
         x = 950
         for name, vowel in WORDS[0][2]:
             advance = paste_sign(page, renderer, codes, name, x, y, em, vowel)

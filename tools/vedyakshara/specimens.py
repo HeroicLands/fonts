@@ -7,7 +7,7 @@
 The sheet has five parts: every stroke large, with the guides; every stroke at
 24 and 48 px to the em; rough sign skeletons hanging from a headline at display size,
 one drawn over its own skeleton; the skeletons run on as words at 48 and
-24 px beside a line of Liberation Mono at the same size, to check the x-height; and
+24 px beside a line of Andika at the same size, to check the x-height; and
 the dividers: the knotless bar at body and rope pressure, the pause, the stop and
 both dividers, large and at 48, 24 and 20 px.
 The skeletons test how the strokes sit together. They are not signs of the script.
@@ -25,7 +25,7 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / "tools"))
 import letters as L  # noqa: E402
 import strokes as S  # noqa: E402
-from render import label_font, latin_font  # noqa: E402
+from render import text_font  # noqa: E402
 
 PAPER = (243, 239, 228)
 INK = (28, 34, 40)
@@ -201,15 +201,15 @@ def dividers_part(img, d, y, W):
     body_w = ink_width(S.shape("bar", 0, 0, knots=0).tracks)
     rope_w = ink_width(divider(0))
     d.text((40, y), "The dividers: the knotless bar at rope pressure beside the bar at body pressure, the pause and the stop",
-           fill=INK, font=label_font(32))
+           fill=INK, font=text_font(32))
     y += 50
     d.text((40, y), f"Each divider's ink stays between the line and the top of the headline ({S.HEAD:g}): its highest "
            f"point is {max(tops):.1f}. The line box does not change. The double is two bars a fixed gap apart.",
-           fill=GREY, font=label_font(22))
+           fill=GREY, font=text_font(22))
     y += 34
     d.text((40, y), f"Ink width: {body_w:.1f} units at body pressure, {rope_w:.1f} at rope pressure. The divider differs "
            "from the plain bar only by its height and place on the line, and from the pause and the stop only by having no knot.",
-           fill=GREY, font=label_font(22))
+           fill=GREY, font=text_font(22))
     y += 50
     sc = 0.5
     oy = y + S.HEAD * sc + 40
@@ -218,7 +218,7 @@ def dividers_part(img, d, y, W):
         guides(d, x - 10, x + adv * sc + 10, oy, sc, full=False)
         d.line([(x - 10, oy - S.HEAD * sc), (x + adv * sc + 10, oy - S.HEAD * sc)], fill=RED, width=1)
         draw_path(img, S.outline(tr), x, oy, sc)
-        d.text((x, oy + 60), label, fill=GREY, font=label_font(18))
+        d.text((x, oy + 60), label, fill=GREY, font=text_font(18))
         x += adv * sc + 230
     y = oy + 110
     for px in (48, 24, 20):
@@ -226,14 +226,14 @@ def dividers_part(img, d, y, W):
         oy = y + px * 1.2
         d.line([(40, oy - S.X * scale), (W - 40, oy - S.X * scale)], fill=FAINT)
         x = 60
-        d.text((x, oy), "xhn", fill=BLUE, font=latin_font(px), anchor="ls")
+        d.text((x, oy), "xhn", fill=BLUE, font=text_font(px), anchor="ls")
         x += px * 2.4
         for rep in range(3):
             for _, tr, adv in marks:
                 draw_path(img, S.outline(tr), x, oy, scale)
                 x += adv * scale + px * 0.5
             x += px * 0.8
-        d.text((40, oy + px * 0.7), f"{px} px: bar, pause, stop, single, double", fill=GREY, font=label_font(18))
+        d.text((40, oy + px * 0.7), f"{px} px: bar, pause, stop, single, double", fill=GREY, font=text_font(18))
         y += px * 1.8 + 40
     return y + 30
 
@@ -247,15 +247,15 @@ def sheet(out: Path):
     H = 260 + rows * (cell + 80) + 360 + 2 * 820 + 220 + 1400 + 900
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
-    d.text((40, 30), "Vedyakshara — layer 1: the reed strokes", fill=INK, font=label_font(46))
+    d.text((40, 30), "Vedyakshara — layer 1: the reed strokes", fill=INK, font=text_font(46))
     d.text((40, 94), f"Written left to right with a broad reed cut square, its edge held steep at {S.HAND.nib.angle:g}°, "
            f"upright. The headline, a level pull, is the heaviest stroke ({S.HEAD_W} units); a stem is "
-           f"{round(S._extent(S.HAND.nib, 90))}.", fill=GREY, font=label_font(22))
+           f"{round(S._extent(S.HAND.nib, 90))}.", fill=GREY, font=text_font(22))
     d.text((40, 126), "Drawn from tools/vedyakshara/strokes.py. Guides in the stroke cells: the line, the x-height "
            "(the headline's underside), and faint, the headline's top, the flag head and the hook foot. Grey: context.",
-           fill=GREY, font=label_font(22))
+           fill=GREY, font=text_font(22))
     d.text((40, 158), "The skeletons test how the strokes sit together. They are not signs of the script.",
-           fill=RED, font=label_font(22))
+           fill=RED, font=text_font(22))
 
     # -- part 1: every stroke large
     y = 210
@@ -275,18 +275,18 @@ def sheet(out: Path):
         if ctx:
             draw_path(img, S.outline(ctx), ox, oy, sc, color=GHOST)
         draw_path(img, S.outline(sh.tracks), ox, oy, sc)
-        d.text((cx + 12, cy + cell + 6), sid, fill=INK, font=label_font(22))
-        d.text((cx + 12, cy + cell + 34), f"{st.name} · {st.kind}", fill=GREY, font=label_font(18))
+        d.text((cx + 12, cy + cell + 6), sid, fill=INK, font=text_font(22))
+        d.text((cx + 12, cy + cell + 34), f"{st.name} · {st.kind}", fill=GREY, font=text_font(18))
     y += rows * (cell + 80) + 20
 
     # -- part 2: every stroke at 24 px, with its context in ink, as it will meet the eye
-    d.text((40, y), "Every stroke at 24 and 48 px to the em, after Liberation Mono at the same size", fill=INK, font=label_font(32))
+    d.text((40, y), "Every stroke at 24 and 48 px to the em, after Andika at the same size", fill=INK, font=text_font(32))
     y += 60
     for px in (24, 48):
         scale = px / 1000
         oy = y + px * 1.1
         x = 60
-        d.text((x, oy), "xhn", fill=BLUE, font=latin_font(px), anchor="ls")
+        d.text((x, oy), "xhn", fill=BLUE, font=text_font(px), anchor="ls")
         x += px * 2.4
         for sid in ids:
             of, oyy = origin(sid)
@@ -300,7 +300,7 @@ def sheet(out: Path):
 
     # -- part 3: the skeletons at display size
     d.text((40, y), "Rough sign skeletons hanging from the headline — strokes set together; not signs of the script",
-           fill=INK, font=label_font(32))
+           fill=INK, font=text_font(32))
     y += 60
     sc = 0.36
     per_row = 4
@@ -312,7 +312,7 @@ def sheet(out: Path):
             tr = sign_tracks(sk)
             guides(d, x - 10, x + sk[1] * sc + 10, oy, sc)
             draw_path(img, S.outline(tr), x, oy, sc)
-            d.text((x, y + 520), sk[0], fill=GREY, font=label_font(18))
+            d.text((x, y + 520), sk[0], fill=GREY, font=text_font(18))
             x += 560
         y += 580
     # one skeleton over its own track
@@ -320,15 +320,15 @@ def sheet(out: Path):
     tr = sign_tracks(sk)
     sc2 = 0.7
     oy = y + 560
-    d.text((40, y), f"“{sk[0]}” over its own skeleton (red)", fill=INK, font=label_font(26))
+    d.text((40, y), f"“{sk[0]}” over its own skeleton (red)", fill=INK, font=text_font(26))
     guides(d, 50, 60 + sk[1] * sc2 + 20, oy, sc2)
     draw_path(img, S.outline(tr), 60, oy, sc2)
     skeleton(d, tr, 60, oy, sc2)
     y += 760
 
     # -- part 4: words at text size beside Latin
-    d.text((40, y), "The skeletons run on as words at 48 and 24 px, after a line of Liberation Mono at the same size; "
-           "faint rule: the shared x-height", fill=INK, font=label_font(32))
+    d.text((40, y), "The skeletons run on as words at 48 and 24 px, after a line of Andika at the same size; "
+           "faint rule: the shared x-height", fill=INK, font=text_font(32))
     y += 70
     latin = "the rope with the words strung beneath it"
     for px in (48, 24, 20):
@@ -336,8 +336,8 @@ def sheet(out: Path):
         for line in range(2 if px < 40 else 1):
             oy = y + px * 1.2
             d.line([(40, oy - S.X * scale), (W - 40, oy - S.X * scale)], fill=FAINT)
-            d.text((60, oy), latin if line == 0 else "xhn", fill=BLUE, font=latin_font(px), anchor="ls")
-            x = 60 + d.textlength(latin if line == 0 else "xhn", font=latin_font(px)) + px * 0.6
+            d.text((60, oy), latin if line == 0 else "xhn", fill=BLUE, font=text_font(px), anchor="ls")
+            x = 60 + d.textlength(latin if line == 0 else "xhn", font=text_font(px)) + px * 0.6
             k = line
             while True:
                 tr, wd = word([SKELETONS[i] for i in WORDS[k % len(WORDS)]])
@@ -347,7 +347,7 @@ def sheet(out: Path):
                 x += wd * scale + px * 0.35
                 k += 1
             y += px * 1.8
-        d.text((40, y), f"{px} px", fill=GREY, font=label_font(18))
+        d.text((40, y), f"{px} px", fill=GREY, font=text_font(18))
         y += 40
 
     y = dividers_part(img, d, y + 20, W)

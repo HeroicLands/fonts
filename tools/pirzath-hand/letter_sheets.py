@@ -5,9 +5,9 @@
     .venv/bin/python tools/pirzath-hand/letter_sheets.py [--out specimens/pirzath-hand/letters.png]
 
 The sheet shows every sign large with the roman that writes it; the sixteen digits
-together; every sign at 24 and 48 px after Liberation Mono's "xhn"; and Khazari words
+together; every sign at 24 and 48 px after Andika's "xhn"; and Khazari words
 and the sample texts, their code points stored in ``tools/texts/``, beside the
-same words in a mixed-case Liberation Mono line and in Pirzath Carved, all at one font
+same words in a mixed-case Andika line and in Pirzath Carved, all at one font
 size. The words are the first word forms of the Khazari language note (``WORDS``).
 """
 
@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import letters as L  # noqa: E402
 import strokes as S  # noqa: E402
 from codes import Written  # noqa: E402
-from render import Renderer, latin_font  # noqa: E402
+from render import Renderer, text_font  # noqa: E402
 from strokes_sheet import BLUE, FAINT, GREY, INK, PAPER, RED, RULE, draw_path, font  # noqa: E402
 
 CARVED_FONT = ROOT / "fonts/PirzathCarved-Regular.ttf"
@@ -172,7 +172,7 @@ def sheet(out: Path):
     y += 30
 
     # -- every sign at 24 and 48 px
-    d.text((40, y), "Every sign at 48 and 24 px to the em, after Liberation Mono's “xhn” at the same size",
+    d.text((40, y), "Every sign at 48 and 24 px to the em, after Andika's “xhn” at the same size",
            fill=INK, font=font(32))
     y += 60
     allnames = order + [f"num.{v}" for v in range(16)]
@@ -180,7 +180,7 @@ def sheet(out: Path):
         scale = px / 1000
         x = 60
         oy = y + px * 1.2
-        d.text((x, oy), "xhn", fill=BLUE, font=latin_font(px), anchor="ls")
+        d.text((x, oy), "xhn", fill=BLUE, font=text_font(px), anchor="ls")
         x += px * 2.3
         for name in allnames:
             tr, adv = L.draw(name)
@@ -192,7 +192,7 @@ def sheet(out: Path):
         y = oy + px * 1.2 + 30
 
     # -- words and texts
-    d.text((40, y), "Khazari words and texts, written in glyph codes: Liberation Mono, Pirzath Carved and "
+    d.text((40, y), "Khazari words and texts, written in glyph codes: Andika, Pirzath Carved and "
            "the hand at one font size", fill=INK, font=font(32))
     y += 60
     px = 40
@@ -201,9 +201,9 @@ def sheet(out: Path):
         oy = int(y + px * 1.1)
         for v in (S.LATIN_X, L.B):
             d.line([(40, oy - v * scale), (WIDTH - 40, oy - v * scale)], fill=FAINT)
-        d.text((60, oy), text, fill=BLUE, font=latin_font(px), anchor="ls")
+        d.text((60, oy), text, fill=BLUE, font=text_font(px), anchor="ls")
         tr, wd = L.write(signs_of(hand.one(text)))
-        x = max(60 + 760, 60 + d.textlength(text, font=latin_font(px)) + 50)
+        x = max(60 + 760, 60 + d.textlength(text, font=text_font(px)) + 50)
         if x + wd * scale > WIDTH - 20:
             y += px * 1.8
             oy = int(y + px * 1.1)

@@ -1,7 +1,7 @@
 name: CI
 
 # CI checks hooks, source hygiene, package contents and font-specific guards.
-# Rebuilt fonts, stylesheet, manifest and charts must match committed outputs.
+# The fonts, stylesheet, manifest and charts are built on the runner and never committed.
 # Shared metadata coverage, mutation checks and HarfBuzz transparency run against
 # the pinned guide and current fonts; transition comparisons are explicit proofs.
 
@@ -46,7 +46,7 @@ jobs:
                   extensions: .py
 
     package:
-        name: Formatting and the npm package
+        name: Formatting
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -56,8 +56,6 @@ jobs:
                   cache: npm
             - run: npm ci
             - run: npm run format:check
-            - run: npm run check:package
-            - run: npm test
             - name: Check WIP workflow gating
               if: ${{ !cancelled() }}
               run: node --test tools/wip-workflows.test.mjs
@@ -84,9 +82,6 @@ jobs:
             - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
               with:
                   node-version: ${{ vars.CI_NODE_VERSION || '24' }}
-                  cache: npm
-              if: ${{ !startsWith(github.event.pull_request.title, 'WIP:') && steps.ready.outcome == 'success' && (success()) }}
-            - run: npm ci
               if: ${{ !startsWith(github.event.pull_request.title, 'WIP:') && steps.ready.outcome == 'success' && (success()) }}
             - name: Create the virtual environment
               run: |
@@ -133,12 +128,6 @@ jobs:
                   path: ${{ runner.temp }}/khelathi-zethu-ufo/
                   if-no-files-found: ignore
                   retention-days: 30
-            - name: Committed fonts, stylesheet, manifest and charts match the build
-              run: |
-                  git diff --exit-code -- fonts/ fonts.css fonts.json charts/
-                  test -z "$(git ls-files --others --exclude-standard -- fonts/ fonts.css fonts.json charts/)"
-              if: ${{ !startsWith(github.event.pull_request.title, 'WIP:') && steps.ready.outcome == 'success' && (success()) }}
-
             - name: Check shared sound coverage against the pronunciation guide
               if: ${{ !cancelled() && !startsWith(github.event.pull_request.title, 'WIP:') && steps.ready.outcome == 'success' && steps.build.outcome == 'success' }}
               run: |
@@ -160,6 +149,12 @@ jobs:
                       exit "$status"
                   fi
 
+            - name: Check the package contents against the build
+              if: ${{ !cancelled() && !startsWith(github.event.pull_request.title, 'WIP:') && steps.ready.outcome == 'success' && steps.build.outcome == 'success' }}
+              run: |
+                  npm run check:package
+                  npm test
+
             - name: Prove shared metadata shaping and compiled lookup scope
               if: ${{ !cancelled() && !startsWith(github.event.pull_request.title, 'WIP:') && steps.ready.outcome == 'success' && steps.build.outcome == 'success' }}
               run: |
@@ -180,10 +175,10 @@ jobs:
             # Download the run's rebuilt-fonts artifact from Gitea Actions. Check
             # source-sha.txt (the pull request head, or the pushed commit) against the
             # intended commit and run shasum -a 256 -c SHA256SUMS inside the extracted
-            # directory before copying generated outputs. merge-sha.txt names the commit
+            # directory before using the outputs. merge-sha.txt names the commit
             # the runner built, which is the forge's merge of the head into the base on a
-            # pull request. The artifact holds every output the comparison step checks,
-            # at the same relative paths.
+            # pull request. The artifact holds the built fonts, stylesheet, manifest and
+            # charts at their repository paths.
             - name: Record rebuilt font provenance
               id: font_artifact
               if: ${{ !cancelled() && !startsWith(github.event.pull_request.title, 'WIP:') && steps.ready.outcome == 'success' && steps.build.outcome == 'success' }}

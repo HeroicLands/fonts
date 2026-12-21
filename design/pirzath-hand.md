@@ -202,7 +202,7 @@ Eleven strokes in three kinds. Lengths are font units; `peak`, `base`,
 
 - every stroke large, against the line, the body and, faint, the vowel height,
   the ascender and the descender, a mark shown on a letter in grey;
-- every stroke at 24 and 48 px to the em, after _xhn_ in Liberation Mono at the
+- every stroke at 24 and 48 px to the em, after _xhn_ in Andika at the
   same size;
 - rough skeletons built from the strokes at display size, the heel shown on a
   tent, a point and a roof;
@@ -214,7 +214,7 @@ Eleven strokes in three kinds. Lengths are font units; `peak`, `base`,
 - skeletons written with the tool at 30°, 40°, 50° and 60°, for comparison;
 - the worn forms run on as printed words at 96, 48 and 24 px, a letter's white
   70 units a side and the word space half an em, beside the mixed-case
-  sentence _Gaz Guruz, Tanv-guráz._ in Liberation Mono and the same words in
+  sentence _Gaz Guruz, Tanv-guráz._ in Andika and the same words in
   Pirzath Carved, all three at one font size.
 
 The skeletons, the worn forms and the tally test test the strokes. They are not
@@ -323,8 +323,8 @@ or digit.
 `specimens/pirzath-hand/letters.png` holds every sign large, with the roman
 that writes it and its number of pen movements; the sixteen digits together at
 display size, 48 and 24 px; every sign at 48 and 24 px after _xhn_ in
-Liberation Mono; the sample texts written through the `pirzath` encoding
-beside the same text in Liberation Mono and in Pirzath Carved, all at one font
+Andika; the sample texts written through the `pirzath` encoding
+beside the same text in Andika and in Pirzath Carved, all at one font
 size; and the first word forms of the Khazari note at 48 and 24 px.
 
 ## Layer 3: the font
@@ -397,7 +397,7 @@ There is no `ss01`, no joined form and no kerning.
 
 `tools/pirzath-hand/font_sheets.py` renders `specimens/pirzath-hand/text.png`
 from the built font: Khazari words at display size and the Khazari texts at 48,
-24 and 20 px, each after its roman spelling in Liberation Mono at the same size,
+24 and 20 px, each after its roman spelling in Andika at the same size,
 with the shared x-height and cap height ruled across both. The build writes the
 chart. The README card and the PDF's specimen page are drawn from
 `specimens/texts.json` by `tools/readme_samples.py` and `tools/fonts_pdf.py`.

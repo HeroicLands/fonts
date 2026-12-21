@@ -19,7 +19,6 @@ jobs:
                   persist-credentials: false
             - name: Create the evidence directory
               run: mkdir -p "$RUNNER_TEMP/veldikko-python315"/{python313,python3150,python3152}
-            - run: npm ci
             - name: Prepare the Python 3.13 control
               run: |
                   dir="$RUNNER_TEMP/veldikko-python315/python313"

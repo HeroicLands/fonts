@@ -24,7 +24,7 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from codes import Written  # noqa: E402
-from render import Renderer, label_font  # noqa: E402
+from render import Renderer, text_font  # noqa: E402
 import guard  # noqa: E402
 
 
@@ -73,8 +73,8 @@ def glyph_chart(r: Renderer, out: Path):
     margin = 40
     img, d = page(margin * 2 + cols * cell_w, margin * 2 + rows * cell_h + 60)
     d.text((margin, 18), "Qalezu: every glyph, with its name, sound and code point", fill=GREY,
-           font=label_font(22))
-    lab = label_font(19)
+           font=text_font(22))
+    lab = text_font(19)
     size = 130
     for i, (name, sound, cp, ch) in enumerate(cells):
         cx = margin + (i % cols) * cell_w
@@ -96,8 +96,8 @@ def words(r: Renderer, out: Path):
     width, margin, row_h = 1500, 40, 190
     img, d = page(width, margin * 2 + 60 + len(WORDS) * row_h)
     d.text((margin, 18), "Khelathi words and names in Qalezu, written right to left", fill=GREY,
-           font=label_font(22))
-    big, lab = 130, label_font(26)
+           font=text_font(22))
+    big, lab = 130, text_font(26)
     for i, word in enumerate(WORDS):
         y = margin + 60 + i * row_h
         d.line([margin, y + row_h - 8, width - margin, y + row_h - 8], fill=RULE)
@@ -105,7 +105,7 @@ def words(r: Renderer, out: Path):
         right = width - margin - 520
         x = right - s.advance * big / r.upem
         r.draw(img, x, y + 125, s, big, INK)
-        d.text((width - margin - 500, y + 50), word, fill=INK, font=label_font(34))
+        d.text((width - margin - 500, y + 50), word, fill=INK, font=text_font(34))
         d.text((width - margin - 500, y + 100), gloss.get(word, ""), fill=GREY, font=lab)
     img.save(out)
 
@@ -114,9 +114,9 @@ def mixed(r: Renderer, out: Path):
     width, margin = 1500, 50
     size, line_h = 100, 150
     img, d = page(width, 660)
-    text = label_font(44)
+    text = text_font(44)
     d.text((margin, 18), "A Qalezu name inside English, and a right-aligned block", fill=GREY,
-           font=label_font(22))
+           font=text_font(22))
     before, name, after = SENTENCE
     base = 150
     x = margin
@@ -131,7 +131,7 @@ def mixed(r: Renderer, out: Path):
         s = shaped(r, convert(line))
         right = width - margin
         r.draw(img, right - s.advance * size / r.upem, 200 + i * line_h + 100, s, size, INK)
-        d.text((margin, 200 + i * line_h + 60), line, fill=GREY, font=label_font(26))
+        d.text((margin, 200 + i * line_h + 60), line, fill=GREY, font=text_font(26))
     img.save(out)
 
 
@@ -144,8 +144,8 @@ def confusables(r: Renderer, out: Path):
     margin, row_h, col_w = 40, 280, 740
     rows = (len(TRIPLES) + 1) // 2
     img, d = page(margin * 2 + 2 * col_w, margin * 2 + 40 + rows * row_h)
-    d.text((margin, 18), "Plain, voiced and catch-before forms, at 130, 24 and 18 px", fill=GREY, font=label_font(22))
-    lab = label_font(20)
+    d.text((margin, 18), "Plain, voiced and catch-before forms, at 130, 24 and 18 px", fill=GREY, font=text_font(22))
+    lab = text_font(20)
     for i, (plain, voiced) in enumerate(TRIPLES):
         names = [plain] + ([voiced] if voiced else [])
         y = margin + 40 + (i // 2) * row_h

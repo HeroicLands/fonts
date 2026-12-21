@@ -7,7 +7,7 @@
 ``specimens/helonika/text.png``: words and sample lines from the Helonic note,
 their code points stored in ``tools/texts/helonika-book.json``, shaped by HarfBuzz from the
 built font, at display size and at 48, 24 and 20 px, each after its roman spelling
-in Liberation Mono at the same size, with the shared x-height ruled across both.
+in Andika at the same size, with the shared x-height ruled across both.
 Nothing here draws from the generator: what is shown is the font.
 """
 
@@ -21,7 +21,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE.parent))
 from codes import Written, WrittenRenderer  # noqa: E402
-from render import Renderer, label_font, latin_font  # noqa: E402
+from render import Renderer, text_font  # noqa: E402
 
 PAPER = (243, 239, 228)
 INK = (28, 34, 40)
@@ -40,9 +40,9 @@ def sheet(out: Path, r: WrittenRenderer) -> Path:
     W = 2400
     img = Image.new("RGB", (W, 3000), PAPER)
     d = ImageDraw.Draw(img)
-    d.text((40, 30), "Helonika Book — the built font", fill=INK, font=label_font(46))
+    d.text((40, 30), "Helonika Book — the built font", fill=INK, font=text_font(46))
     d.text((40, 94), "Helonic words of the Helonic note, written in glyph codes "
-           "and shaped by HarfBuzz from fonts/HelonikaBook-Regular.ttf.", fill=GREY, font=label_font(22))
+           "and shaped by HarfBuzz from fonts/HelonikaBook-Regular.ttf.", fill=GREY, font=text_font(22))
     texts = [" ".join(WORDS[:5]), " ".join(WORDS[5:10]), " ".join(WORDS[10:])] + PHRASES
     y = 170
     size = 96
@@ -52,14 +52,14 @@ def sheet(out: Path, r: WrittenRenderer) -> Path:
         if x + width > W - 60:
             x, y = 60, y + 210
         r.text(img, x, y + size, w, size, INK, direction="ltr")
-        d.text((x, y + size + 70), w, fill=GREY, font=label_font(20))
+        d.text((x, y + size + 70), w, fill=GREY, font=text_font(20))
         x += width + 80
     y += 260
     for px in (48, 24, 20):
         for t in texts:
             base = y + px * 1.2
             d.line([(40, base - X_HEIGHT * px), (W - 40, base - X_HEIGHT * px)], fill=FAINT)
-            latin = latin_font(px)
+            latin = text_font(px)
             d.text((60, base), t, fill=BLUE, font=latin, anchor="ls")
             x = 60 + d.textlength(t, font=latin) + px
             if x + r.width(t, px, direction="ltr") > W - 40:
@@ -68,7 +68,7 @@ def sheet(out: Path, r: WrittenRenderer) -> Path:
                 x = 60
             r.text(img, x, base, t, px, INK, direction="ltr")
             y += px * 2.0
-        d.text((40, y), f"{px} px", fill=GREY, font=label_font(18))
+        d.text((40, y), f"{px} px", fill=GREY, font=text_font(18))
         y += 50
     img = img.crop((0, 0, W, int(y + 20)))
     out.parent.mkdir(parents=True, exist_ok=True)

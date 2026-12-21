@@ -61,9 +61,9 @@ GLYPH_H = 76
 EM = 52
 HEAD_H, ROW_W, TITLE_H, PAD = 34, 34, 56, 16
 HEAVY, THIN = 3, 1
-# Labels use Liberation Sans from the dev dependency @betteroffice/fonts, unpacked into build/latin by npm ci.
-SANS = "'Liberation Sans', sans-serif"
-LABEL_DIR = ROOT / "build" / "latin"
+# Labels use Andika, which the repository carries under fonts/andika/.
+SANS = "Andika"
+LABEL_DIR = ROOT / "fonts" / "andika"
 INK, GREY = "#161412", "#6b665f"
 
 GLYPH_EM = 40
@@ -253,9 +253,9 @@ def chart_svg(face: Face, table: list[dict], columns: list[int], page: int, coun
 
 
 def rasterize(svg: Path, png: Path) -> None:
-    for name in ("LiberationSans-Regular.ttf", "LiberationSans-Bold.ttf"):
+    for name in ("Andika-Regular.ttf", "Andika-Bold.ttf"):
         if not (LABEL_DIR / name).exists():
-            raise SystemExit(f"{LABEL_DIR / name}: error: the label font is missing; run npm ci")
+            raise SystemExit(f"{LABEL_DIR / name}: error: the label font is missing from the checkout")
     png.write_bytes(bytes(resvg_py.svg_to_bytes(svg_path=str(svg), zoom=2, font_dirs=[str(LABEL_DIR)])))
 
 

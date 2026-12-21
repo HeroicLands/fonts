@@ -43,7 +43,7 @@ from PIL import Image, ImageChops, ImageDraw
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import quadrats  # noqa: E402
-from render import Renderer, label_font  # noqa: E402
+from render import Renderer, text_font  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
@@ -573,8 +573,8 @@ def group_chart(font: Font, g: int, out: Path):
     width, height = cols * cw + 40, rows * ch + 90
     img, d = page(width, height)
     d.text((20, 18), f"Khelathi Zethu Glyphs, group {g}: {GROUPS[g - 1]} ({len(ids)} signs; .a .b .c left to right)",
-           fill=INK, font=label_font(22))
-    lab, small = label_font(14), label_font(12)
+           fill=INK, font=text_font(22))
+    lab, small = text_font(14), text_font(12)
     for i, sid in enumerate(ids):
         e = font.signs[sid]
         cx = 20 + (i % cols) * cw
@@ -602,19 +602,19 @@ def inscription_block(font, img, d, title, lines, qs, x0, y0, Q=120):
     """Draw one inscription as a line and a column at (x0, y0); returns the y below the block."""
     res = set_inscription(font, qs, Q)
     inks, c, xs = res["line"]
-    d.text((x0, y0), title, fill=INK, font=label_font(24))
+    d.text((x0, y0), title, fill=INK, font=text_font(24))
     for k, t in enumerate(lines):
-        d.text((x0, y0 + 40 + 24 * k), t, fill=GREY, font=label_font(16))
+        d.text((x0, y0 + 40 + 24 * k), t, fill=GREY, font=text_font(16))
     top = y0 + 50 + 24 * len(lines)
-    d.text((x0, top), "A line, read right to left:", fill=INK, font=label_font(15))
+    d.text((x0, top), "A line, read right to left:", fill=INK, font=text_font(15))
     line_y = top + 30
     x_min = min(xs)
     paint_set(img, inks, c, x0 + 110 - x_min, line_y)
     right = x0 + 110 - x_min + max(xs) + Q + 16
-    d.text((right, line_y + Q / 2 - 12), "←", fill=INK, font=label_font(28))
+    d.text((right, line_y + Q / 2 - 12), "←", fill=INK, font=text_font(28))
     cinks, cc, ys = res["column"]
     col_top = line_y + Q + 50
-    d.text((x0, col_top), "The same as a column, read top down:", fill=INK, font=label_font(15))
+    d.text((x0, col_top), "The same as a column, read top down:", fill=INK, font=text_font(15))
     paint_set(img, cinks, cc, x0 + 60, col_top + 40)
     return col_top + 40 + ys[-1] + Q + 40, right
 
@@ -635,7 +635,7 @@ def sample_pages(font: Font, out: Path, data: dict):
     for name, heading, blocks in jobs:
         # measure first: draw on a tall canvas, then crop
         img, d = page(2000, 6000)
-        d.text((30, 20), "Khelathi Zethu Glyphs: " + heading, fill=INK, font=label_font(28))
+        d.text((30, 20), "Khelathi Zethu Glyphs: " + heading, fill=INK, font=text_font(28))
         y, wide = 80, 0
         for title, lines, qs in blocks:
             y, right = inscription_block(font, img, d, title, lines, qs, 30, y)
@@ -670,14 +670,14 @@ def wrap(d, text, font, width):
 def shaped_page(renderer, text, blocks, title, out, size=150, columns=3):
     """Draw each (heading, notes, items) as a right-to-left line set by the font itself, in
     a grid, with the quadrat's square ruled: the baseline and a quadrat above it."""
-    lab, small = label_font(18), label_font(14)
+    lab, small = text_font(18), text_font(14)
     shaped = [renderer.shape(text.string(items), direction="rtl") for _, _, items in blocks]
     cell = int(max([sh.advance * size / 1000 for sh in shaped] + [size * 1.6]) + 60)
     columns = max(1, min(columns, 2400 // cell))
     rows = math.ceil(len(blocks) / columns)
     height = int(size * 1.45) + 96
     img, d = page(columns * cell + 40, 70 + rows * height)
-    d.text((20, 20), title, fill=INK, font=label_font(24))
+    d.text((20, 20), title, fill=INK, font=text_font(24))
     for i, ((heading, notes, _), sh) in enumerate(zip(blocks, shaped)):
         x0, y0 = 20 + (i % columns) * cell, 70 + (i // columns) * height
         base = y0 + size * 1.05

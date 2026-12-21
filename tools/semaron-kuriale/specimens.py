@@ -21,7 +21,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from codes import Written, WrittenRenderer  # noqa: E402
-from render import Renderer, label_font  # noqa: E402
+from render import Renderer, text_font  # noqa: E402
 from PIL import ImageDraw  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -53,7 +53,7 @@ TEXTS = [
 
 
 def text(draw, xy, s, size=14, color=GREY):
-    draw.text(xy, s, font=label_font(size), fill=color)
+    draw.text(xy, s, font=text_font(size), fill=color)
 
 
 def first_glyph(r: Renderer, typed: str):

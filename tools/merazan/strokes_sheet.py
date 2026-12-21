@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
-from render import Renderer, label_font, latin_font  # noqa: E402
+from render import Renderer, text_font  # noqa: E402
 
 PAPER = (248, 244, 236)
 INK = (28, 24, 20)
@@ -50,8 +50,8 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
     img = Image.new("RGB", (1800 * SCALE, 1420 * SCALE), PAPER)
     d = ImageDraw.Draw(img)
-    label = label_font(21 * SCALE)
-    title = label_font(31 * SCALE)
+    label = text_font(21 * SCALE)
+    title = text_font(31 * SCALE)
     d.text((55 * SCALE, 20 * SCALE), "Merazan: reed strokes and pointing study", font=title, fill=INK)
     d.text((55 * SCALE, 65 * SCALE), "Straight-stroke studies, not letters or sound assignments. Reading order: left to right.", font=label, fill=GREY)
     strokes = [
@@ -90,7 +90,7 @@ def main():
     d.text((55 * SCALE, 955 * SCALE), "Reading size: circumflex, macron, acute above and below; test skeletons beside Latin", font=label, fill=GREY)
     for row, size in enumerate((48, 32, 24)):
         y = (1030 + row * 90) * SCALE
-        d.text((60 * SCALE, y), f"{size} px  The ledger and the road", font=latin_font(size * SCALE), fill=INK)
+        d.text((60 * SCALE, y), f"{size} px  The ledger and the road", font=text_font(size * SCALE), fill=INK)
         em = size * SCALE
         body = 0.495 * em
         skeleton = [(0.1, 0.95), (0.28, 0.05), (0.65, 0.82), (0.82, 0.22)]

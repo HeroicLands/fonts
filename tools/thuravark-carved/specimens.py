@@ -20,7 +20,7 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from codes import Written, WrittenRenderer  # noqa: E402
-from render import Renderer, label_font  # noqa: E402
+from render import Renderer, text_font  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 PAPER = (248, 244, 236)
@@ -130,9 +130,9 @@ def glyph_chart(r: Renderer, out: Path):
     margin = 40
     img, d = page(margin * 2 + cols * cell_w, margin * 2 + rows * cell_h + 60)
     d.text((margin, 18), "Thuravark Carved — the 28 staves of the row and the recension's three, by the Latin that types each",
-           fill=GREY, font=label_font(22))
-    lab = label_font(19)
-    small = label_font(16)
+           fill=GREY, font=text_font(22))
+    lab = text_font(19)
+    small = text_font(16)
     size = 170
     items = [(g, f"typed {t.split(',')[0]}", f"sound {s}", g in FILLERS) for g, t, s in cells]
     for (key, label, sub) in extras:
@@ -152,14 +152,14 @@ def glyph_chart(r: Renderer, out: Path):
 
 
 def texts(r: Renderer, out: Path, size: int = 64):
-    lab = label_font(24)
-    head = label_font(20)
+    lab = text_font(24)
+    head = text_font(20)
     line_h = int(size * 1.3)
     longest = max(r.width(t, size) for _, t in LINES)
     width = int(max(longest, 900) + 180)
     img, d = page(width, 100 + len(LINES) * (line_h + 70))
     d.text((40, 20), "Nordmal in Thuravark Carved, set continuously, with the Latin under each line",
-           fill=GREY, font=label_font(22))
+           fill=GREY, font=text_font(22))
     y = 80
     for heading, text in LINES:
         d.text((60, y), heading, fill=GREY, font=head)
@@ -174,8 +174,8 @@ def numerals(r: Renderer, out: Path):
     size = 150
     img, d = page(1500, 760)
     d.text((40, 20), "Numerals 0-9, typed with the digits, taller than the staves, then numbers",
-           fill=GREY, font=label_font(22))
-    lab = label_font(22)
+           fill=GREY, font=text_font(22))
+    lab = text_font(22)
     x, baseline = 70, 260
     for v in range(10):
         w = r.text(img, x, baseline, str(v), size, INK)
@@ -185,12 +185,12 @@ def numerals(r: Renderer, out: Path):
     x, baseline = 70, 520
     for s, meaning in NUMBER_SAMPLES:
         w = r.text(img, x, baseline, s, 120, INK)
-        d.text((x + 4, baseline + 16), f"{s}  {meaning}", fill=GREY, font=label_font(17))
+        d.text((x + 4, baseline + 16), f"{s}  {meaning}", fill=GREY, font=text_font(17))
         x += max(w, 330) + 50
     d.line([50, baseline, 1450, baseline], fill=RULE)
     # Nought beside the stave i, and the numerals beside the full-height staves.
     r.text(img, 70, 700, "i0i 1i2i 3a4u 5i6i 7a8u9", 90, INK)
-    d.text((70, 716), "i0i 1i2i 3a4u 5i6i 7a8u9", fill=GREY, font=label_font(17))
+    d.text((70, 716), "i0i 1i2i 3a4u 5i6i 7a8u9", fill=GREY, font=text_font(17))
     img.save(out)
 
 
@@ -202,8 +202,8 @@ def descent(r: Renderer, p: Renderer, out: Path):
     img, d = page(margin * 2 + cols * cell_w,
                   margin * 2 + 60 + rows * cell_h + 80 + ((len(WORDS) + 3) // 4) * word_h * 2)
     d.text((margin, 18), "Each stave beside the Pirzath Carved letter it descends from",
-           fill=GREY, font=label_font(22))
-    lab = label_font(19)
+           fill=GREY, font=text_font(22))
+    lab = text_font(19)
     for i, row in enumerate(STAVE_TABLE):
         name, sound, typed, parent = row[0], row[1], row[2], row[3]
         cx = margin + (i % cols) * cell_w
@@ -216,9 +216,9 @@ def descent(r: Renderer, p: Renderer, out: Path):
         centred(p, img, cx + cell_w * 0.74, baseline, ptext, 110, INK, ptext in SHOW_FIRST_ONLY)
         d.text((cx + cell_w * 0.47, baseline - 150), "←", fill=GREY, font=lab)
         d.text((cx + 12, cy + cell_h - 34), f"{sound}   (typed {typed.split(',')[0]})", fill=GREY,
-               font=label_font(17))
+               font=text_font(17))
     y = margin + 60 + rows * cell_h + 40
-    d.text((margin, y), "The same words: Thuravark over Pirzath Carved", fill=GREY, font=label_font(22))
+    d.text((margin, y), "The same words: Thuravark over Pirzath Carved", fill=GREY, font=text_font(22))
     y += 40
     per = 4
     col_w = (img.size[0] - 2 * margin) // per
@@ -227,13 +227,13 @@ def descent(r: Renderer, p: Renderer, out: Path):
         by = y + (i // per) * word_h * 2 + 80
         r.text(img, x, by, w, 80, INK)
         p.text(img, x, by + 80, w, 60, INK)
-        d.text((x, by + 98), w, fill=GREY, font=label_font(17))
+        d.text((x, by + 98), w, fill=GREY, font=text_font(17))
     img.save(out)
 
 
 def recension(r: Renderer, out: Path):
     """The imperial recension: its three staves, crowned names, and the bound runes."""
-    lab, head = label_font(19), label_font(22)
+    lab, head = text_font(19), text_font(22)
     size = 96
     img, d = page(1700, 1500)
     d.text((40, 18), "The imperial recension: three staves, crowned names, and bound runes (ss01)", fill=GREY, font=head)

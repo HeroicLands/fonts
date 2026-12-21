@@ -22,7 +22,7 @@ ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 import strokes as S  # noqa: E402
-from render import label_font  # noqa: E402
+from render import text_font  # noqa: E402
 import tests as T  # noqa: E402
 
 PAPER = (243, 239, 228)
@@ -102,15 +102,15 @@ def sheet(out: Path):
     H = 300 + inv_rows * (cell + 80) + 120 + len(ids) * row_h + 200 + len(T.TESTS) * 700 + 400 + 1400 + 1200
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
-    d.text((40, 30), "Veldikko — layer 1: the pen strokes", fill=INK, font=label_font(46))
+    d.text((40, 30), "Veldikko — layer 1: the pen strokes", fill=INK, font=text_font(46))
     d.text((40, 94), "Written right to left with a narrow, obliquely cut nib, edge at 62°, firm, flexing a little and lifting "
            "to nothing. One hand for Sinale and Áelendi alike.",
-           fill=GREY, font=label_font(22))
+           fill=GREY, font=text_font(22))
     d.text((40, 126), "Drawn from tools/veldikko/strokes.py. Guides, in the stroke cells only: the line, the bowl height, the mark "
            "floor (rose), the raised and lowered stem (faint). A bowl is shown with its stem in grey. Green dot: entry.",
-           fill=GREY, font=label_font(22))
+           fill=GREY, font=text_font(22))
     d.text((40, 158), "Tests set strokes side by side to test how they sit together. They are not letters or words of the script.",
-           fill=RED, font=label_font(22))
+           fill=RED, font=text_font(22))
 
     # -- part 1: the inventory, large
     y = 220
@@ -136,17 +136,17 @@ def sheet(out: Path):
         if st.kind not in ("mark", "join"):
             ex, ey = S.to_page(sh.entry[0], sh.entry[1], style)
             dot(d, ox + ex * sc, oy - ey * sc, GREEN, 5)
-        d.text((cx + 12, cy + cell + 6), sid, fill=INK, font=label_font(22))
-        d.text((cx + 12, cy + cell + 34), f"{st.name} · {st.kind}", fill=GREY, font=label_font(18))
+        d.text((cx + 12, cy + cell + 6), sid, fill=INK, font=text_font(22))
+        d.text((cx + 12, cy + cell + 34), f"{st.name} · {st.kind}", fill=GREY, font=text_font(18))
     y += inv_rows * (cell + 80) + 30
 
     # -- part 2: each stroke across its ranges
-    d.text((40, y), "Each stroke across its permitted ranges (Sinale)", fill=INK, font=label_font(32))
+    d.text((40, y), "Each stroke across its permitted ranges (Sinale)", fill=INK, font=text_font(32))
     y += 56
     for sid in ids:
         st = S.STROKES[sid]
         d.line([(40, y + row_h - 6), (W - 40, y + row_h - 6)], fill=RULE)
-        d.text((40, y + 70), sid, fill=INK, font=label_font(22))
+        d.text((40, y + 70), sid, fill=INK, font=text_font(22))
         x = 230
         sc = 0.75 if st.kind == "mark" else 0.19
         for label, params in variants(st):
@@ -156,22 +156,22 @@ def sheet(out: Path):
             ox = x + 95 - (lo + hi) / 2 * sc
             oy = y + row_h * (0.62 if st.kind == "mark" else 0.66)
             draw_path(img, path, ox, oy, sc)
-            d.text((x + 6, y + row_h - 30), label, fill=GREY, font=label_font(16))
+            d.text((x + 6, y + row_h - 30), label, fill=GREY, font=text_font(16))
             x += 196
         y += row_h
 
     # -- part 3: the tests at display size
     y += 40
     d.text((40, y), "Tests at display size — strokes set side by side, no line drawn; not letters or words of the script",
-           fill=INK, font=label_font(32))
+           fill=INK, font=text_font(32))
     y += 50
     d.text((40, y), "Each test reads from the right.",
-           fill=GREY, font=label_font(22))
+           fill=GREY, font=text_font(22))
     y += 50
     sc = 0.62
     half = W / 2
     for name, units in T.TESTS:
-        d.text((40, y), f"test: {name}", fill=RED, font=label_font(24))
+        d.text((40, y), f"test: {name}", fill=RED, font=text_font(24))
         y += 30
         oy = y + 440
         runs = [(stl, T.assemble(units, stl)) for stl in (S.HAND,)]
@@ -180,17 +180,17 @@ def sheet(out: Path):
         for col, (stl, tr) in enumerate(runs):
             x0 = 40 + col * half
             place(img, d, tr, stl, x0, x0 + half - 80, oy, k, rules=False)
-            d.text((x0, y + 600), stl.name, fill=GREY, font=label_font(18))
+            d.text((x0, y + 600), stl.name, fill=GREY, font=text_font(18))
         y += 650
     # -- part 4: body size
     y += 30
-    d.text((40, y), "Body size — the tests run on as lines at 48, 24 and 20 px to the em, no line drawn", fill=INK, font=label_font(32))
+    d.text((40, y), "Body size — the tests run on as lines at 48, 24 and 20 px to the em, no line drawn", fill=INK, font=text_font(32))
     y += 60
     for stl in (S.HAND,):
         runs = [T.assemble(u, stl) for _, u in T.TESTS]
         for px in (48, 24, 20):
             scale = px / 1000
-            d.text((40, y), f"{stl.name}, {px} px", fill=GREY, font=label_font(18))
+            d.text((40, y), f"{stl.name}, {px} px", fill=GREY, font=text_font(18))
             right = W - 60
             for line in range(2 if px < 40 else 1):
                 oy = y + px * 1.0 + 4
@@ -211,7 +211,7 @@ def sheet(out: Path):
 
     # -- part 5: the skeleton under the ink
     y += 20
-    d.text((40, y), "The second test over its own skeleton (red)", fill=INK, font=label_font(32))
+    d.text((40, y), "The second test over its own skeleton (red)", fill=INK, font=text_font(32))
     y += 50
     units = T.TESTS[1][1]
     sc = 0.5
@@ -220,7 +220,7 @@ def sheet(out: Path):
         tracks = T.assemble(units, stl)
         ox, _ = place(img, d, tracks, stl, 40, W - 60, oy, sc, rules=False)
         skeleton(d, tracks, stl, ox, oy, sc)
-        d.text((40, y + 10), stl.name, fill=GREY, font=label_font(22))
+        d.text((40, y + 10), stl.name, fill=GREY, font=text_font(22))
         y += 560
 
     img = img.crop((0, 0, W, int(y + 30)))

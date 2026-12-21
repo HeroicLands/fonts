@@ -7,7 +7,7 @@
 The sheet has five parts: every consonant and fused sign large in its four forms
 (full, half, final, r-foot); the independent vowels, the vowel signs on a few
 signs, _fa_ with the soft dot, the digits, the bars and the dividers; the signs
-run on at 48 and 24 px after Liberation Mono; real Vedyari words, the sample
+run on at 48 and 24 px after Andika; real Vedyari words, the sample
 phrases and a verse closed by both dividers, a stanza to a line, at display size;
 and the same words at 48, 24 and 20 px after their roman spelling. In a phrase,
 ``//`` stands for the single divider and ``***`` for the double.
@@ -25,7 +25,7 @@ sys.path.insert(0, str(HERE))
 import letters as L  # noqa: E402
 import strokes as S  # noqa: E402
 from specimens import BLUE, FAINT, GREY, INK, PAPER, RED, RULE, draw_path  # noqa: E402
-from render import label_font, latin_font  # noqa: E402
+from render import text_font  # noqa: E402
 
 WORDS = ["Vedyara", "dvarna", "Suryadvar", "Rajepur", "chendra", "karmija", "shroshta", "ikshva", "smiriti",
          "Padmavali", "purnakala", "Adanshreni", "foshu", "aisu", "Ganoka-shalda"]
@@ -76,12 +76,12 @@ def sheet(out: Path):
     W = 2400
     img = Image.new("RGB", (W, 16000), PAPER)
     d = ImageDraw.Draw(img)
-    d.text((40, 30), "Vedyakshara Classical — layer 2: the signs", fill=INK, font=label_font(46))
+    d.text((40, 30), "Vedyakshara Classical — layer 2: the signs", fill=INK, font=text_font(46))
     d.text((40, 94), "Drawn from tools/vedyakshara/letters.py on the reed strokes of strokes.py. Each sign: full · half · "
            "final · r-foot. Guides: the line, the x-height, and faint, the headline top, the flag head, the hook foot.",
-           fill=GREY, font=label_font(22))
+           fill=GREY, font=text_font(22))
     d.text((40, 126), "Twenty-two consonants and nineteen fused clusters, seven independent vowels (29 + 19 = 48), fa with "
-           "the soft dot, the vowel signs, the reed digits, the bars and the dividers.", fill=GREY, font=label_font(22))
+           "the soft dot, the vowel signs, the reed digits, the bars and the dividers.", fill=GREY, font=text_font(22))
     y = 190
 
     # -- part 1: every consonant and fused sign in its four forms
@@ -93,9 +93,9 @@ def sheet(out: Path):
         cx = 30 + (i % 2) * col_w
         cy = y + (i // 2) * row_h
         oy = cy + 170
-        d.text((cx, cy + 20), n, fill=INK, font=label_font(30))
+        d.text((cx, cy + 20), n, fill=INK, font=text_font(30))
         d.text((cx, cy + 58), "fused" if n in L.FUSED else ("soft dot" if n == "fa" else "consonant"), fill=GREY,
-               font=label_font(16))
+               font=text_font(16))
         x = cx + 140
         guides(d, x - 10, cx + col_w - 30, oy, sc)
         for form in ("full", "half", "final", "rfoot"):
@@ -109,14 +109,14 @@ def sheet(out: Path):
     # -- part 2: vowels, vowel signs, digits, bars
     def row(title, glyphs, labels, sc=0.2, step=None):
         nonlocal y
-        d.text((40, y), title, fill=INK, font=label_font(30))
+        d.text((40, y), title, fill=INK, font=text_font(30))
         y += 50
         oy = y + 180
         x = 60
         guides(d, 40, W - 40, oy, sc)
         for g, lab in zip(glyphs, labels):
             put(img, g.tracks, x, oy, sc)
-            d.text((x, oy + 70), lab, fill=GREY, font=label_font(18))
+            d.text((x, oy + 70), lab, fill=GREY, font=text_font(18))
             x += (step or g.adv * sc + 60)
         y += 300
 
@@ -132,9 +132,9 @@ def sheet(out: Path):
         [L.digit(c) for c in L.DIGITS] + [L.point(k) for k in (0, 1, 2)] + [L.divider(), L.divider(double=True)],
         list(L.DIGITS) + ["bar", "pause", "end", "single", "double"])
 
-    # -- part 3: the signs at text size after Liberation Mono
-    d.text((40, y), "The signs at 48 and 24 px, after Liberation Mono at the same size; faint rule: the shared x-height",
-           fill=INK, font=label_font(30))
+    # -- part 3: the signs at text size after Andika
+    d.text((40, y), "The signs at 48 and 24 px, after Andika at the same size; faint rule: the shared x-height",
+           fill=INK, font=text_font(30))
     y += 60
     lines = [("base", [L.sign(n) for n in list(L.CONSONANTS) + list(L.INDEPENDENT)]),
              ("fused", [L.sign(n) for n in L.FUSED + ["fa"]] + [L.digit(c) for c in L.DIGITS])]
@@ -143,7 +143,7 @@ def sheet(out: Path):
         for _, gl in lines:
             oy = y + px * 1.2
             d.line([(40, oy - S.X * s), (W - 40, oy - S.X * s)], fill=FAINT)
-            d.text((60, oy), "xhn", fill=BLUE, font=latin_font(px), anchor="ls")
+            d.text((60, oy), "xhn", fill=BLUE, font=text_font(px), anchor="ls")
             x = 60 + px * 2.4
             for g in gl:
                 if x + g.adv * s > W - 40:
@@ -156,7 +156,7 @@ def sheet(out: Path):
     # -- part 4: words and phrases at display size
     y += 30
     d.text((40, y), "Vedyari words from the note, compounds solid; the sample phrases; and a verse closed by both "
-           "dividers", fill=INK, font=label_font(30))
+           "dividers", fill=INK, font=text_font(30))
     y += 50
     sc = 0.12
     x = 60
@@ -167,18 +167,18 @@ def sheet(out: Path):
             y += 200
         oy = y + 120
         put(img, run.tracks, x, oy, sc)
-        d.text((x, oy + 40), wd, fill=GREY, font=label_font(18))
+        d.text((x, oy + 40), wd, fill=GREY, font=text_font(18))
         x += run.width * sc + 70
     y += 220
     for p in PHRASES + STANZAS:  # the verse a stanza to a line
         tr, wd = phrase(p)
         oy = y + 120
         put(img, tr, 60, oy, sc)
-        d.text((60, oy + 40), p, fill=GREY, font=label_font(18))
+        d.text((60, oy + 40), p, fill=GREY, font=text_font(18))
         y += 200
 
     # -- part 5: words at text size
-    d.text((40, y), "The same at 48, 24 and 20 px, after the roman spelling in Liberation Mono", fill=INK, font=label_font(30))
+    d.text((40, y), "The same at 48, 24 and 20 px, after the roman spelling in Andika", fill=INK, font=text_font(30))
     y += 60
     texts = [" ".join(WORDS[:5]), " ".join(WORDS[5:10]), " ".join(WORDS[10:]), PHRASES[0], PHRASES[1], VERSE]
     for px in (48, 24, 20):
@@ -186,8 +186,8 @@ def sheet(out: Path):
         for t in texts:
             oy = y + px * 1.2
             d.line([(40, oy - S.X * s), (W - 40, oy - S.X * s)], fill=FAINT)
-            d.text((60, oy), t, fill=BLUE, font=latin_font(px), anchor="ls")
-            x = 60 + d.textlength(t, font=latin_font(px)) + px
+            d.text((60, oy), t, fill=BLUE, font=text_font(px), anchor="ls")
+            x = 60 + d.textlength(t, font=text_font(px)) + px
             tr, wd = phrase(t)
             if x + wd * s > W - 40:
                 y += px * 1.6
@@ -195,10 +195,10 @@ def sheet(out: Path):
                 x = 60
             put(img, tr, x, oy, s)
             y += px * 1.9
-        d.text((40, y), f"{px} px", fill=GREY, font=label_font(18))
+        d.text((40, y), f"{px} px", fill=GREY, font=text_font(18))
         y += 40
     d.text((40, y + 10), "The signs are drawn, not shaped: the specimen splits the roman spelling itself. Layer 3 builds "
-           "the font and its rules.", fill=RED, font=label_font(20))
+           "the font and its rules.", fill=RED, font=text_font(20))
     img = img.crop((0, 0, W, int(y + 60)))
     out.parent.mkdir(parents=True, exist_ok=True)
     img.save(out)

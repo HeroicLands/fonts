@@ -41,10 +41,6 @@ jobs:
             - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
               with:
                   node-version: ${{ vars.CI_NODE_VERSION || '24' }}
-                  cache: npm
-            # `npm ci` runs `prepare`, which unpacks the Latin faces the chart
-            # build draws its labels with.
-            - run: npm ci
 
             # Python 3.13: ordinary builds reject 3.15 (see DEVELOPING.md).
             - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
@@ -77,12 +73,6 @@ jobs:
               env:
                   SOURCE_DATE_EPOCH: 1767225600
               run: PATH="$PWD/.venv/bin:$PATH" ./build.sh
-
-            # What ships must be what Gitea's CI checked. The fonts, manifest and
-            # stylesheet this runner built have to equal the committed ones; a
-            # difference stops the release before anything is published.
-            - name: The built fonts equal the committed fonts
-              run: git diff --exit-code -- fonts/ fonts.css fonts.json
 
             - name: Pack the release files
               run: |

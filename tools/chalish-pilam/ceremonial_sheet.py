@@ -6,7 +6,7 @@
 
 The sheet has four parts: the kit, each recurring part drawn alone in a block; the
 pilot glyphs large; the pilot set as an inscription in paired columns, read A1, B1,
-A2, B2; and the blocks at 48 and 24 px beside Liberation Mono.
+A2, B2; and the blocks at 48 and 24 px beside Andika.
 """
 
 import argparse
@@ -256,7 +256,7 @@ def main():
         sh.text(tx, sh.y + 60 + k * 24, line, 16, GREY)
     sh.y += len(rows) * (B * sc + gap) + 50
 
-    sh.heading("Blocks beside Liberation Mono at 48 and 24 px, set as the font sets them: spanning descender to ascender")
+    sh.heading("Blocks beside Andika at 48 and 24 px, set as the font sets them: spanning descender to ascender")
     for px in (48, 24):
         sc = px / 1000
         gs = sc * R.FONT_SCALE

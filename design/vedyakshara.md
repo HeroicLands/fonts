@@ -187,7 +187,7 @@ of the body.
 
 - every stroke large, against the line, the x-height, the headline's top, the
   flag head and the hook foot, a body or mark shown on its rope or stem in grey;
-- every stroke at 24 and 48 px to the em, after _xhn_ in Liberation Mono at the
+- every stroke at 24 and 48 px to the em, after _xhn_ in Andika at the
   same size;
 - seven rough sign skeletons hanging from a headline at display size: a bowl
   and stem, an arc and stem with the _i_ flag, a short bowl and stem with the _u_
@@ -195,8 +195,8 @@ of the body.
   with the soft dot, the _o_ hook and the _e_ flag, and an open arc beside a
   stem kicked forward at its foot;
 - one skeleton drawn over its own track, the track a red line under the ink;
-- the skeletons run on as words at 48, 24 and 20 px, after a line of Liberation
-  Mono at the same size, with the shared x-height ruled across both.
+- the skeletons run on as words at 48, 24 and 20 px, after a line of
+  Andika at the same size, with the shared x-height ruled across both.
 
 The skeletons test how the strokes sit together. They are not signs of the
 script.
@@ -343,7 +343,7 @@ two singles side by side.
 `specimens/vedyakshara/letters.png` holds every consonant, _fa_ and every fused
 sign in its forms (four, or three for a fused C + r sign); the independent vowels; _ka_ with each vowel sign and
 the vowel signs on other signs; the digits, the bars and the dividers; every sign
-at 48 and 24 px after Liberation Mono; fifteen words and four sample phrases from
+at 48 and 24 px after Andika; fifteen words and four sample phrases from
 the Vedyari note at display size, compounds solid, and a verse of two stanzas, the
 first closed by the single divider and the second by the double; and the same at
 48, 24 and 20 px after
@@ -461,7 +461,7 @@ these characters, and which breaks in a text take a divider, belongs to thalorna
 - `font_sheets.py` renders `specimens/vedyakshara/text.png`: Vedyari words, the
   sample phrases and a verse closed by both dividers, shaped by HarfBuzz from the
   built font, at display size and at 48, 24 and 20 px after their roman spelling
-  in Liberation Mono.
+  in Andika.
 - `tools/prove_guards.py` proves the guard and the font check fail the font
   without GSUB, the font check without GPOS, and the vertical guard with the
   Windows metrics cut to the line box.

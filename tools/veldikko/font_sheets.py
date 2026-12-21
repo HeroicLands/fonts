@@ -34,7 +34,7 @@ ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(1, str(HERE))
 from codes import Written  # noqa: E402
-from render import Renderer, label_font  # noqa: E402
+from render import Renderer, text_font  # noqa: E402
 
 PAPER = (243, 239, 228)
 INK = (28, 34, 40)
@@ -105,13 +105,13 @@ def forms_sheet(r: Renderer, out: Path):
     H = 230 + rows * 330 + 1200
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
-    d.text((40, 30), "Veldikko — layer 3: every letter in its four forms", fill=INK, font=label_font(46))
+    d.text((40, 30), "Veldikko — layer 3: every letter in its four forms", fill=INK, font=text_font(46))
     d.text((40, 94), "Read from the right: isolated, initial, medial, final, then the initial and medial stretched. "
-           "A grey rule marks each form's advance; the joins meet at its edges.", fill=GREY, font=label_font(22))
+           "A grey rule marks each form's advance; the joins meet at its edges.", fill=GREY, font=text_font(22))
     heads = ["isolated", "initial", "medial", "final", "initial, stretched", "medial, stretched"]
     xs = [W - 60 - i * 380 for i in range(6)]
     for x, h in zip(xs, heads):
-        d.text((x - 340, 150), h, fill=RED, font=label_font(22))
+        d.text((x - 340, 150), h, fill=RED, font=text_font(22))
     y = 200
     for g in LETTERS:
         base = y + 250
@@ -123,17 +123,17 @@ def forms_sheet(r: Renderer, out: Path):
             d.line([(x, base + 30), (x, base + 50)], fill=RULE, width=2)
             glyph_row(r, img, [name], size, x, base, 0)
         d.text((40, base - 40), {"carrier": "carrier", "dhasp": "dh (Áelendi)", "tej": "t'", "dej": "d'",
-                                 "kej": "k'", "gej": "g'"}.get(g, g), fill=INK, font=label_font(30))
+                                 "kej": "k'", "gej": "g'"}.get(g, g), fill=INK, font=text_font(30))
         y += 330
     d.text((40, y + 20), "The long tails of a word's last nasal: hook, sweep (ss01), ezh (ss02); isolated, then final",
-           fill=RED, font=label_font(24))
+           fill=RED, font=text_font(24))
     y += 80
     for g in ("m", "n", "ng"):
         base = y + 230
         names = [g, f"{g}.sweep", f"{g}.ezh", f"{g}.fina", f"{g}.fina.sweep", f"{g}.fina.ezh"]
         for x, name in zip(xs, names):
             glyph_row(r, img, [name], size, x, base, 0)
-        d.text((40, base - 40), g, fill=INK, font=label_font(30))
+        d.text((40, base - 40), g, fill=INK, font=text_font(30))
         y += 340
     img.crop((0, 0, W, y + 30)).save(out)
     return out
@@ -158,30 +158,30 @@ def joined_sheet(r: Renderer, out: Path):
     rows = len(SINALE_WORDS) + len(AELENDI_WORDS)
     img = Image.new("RGB", (W, 260 + rows * 300 + 120), PAPER)
     d = ImageDraw.Draw(img)
-    d.text((40, 30), "Veldikko — layer 3: words, joined, set by the font", fill=INK, font=label_font(46))
+    d.text((40, 30), "Veldikko — layer 3: words, joined, set by the font", fill=INK, font=text_font(46))
     d.text((40, 94), "The words of the letters sheet, shaped right to left from their code points. Right: display size; "
-           "left of it: 48 px. Each Sinale word converted from its romanization.", fill=GREY, font=label_font(22))
+           "left of it: 48 px. Each Sinale word converted from its romanization.", fill=GREY, font=text_font(22))
     y = 170
     texts = convert([w for w, _ in SINALE_WORDS])
-    d.text((40, y), "Sinale", fill=RED, font=label_font(30))
+    d.text((40, y), "Sinale", fill=RED, font=text_font(30))
     y += 40
     for (rom, gloss), text in zip(SINALE_WORDS, texts):
         base = y + 200
         put(r, img, text, size, W - 80, base)
         put(r, img, text, 48, W - 1000, base)
-        d.text((40, y + 90), rom, fill=INK, font=label_font(34))
-        d.text((40, y + 138), gloss, fill=GREY, font=label_font(20))
+        d.text((40, y + 90), rom, fill=INK, font=text_font(34))
+        d.text((40, y + 138), gloss, fill=GREY, font=text_font(20))
         y += 300
-    d.text((40, y), "Áelendi, from its letter-by-letter spelling", fill=RED, font=label_font(30))
+    d.text((40, y), "Áelendi, from its letter-by-letter spelling", fill=RED, font=text_font(30))
     y += 40
     for rom, gloss, sp in AELENDI_WORDS:
         base = y + 200
         text = spelled(sp, "aelendi")
         put(r, img, text, size, W - 80, base)
         put(r, img, text, 48, W - 1000, base)
-        d.text((40, y + 90), rom, fill=INK, font=label_font(34))
-        d.text((40, y + 138), gloss, fill=GREY, font=label_font(20))
-        d.text((40, y + 168), sp, fill=GREY, font=label_font(18))
+        d.text((40, y + 90), rom, fill=INK, font=text_font(34))
+        d.text((40, y + 138), gloss, fill=GREY, font=text_font(20))
+        d.text((40, y + 168), sp, fill=GREY, font=text_font(18))
         y += 300
     img.crop((0, 0, W, y + 20)).save(out)
     return out
@@ -212,10 +212,10 @@ def verse_sheet(r: Renderer, out: Path):
     W = 2400
     img = Image.new("RGB", (W, 2800), PAPER)
     d = ImageDraw.Draw(img)
-    d.text((40, 30), "Veldikko — layer 3: verse", fill=INK, font=label_font(46))
+    d.text((40, 30), "Veldikko — layer 3: verse", fill=INK, font=text_font(46))
     d.text((40, 94), f"Sample phrases of the Sinale note as a right-aligned block at 64 px, line height {BLOCK_LEADING} em; "
            "then at 40 px with the English beside them; then Veldikko words inside an English paragraph.",
-           fill=GREY, font=label_font(22))
+           fill=GREY, font=text_font(22))
     y = 180
     texts = convert([v for v, _ in VERSE])
     for text in texts:
@@ -224,21 +224,21 @@ def verse_sheet(r: Renderer, out: Path):
     y += 40
     for (rom, eng), text in zip(VERSE, texts):
         put(r, img, text, 40, W - 80, y + 40)
-        d.text((40, y), f"{rom} — “{eng}”", fill=GREY, font=label_font(22))
+        d.text((40, y), f"{rom} — “{eng}”", fill=GREY, font=text_font(22))
         y += 100
     y += 40
-    d.text((40, y), "Pitch and emphasis, which the romanization drops", fill=RED, font=label_font(28))
+    d.text((40, y), "Pitch and emphasis, which the romanization drops", fill=RED, font=text_font(28))
     y += 60
     for sp, what in TUNED:
         put(r, img, spelled(sp), 64, W - 80, y + 110)
-        d.text((40, y + 40), what, fill=GREY, font=label_font(22))
+        d.text((40, y + 40), what, fill=GREY, font=text_font(22))
         y += 190
     y += 30
     d.text((40, y), "Inline in an English paragraph: 36 px, line height 1.5 em, the lines evenly spaced", fill=RED,
-           font=label_font(28))
+           font=text_font(28))
     y += 80
     px, pitch = 36, 54
-    font = label_font(px)
+    font = text_font(px)
     words = convert([part for line in PARAGRAPH for part in line[1:2]])
     k = 0
     for line in PARAGRAPH:
@@ -264,13 +264,13 @@ def sizes_sheet(r: Renderer, out: Path, zoom: int = 6):
     text = "   ".join(convert([v for v, _ in VERSE]))
     img = Image.new("RGB", (W, 1700), PAPER)
     d = ImageDraw.Draw(img)
-    d.text((40, 30), "Veldikko — layer 3: text sizes", fill=INK, font=label_font(46))
+    d.text((40, 30), "Veldikko — layer 3: text sizes", fill=INK, font=text_font(46))
     d.text((40, 94), f"The verse at 48, 32, 24 and 20 px to the em; then 24 and 20 px enlarged {zoom}x without "
-           "smoothing.", fill=GREY, font=label_font(22))
+           "smoothing.", fill=GREY, font=text_font(22))
     y = 170
     for px in (48, 32, 24, 20):
         put(r, img, text, px, W - 60, y + px * 1.5)
-        d.text((40, y), f"{px} px", fill=GREY, font=label_font(20))
+        d.text((40, y), f"{px} px", fill=GREY, font=text_font(20))
         y += int(px * 2.2) + 30
     for px in (24, 20):
         w = int(r.width(text, px, direction="rtl")) + 8
@@ -279,7 +279,7 @@ def sizes_sheet(r: Renderer, out: Path, zoom: int = 6):
         part = small.crop((max(0, w - (W - 80) // zoom), 0, w, small.height))
         big = part.resize((part.width * zoom, part.height * zoom), Image.NEAREST)
         img.paste(big, (W - 40 - big.width, y))
-        d.text((40, y), f"{px} px, enlarged", fill=GREY, font=label_font(20))
+        d.text((40, y), f"{px} px, enlarged", fill=GREY, font=text_font(20))
         y += big.height + 30
     img.crop((0, 0, W, y + 20)).save(out)
     return out
@@ -294,10 +294,10 @@ def beside_sheet(r: Renderer, out: Path):
     text = convert([BESIDE])[0]
     img = Image.new("RGB", (W, 1400), PAPER)
     d = ImageDraw.Draw(img)
-    d.text((40, 30), "Veldikko beside Semaron Kuriale and Latin", fill=INK, font=label_font(46))
+    d.text((40, 30), "Veldikko beside Semaron Kuriale and Latin", fill=INK, font=text_font(46))
     d.text((40, 94), f"“{BESIDE}” set at one size in each: right, Veldikko; middle, Semaron Kuriale; left, a Latin face. "
            "The bowls stand at the shared x-height; the risers, stems and tails reach beyond it.", fill=GREY,
-           font=label_font(22))
+           font=text_font(22))
     y = 230
     for px in (20, 24, 48):
         base = y + px * 1.5
@@ -305,13 +305,13 @@ def beside_sheet(r: Renderer, out: Path):
             xh = base - 0.5135 * px
             for level in (base, xh):
                 d.line([(40, level), (W - 40, level)], fill=RULE, width=1)
-            d.text((W * 0.62, xh - 22), "x-height", fill=GREY, font=label_font(16))
+            d.text((W * 0.62, xh - 22), "x-height", fill=GREY, font=text_font(16))
         put(r, img, text, px, W - 60, base)
         w = semaron.width(BESIDE, px, direction="ltr")
         semaron.draw(img, W * 0.42, base, semaron.shape(BESIDE, direction="ltr"), px)
-        latin = label_font(px)
+        latin = text_font(px)
         d.text((140, base), BESIDE, fill=INK, font=latin, anchor="ls")
-        d.text((40, y), f"{px} px", fill=GREY, font=label_font(18))
+        d.text((40, y), f"{px} px", fill=GREY, font=text_font(18))
         y += int(px * 2.6) + 60
     img.crop((0, 0, W, y + 20)).save(out)
     return out

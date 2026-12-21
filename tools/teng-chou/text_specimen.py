@@ -26,7 +26,7 @@ sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
 import face  # noqa: E402
 import texts  # noqa: E402
-from render import Renderer, Shaped, label_font  # noqa: E402
+from render import Renderer, Shaped, text_font  # noqa: E402
 
 PAPER = (244, 238, 224)
 INK = (24, 21, 19)
@@ -44,23 +44,23 @@ def horizontal(r: Renderer, out: Path):
     H = 220 + sum(80 + (len(lines) + 1) // 2 * 150 + 4 * 46 + 100 for _, lines in passages) + 200
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
-    d.text((40, 30), "Teng Chou — set from the font, along a line", fill=INK, font=label_font(46))
+    d.text((40, 30), "Teng Chou — set from the font, along a line", fill=INK, font=text_font(46))
     d.text((40, 92), "As an inline span sets the characters: left to right. Each sentence at 72 px over its "
            "transliteration (signs of the syllabary in capitals); then the passage run on at 32, 20 and 14 px.",
-           fill=GREY, font=label_font(22))
+           fill=GREY, font=text_font(22))
     y = 170
     for title, lines in passages:
-        d.text((40, y), title, fill=INK, font=label_font(30))
+        d.text((40, y), title, fill=INK, font=text_font(30))
         y += 60
         for i, line in enumerate(lines):
             x = 40 if i % 2 == 0 else W // 2
             r.text(img, x, y + 72, texts.text(line), 72, color=INK)
-            d.text((x, y + 96), roman(line), fill=GREY, font=label_font(20))
+            d.text((x, y + 96), roman(line), fill=GREY, font=text_font(20))
             if i % 2 == 1 or i == len(lines) - 1:
                 y += 150
         run = "".join(texts.text(line) for line in lines)
         for px in (32, 20, 14):
-            d.text((40, y + px - 14), f"{px} px", fill=GREY, font=label_font(16))
+            d.text((40, y + px - 14), f"{px} px", fill=GREY, font=text_font(16))
             r.text(img, 110, y + px, run * (3 if px < 30 else 2), px, color=INK)
             y += px + 30
         y += 60
@@ -107,9 +107,9 @@ def vertical(r: Renderer, out: Path, size=96, body=32):
     H = 200 + per * size + 140 + per * body + 120
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
-    d.text((40, 30), "Teng Chou — set from the font, in columns", fill=INK, font=label_font(40))
+    d.text((40, 30), "Teng Chou — set from the font, in columns", fill=INK, font=text_font(40))
     d.text((40, 84), f"Read from the right. Every character takes exactly one em down the column, so a column of {per} "
-           f"is {per} em: each ruled cell is one em, at {size} px.", fill=GREY, font=label_font(20))
+           f"is {per} em: each ruled cell is one em, at {size} px.", fill=GREY, font=text_font(20))
     top = 170
     right = W - 120 - size // 2
     x, n = grid_block(r, img, d, run, right, top, size, per, big_cols)
@@ -118,10 +118,10 @@ def vertical(r: Renderer, out: Path, size=96, body=32):
     d.line([(mx, top), (mx, top + per * size)], fill=GREY, width=2)
     for yy in (top, top + per * size):
         d.line([(mx - 8, yy), (mx + 8, yy)], fill=GREY, width=2)
-    d.text((mx + 12, top + per * size / 2 - 12), f"{per} em", fill=GREY, font=label_font(20))
+    d.text((mx + 12, top + per * size / 2 - 12), f"{per} em", fill=GREY, font=text_font(20))
     y0 = top + per * size + 90
     d.text((40, y0 - 44), f"The same passages run on at {body} px, columns of {per} on the same one-em grid.",
-           fill=GREY, font=label_font(18))
+           fill=GREY, font=text_font(18))
     grid_block(r, img, d, run * 2, W - 120 - body // 2, y0, body, per, (W - 200) // body)
     img.crop((0, 0, W, y0 + per * body + 40)).save(out)
     return out
@@ -136,26 +136,26 @@ def tally_sheet(r: Renderer, out: Path, postscript: str = "TengChou-Regular"):
     W, H = 2000, 1300
     img = Image.new("RGB", (W, H), PAPER)
     d = ImageDraw.Draw(img)
-    d.text((40, 30), "Teng Chou — the tally of five", fill=INK, font=label_font(40))
+    d.text((40, 30), "Teng Chou — the tally of five", fill=INK, font=text_font(40))
     d.text((40, 84), "One stroke for each item, in this order; a finished tally is five. Set from the font.",
-           fill=GREY, font=label_font(20))
+           fill=GREY, font=text_font(20))
     for i, ch in enumerate(stage):
         x = 60 + i * 300
         r.text(img, x, 400, ch, 260, color=INK)
-        d.text((x, 420), f"{i + 1}", fill=GREY, font=label_font(24))
+        d.text((x, 420), f"{i + 1}", fill=GREY, font=text_font(24))
     y = 520
-    d.text((40, y), "Counts of " + ", ".join(map(str, counts)) + ", along a line at 48 px:", fill=GREY, font=label_font(20))
+    d.text((40, y), "Counts of " + ", ".join(map(str, counts)) + ", along a line at 48 px:", fill=GREY, font=text_font(20))
     for n in counts:
         y += 70
         line = stage[4] * (n // 5) + (stage[n % 5 - 1] if n % 5 else "")
         r.text(img, 60, y + 48, line, 48, color=INK)
-        d.text((60 + r.width(line, 48) + 30, y + 20), str(n), fill=GREY, font=label_font(22))
-    d.text((1180, 520), "The same counts in columns, from the right:", fill=GREY, font=label_font(20))
+        d.text((60 + r.width(line, 48) + 30, y + 20), str(n), fill=GREY, font=text_font(22))
+    d.text((1180, 520), "The same counts in columns, from the right:", fill=GREY, font=text_font(20))
     x = W - 100
     for n in counts:
         line = stage[4] * (n // 5) + (stage[n % 5 - 1] if n % 5 else "")
         r.draw(img, x, 570, column(r, line), 48, color=INK)
-        d.text((x - 20, 570 + 7 * 48 + 20), str(n), fill=GREY, font=label_font(22))
+        d.text((x - 20, 570 + 7 * 48 + 20), str(n), fill=GREY, font=text_font(22))
         x -= 110
     img.crop((0, 0, W, 1060)).save(out)
     return out

@@ -53,7 +53,7 @@ from scipy import ndimage
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE.parent))
-from render import label_font  # noqa: E402
+from render import text_font  # noqa: E402
 
 PAINT = HERE / "paint.json"
 ENCODING = HERE / "encoding.json"
@@ -354,7 +354,7 @@ def numbered(regions: Regions, scale=2):
     img[regions.ink] = (0, 0, 0)
     im = Image.fromarray(img).resize((regions.labels.shape[1] * scale, regions.labels.shape[0] * scale), Image.NEAREST)
     d = ImageDraw.Draw(im)
-    f = label_font(16)
+    f = text_font(16)
     for i, (x, y) in regions.centres().items():
         row, col = regions.to_px(x, y)
         d.text((col * scale, row * scale), str(i), fill=(200, 0, 0), font=f, anchor="mm",
@@ -375,8 +375,8 @@ def sheet(tiles, cols, title, cell, out: Path):
     head = 50
     page = Image.new("RGB", (cols * cell, head + sum(heights)), (250, 247, 240))
     d = ImageDraw.Draw(page)
-    d.text((16, 12), title, fill=(30, 30, 30), font=label_font(24))
-    cap = label_font(13)
+    d.text((16, 12), title, fill=(30, 30, 30), font=text_font(24))
+    cap = text_font(13)
     y = head
     for row, h in zip(rows, heights):
         for c, (im, caption) in enumerate(row):

@@ -22,7 +22,7 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import codepoint_order  # noqa: E402
 import shared_invisibles  # noqa: E402
-from render import Renderer, Shaped, label_font  # noqa: E402
+from render import Renderer, Shaped, text_font  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 PAPER = (250, 247, 240)
@@ -70,7 +70,7 @@ def draw_chart(family: dict) -> tuple[Image.Image, int]:
     height = MARGIN * 2 + CELL_H * sum(-(-len(g) // COLUMNS) for g in groups)
     img = Image.new("RGB", (MARGIN * 2 + CELL_W * COLUMNS, height), PAPER)
     draw = ImageDraw.Draw(img)
-    small, tiny = label_font(15), label_font(13)
+    small, tiny = text_font(15), text_font(13)
     scale = GLYPH_SIZE / renderer.upem
     drawn = 0
     y = MARGIN

@@ -40,7 +40,7 @@ Ch'alish P'ilam has an issue in this repository and no font.
 | Path                                                                                                                                            | Holds                                                                                                                                                                                                               |
 | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `sources/<Font>.ufo`                                                                                                                            | The source of each font: outlines, cmap, metrics, `features.fea`, GDEF categories and glyph order. The UFO is the source of truth.                                                                                  |
-| `fonts/<Font>-Regular.ttf` and `.woff2`                                                                                                         | The built fonts, committed. CI rebuilds them and fails if they differ.                                                                                                                                              |
+| `fonts/<Font>-Regular.ttf` and `.woff2`                                                                                                         | The built fonts, never committed. CI builds them.                                                                                                                                                                   |
 | `specimens/<font>/`                                                                                                                             | The specimen sheets.                                                                                                                                                                                                |
 | `design/<font>.md`                                                                                                                              | The design note, present tense: the system, the letters, the characters and their forms, the rounds.                                                                                                                |
 | `tools/<font>/`                                                                                                                                 | `check_font.py`, `guard.py` and `specimens.py` for each font, plus any encoding table such as `encoding.json`.                                                                                                      |
@@ -62,7 +62,7 @@ python tools/add_mac_names.py fonts/<Font>-Regular.ttf
 fonttools ttLib.woff2 compress -o fonts/<Font>-Regular.woff2 fonts/<Font>-Regular.ttf
 ```
 
-- **Reproducibility.** The fixed `SOURCE_DATE_EPOCH` sets the `head` timestamps, so two builds are byte-identical and CI can diff the committed fonts.
+- **Reproducibility.** The fixed `SOURCE_DATE_EPOCH` sets the `head` timestamps, so two builds on the same platform are byte-identical. The built fonts are never committed.
 - **`--keep-overlaps`.** Use it where a glyph's contours overlap by design and removing the overlap would merge something that should stay separate.
 - **TrueType outlines.** The fonts are OpenType fonts with TrueType (quadratic) outlines, shipped as `.ttf` and `.woff2`. fontmake converts the generators' cubic curves to quadratics within about one unit, which is invisible. TrueType outlines compress better in WOFF2 and render the same in browsers, Foundry and Typst. A CFF-outline `.otf` (`fontmake -o otf`) can be added for desktop or print users if one is ever wanted. The layout features are identical either way.
 - **Never edit a built font by hand.** Change the UFO, or regenerate it.
@@ -294,7 +294,7 @@ Latin forced right to left with the bidi override characters works, but HarfBuzz
 | `tools/sound_coverage.py`                 | Checks sound-script font files against the shared sound registry and each face’s declared visible characters, and checks each sound face’s manifest rows against the registry. Run `.venv/bin/python tools/sound_coverage.py <guide>` with a pronunciation guide containing `data.sounds` frontmatter. `--help` lists the argument and options.                                                                                                                                    |
 | `tools/prove_guards.py`                   | Each guard fails a deliberately broken font: a sign removed from the cmap, GSUB stripped, the box guard's question mark unmapped or put on glyph 0, or every advance widened. A guard that cannot fail proves nothing.                                                                                                                                                                                                                                                             |
 | `tools/<font>/specimens.py`               | Renders the sheets in `specimens/<font>/`. Look at every page.                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| CI (`.gitea/workflows/ci.yml`)            | Builds every font, runs each `check_font.py`, and fails if the committed fonts, `fonts.css` or `fonts.json` differ from the build. Also checks the formatting and the npm package. Also runs the hooks, the attribution check and the TODO check.                                                                                                                                                                                                                                  |
+| CI (`.gitea/workflows/ci.yml`)            | Builds every font, runs each `check_font.py`, and checks the package contents of the build. Also checks the formatting. Also runs the hooks, the attribution check and the TODO check.                                                                                                                                                                                                                                  |
 
 ### Shared metadata evidence
 
@@ -330,8 +330,7 @@ A proof invocation against an existing build and its captures is:
 ```
 
 The normal report has `mode: "metadata"`. It does not compare ordinary glyphs or
-lookups with a fixed release. Font-specific guards in `tools/check.py` and the
-committed-output comparison remain required for all font changes, including
+lookups with a fixed release. Font-specific guards in `tools/check.py` remain required for all font changes, including
 logographic fonts. An ordinary new glyph, advance, outline or lookup is not a
 metadata regression; changing its effect on metadata transparency is.
 
@@ -354,9 +353,9 @@ published sound code and inventory drift. Missing guide input fails the tests; n
 
 The `rebuilt-fonts` artifact includes source provenance, compiler mappings,
 proof mode, counts and failure records, guide coverage and mutation results,
-and every generated output the committed-output comparison checks: the fonts,
-stylesheet, manifest and charts. `DEVELOPING.md` describes how to verify and adopt the artifact. CI retains it for 30 days. Evidence collection runs
-after a successful build even when a later comparison fails; the failed check
+and every generated output: the fonts,
+stylesheet, manifest and charts. CI retains it for 30 days. Evidence collection runs
+after a successful build even when a later check fails; the failed check
 remains a failure. Acceptance requires successful coverage and proof results,
 matching checksums and source identity, and full font/package gates. Preserve accepted evidence separately when it must remain
 available beyond artifact retention.
@@ -374,10 +373,10 @@ Readers install nothing.
 - **Right-to-left blocks** use a right-to-left container (`dir="rtl"`) for alignment, in every target.
 - **Columns** (the temple hieroglyphs) use `writing-mode: vertical-rl` with `text-orientation: upright` in HTML, one quadrat to a row laid out by the build.
 - **One build rule for every target.** package-build marks text as a script, sets it in the script's font, converts right-to-left scripts to their code points, and lays out columns. Quadrats and cartouches in a line are the font's.
-- **npm.** The fonts are published as `@heroiclands/fonts`: `fonts/*.woff2`, `fonts/*.ttf`, `fonts.css`, `fonts.json`, `charts/`, `LICENSE` and `README.md`, and nothing else (`npm run check:package` asserts it).
-  - `build.sh` writes `fonts.css` and `fonts.json` after the fonts, and CI fails when either differs from a fresh build.
+- **Release zip.** The release job builds the fonts from the tag and attaches `fonts-<version>.zip`: `fonts/`, `fonts.css`, `fonts.json`, `LICENSE` and `README.md` (`npm run check:package` asserts the contents of the build in CI).
+  - `build.sh` writes `fonts.css` and `fonts.json` after the fonts. None of the generated files is committed.
   - A change a user of a font meets gets a changeset. Merging it to `main` opens the Version Packages pull request, and merging that tags `v<version>` on Gitea.
-  - The push mirror carries the tag to GitHub, where `.github/workflows/release.yml` publishes to npm under Trusted Publishing and cuts the GitHub Release.
+  - The push mirror carries the tag to GitHub, where `.github/workflows/release.yml` builds the fonts and cuts the GitHub Release.
 - **Licence.** The OFL lets a font be embedded in pages, documents and books, and bundled with software, without that work taking on the font's licence.
 
 ## Working with the owner

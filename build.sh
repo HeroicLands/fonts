@@ -1,5 +1,5 @@
 #!/bin/sh
-# Build every font from their UFO sources into fonts/, then write fonts.css, fonts.json and charts/.
+# Build every font from their UFO sources into fonts/, then write fonts.css, fonts.json and charts/. None of these outputs is committed; the runners build them.
 # Khelathi Zethu Glyphs then takes its quadrat and cartouche layout from tools/khelathi-zethu-glyphs/layout.py,
 # and Thuravark Carved its crowned frame from tools/thuravark-carved/crown.py.
 # Teng Chou's UFO is generated from its data by tools/teng-chou/build_ufo.py and Chalish

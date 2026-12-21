@@ -23,7 +23,6 @@
         "README.md"
     ],
     "devDependencies": {
-        "@betteroffice/fonts": "~0.6.0",
         "@changesets/cli": "^3.0.3",
         "@heroiclands/package-build": "^25.13.1"
     },
@@ -35,7 +34,7 @@
         "check:package": "node tools/package_check.mjs",
         "changeset": "changeset",
         "changeset:version": "changeset version && package-build changelog group && npm install --package-lock-only",
-        "prepare": "(git config core.hooksPath .githooks || true) && node tools/latin_fonts.mjs"
+        "prepare": "(git config core.hooksPath .githooks || true)"
     },
     "engines": {
         "node": ">=24.0.0"

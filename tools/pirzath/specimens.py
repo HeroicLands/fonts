@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from codes import Written, WrittenRenderer  # noqa: E402
-from render import Renderer, label_font  # noqa: E402
+from render import Renderer, text_font  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 PAPER = (248, 244, 236)
@@ -139,8 +139,8 @@ def glyph_chart(r: Renderer, out: Path):
     margin = 40
     img, d = page(margin * 2 + cols * cell_w, margin * 2 + rows * cell_h + 60)
     d.text((margin, 18), "Pirzath Carved — glyph chart, by the Latin that types it", fill=GREY,
-           font=label_font(22))
-    lab = label_font(20)
+           font=text_font(22))
+    lab = text_font(20)
     size = 130
     for i, (label, text) in enumerate(CHART):
         if not label:
@@ -176,8 +176,8 @@ def lost_letters(r: Renderer, out: Path):
     height = margin + 60 + block_h + 70 + 4 * word_h + 40
     img, d = page(width, height)
     d.text((margin, 18), "The seventeen lost letters, each over the spelling that types it",
-           fill=GREY, font=label_font(22))
-    lab = label_font(20)
+           fill=GREY, font=text_font(22))
+    lab = text_font(20)
     size = 130
     for i, (label, text) in enumerate(LOST_LETTERS):
         cx = margin + (i % cols) * cell_w
@@ -191,7 +191,7 @@ def lost_letters(r: Renderer, out: Path):
         d.text((cx + 12, cy + cell_h - 34), label, fill=GREY, font=lab)
     y = margin + 60 + block_h + 30
     d.text((margin, y), "Invented spellings for display only, not Khazari words", fill=GREY,
-           font=label_font(22))
+           font=text_font(22))
     y += 40
     per_row = 3
     col_w = (width - 2 * margin) // per_row
@@ -205,17 +205,17 @@ def lost_letters(r: Renderer, out: Path):
 
 def texts(r: Renderer, out: Path, size: int, title: str):
     lab_size = max(13, int(size * 0.42))
-    lab = label_font(lab_size)
-    head = label_font(int(lab_size * 1.1))
+    lab = text_font(lab_size)
+    head = text_font(int(lab_size * 1.1))
     line_h = int(size * 1.15)
     block_h = line_h + lab_size + 14
     longest = max(r.width(line, size) for _, lines in TEXTS for line in lines)
-    width = int(max(longest, max(label_font(lab_size).getlength(l) for _, ls in TEXTS for l in ls)) + 130)
+    width = int(max(longest, max(text_font(lab_size).getlength(l) for _, ls in TEXTS for l in ls)) + 130)
     total = 90
     for _, lines in TEXTS:
         total += int(lab_size * 1.6) + int(size * 0.15) + len(lines) * block_h + 20
     img, d = page(width, total)
-    d.text((40, 20), title, fill=GREY, font=label_font(22))
+    d.text((40, 20), title, fill=GREY, font=text_font(22))
     y = 80
     for heading, lines in TEXTS:
         d.text((40, y), heading, fill=INK, font=head)
@@ -233,8 +233,8 @@ def numerals(r: Renderer, out: Path):
     size = 110
     img, d = page(1500, 720)
     d.text((40, 20), "Numerals: nought to fifteen, typed 0-9 and @ # $ % ^ &, then numbers",
-           fill=GREY, font=label_font(22))
-    lab = label_font(20)
+           fill=GREY, font=text_font(22))
+    lab = text_font(20)
     x = 60
     for v in range(16):
         s = "0123456789@#$%^&"[v]
@@ -271,12 +271,12 @@ def paragraph(r: Renderer, out: Path, size: int = 40):
     lines.append(" ".join(line))
     line_h = int(size * 1.5)
     img, d = page(width, 100 + line_h * len(lines) + 60 + 30 * ((len(words) + 7) // 8))
-    d.text((40, 20), "Lexicon words in running text, reading size", fill=GREY, font=label_font(22))
+    d.text((40, 20), "Lexicon words in running text, reading size", fill=GREY, font=text_font(22))
     y = 70
     for ln in lines:
         r.text(img, margin, y + int(size * 0.8), ln, size, INK)
         y += line_h
-    lab = label_font(18)
+    lab = text_font(18)
     y += 20
     for i in range(0, len(words), 8):
         d.text((margin, y), "  ".join(words[i : i + 8]), fill=GREY, font=lab)

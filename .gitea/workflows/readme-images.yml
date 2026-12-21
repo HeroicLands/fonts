@@ -33,8 +33,14 @@ jobs:
                   python3.13 -m venv .venv
                   .venv/bin/pip install -r requirements.txt
 
-            # Both tools draw from the fonts and texts in the checkout and set
-            # their captions in Andika, so they need no build.
+            # Both tools draw from the built fonts and fonts.json, which are not
+            # in git, so the runner builds them first. The captions are set in
+            # Andika, which is committed.
+            - name: Build the fonts
+              env:
+                  SOURCE_DATE_EPOCH: 1767225600
+              run: PATH="$PWD/.venv/bin:$PATH" ./build.sh
+
             - name: Draw the header and the sample cards
               run: |
                   set -euo pipefail

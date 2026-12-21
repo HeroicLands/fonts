@@ -14,13 +14,10 @@ from fontTools.ttLib import TTFont
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 SUPERSAMPLE = 4
-# The Latin set beside a script for comparison: Liberation Mono, from the dev dependency
-# @betteroffice/fonts, unpacked into build/latin by npm ci. It is monospaced at 600
-# units to the em, so a line's advance is exact.
-LATIN_DIR = Path(__file__).resolve().parent.parent / "build" / "latin"
-LATIN_FONT = LATIN_DIR / "LiberationMono-Regular.ttf"
-# The face of every label on a sheet or specimen: Liberation Sans, from the same package.
-LABEL_FONT = LATIN_DIR / "LiberationSans-Regular.ttf"
+# The face of every label and of the roman text set beside a script: Andika, which the
+# repository carries under fonts/andika/.
+ANDIKA = Path(__file__).resolve().parent.parent / "fonts" / "andika"
+TEXT_FONT = ANDIKA / "Andika-Regular.ttf"
 
 
 class Shaped:
@@ -160,13 +157,7 @@ def signed_area(pts):
     return a / 2
 
 
-def label_font(size):
-    if not LABEL_FONT.exists():
-        raise SystemExit(f"{LABEL_FONT}: error: the label font is missing; run npm ci")
-    return ImageFont.truetype(str(LABEL_FONT), int(size))
-
-
-def latin_font(size):
-    if not LATIN_FONT.exists():
-        raise SystemExit(f"{LATIN_FONT}: error: the Latin comparison font is missing; run npm ci")
-    return ImageFont.truetype(str(LATIN_FONT), int(size))
+def text_font(size):
+    if not TEXT_FONT.exists():
+        raise SystemExit(f"{TEXT_FONT}: error: Andika is missing from the checkout")
+    return ImageFont.truetype(str(TEXT_FONT), int(size))

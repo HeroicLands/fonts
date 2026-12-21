@@ -159,7 +159,7 @@ half-finished diagnosis.
 - `python tools/codes_guard.py` — checks that every character of every font has exactly one glyph code
 - `python tools/check.py` — runs every check at once, as CI does; its `FONTS` table names each face and its font-specific checks
 
-A change to a font commits the rebuilt files in `fonts/` with it, and a change to
+A change to a font commits its sources, never the built files, and a change to
 the design updates the corresponding `design/<font>.md` note.
 
 ## 7. Which repository does an issue belong in?

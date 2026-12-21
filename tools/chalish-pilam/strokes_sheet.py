@@ -5,10 +5,10 @@
     .venv/bin/python tools/chalish-pilam/strokes_sheet.py [--out specimens/chalish-pilam/strokes.png]
 
 The sheet has six parts: every stroke large, in its cell; every stroke at 24 and 48 px
-to the em after "xHn" in Liberation Mono; rough signs built from the strokes, a test of
+to the em after "xHn" in Andika; rough signs built from the strokes, a test of
 how they sit together in the cell; bar-and-dot counts, 1 to 19; a page of paired
 columns with its reading order, the implied cells drawn on one column only; and runs of
-the rough signs at 96, 48 and 24 px beside a Latin sentence in Liberation Mono at one
+the rough signs at 96, 48 and 24 px beside a Latin sentence in Andika at one
 font size. The rough signs are not signs of the script.
 """
 
@@ -23,6 +23,9 @@ ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE))
 import strokes as S  # noqa: E402
 
+sys.path.insert(0, str(ROOT / "tools"))
+from render import text_font  # noqa: E402
+
 PAPER = "#f7f3eb"
 INK = "#1c1814"
 GREY = "#786f68"
@@ -31,12 +34,11 @@ FAINT = "#e6dece"
 CELL = "#c9b9a0"
 RED = "#a8301f"
 BLUE = "#285aaa"
-LABEL = "'Liberation Sans', sans-serif"
-# The Latin set beside a script for comparison: a face every system has, monospaced at 600
-# units to the em, so a line's advance is exact.
-LATIN = "'Liberation Mono', monospace"
-# Liberation Mono and Liberation Sans come from the dev dependency @betteroffice/fonts, unpacked into build/latin by npm ci.
-LATIN_DIR = ROOT / "build" / "latin"
+# Labels and the Latin set beside a script for comparison are Andika, which the repository
+# carries under fonts/andika/; a line's advance is measured from the same file.
+LABEL = "Andika"
+LATIN = "Andika"
+ANDIKA_DIR = ROOT / "fonts" / "andika"
 B = S.BLOCK
 M = 80.0  # the white inside a cell, a side, that keeps two neighbouring signs apart
 ADVANCE = B + 2 * 60.0  # every sign takes one advance: the cell and its gutter
@@ -73,11 +75,11 @@ class Sheet:
                         f'transform="matrix({scale} 0 0 {scale} {ox:.2f} {oy:.2f})"/>')
 
     def latin(self, x, base, s, px, color=BLUE):
-        """Set ``s`` as Latin in Liberation Mono; return its advance in px."""
+        """Set ``s`` as Latin in Andika; return its measured advance in px."""
         text = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
         self.out.append(f'<text x="{x:.2f}" y="{base:.2f}" font-family="{LATIN}" font-size="{px}" '
                         f'fill="{color}" xml:space="preserve">{text}</text>')
-        return 0.6 * px * len(s)
+        return text_font(px).getlength(s)
 
     def rule(self, x0, x1, y, color=RULE):
         self.out.append(f'<line x1="{x0}" y1="{y}" x2="{x1}" y2="{y}" stroke="{color}" stroke-width="1"/>')
@@ -163,11 +165,10 @@ def numeral(n):
 
 
 def rasterize(svg_file: Path, out: Path):
-    """Write the sheet's PNG, with Liberation Mono and Liberation Sans found in their package."""
-    for name in ("LiberationMono-Regular.ttf", "LiberationSans-Regular.ttf"):
-        if not (LATIN_DIR / name).exists():
-            raise SystemExit(f"{LATIN_DIR / name}: error: the font is missing; run npm ci")
-    out.write_bytes(bytes(resvg_py.svg_to_bytes(svg_string=svg_file.read_text(), font_dirs=[str(LATIN_DIR)])))
+    """Write the sheet's PNG, with Andika found in the checkout."""
+    if not (ANDIKA_DIR / "Andika-Regular.ttf").exists():
+        raise SystemExit(f"{ANDIKA_DIR / 'Andika-Regular.ttf'}: error: Andika is missing from the checkout")
+    out.write_bytes(bytes(resvg_py.svg_to_bytes(svg_string=svg_file.read_text(), font_dirs=[str(ANDIKA_DIR)])))
 
 
 def main():
@@ -213,7 +214,7 @@ def main():
     sh.y += cw + 70
 
     # -- part 2: at 24 and 48 px
-    sh.heading("Every stroke at 24 and 48 px to the em, after “xHn” in Liberation Mono at the same size")
+    sh.heading("Every stroke at 24 and 48 px to the em, after “xHn” in Andika at the same size")
     for px in (24, 48):
         sc = px / 1000
         base = sh.y + px + 6
@@ -276,7 +277,7 @@ def main():
     sh.y += rows * linep + 40
 
     # -- part 6: runs beside Latin
-    sh.heading("Rough signs run on beside Liberation Mono at one font size; faint rules: Latin's x-height and cap height")
+    sh.heading("Rough signs run on beside Andika at one font size; faint rules: Latin's x-height and cap height")
     sentence = "Rows of two."
     for px in (96, 48, 24):
         sc = px / 1000

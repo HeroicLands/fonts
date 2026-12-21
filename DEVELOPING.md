@@ -33,7 +33,7 @@ Every script draws on a block of code points of its own, and every face of a scr
 
 ## Package contents and the manifest
 
-The fonts are published to npm as `@heroiclands/fonts`. The package holds each font as WOFF2 and TrueType, `fonts.css` with one `@font-face` rule and one `hl-<font>` class per family, `fonts.json`, the manifest of the families, and `charts/`, the cheatsheet of each font.
+The release job builds the fonts from the tag and attaches them to the GitHub Release as `fonts-<version>.zip`. None of the generated files is in git. The zip holds each font as WOFF2 and TrueType, `fonts.css` with one `@font-face` rule and one `hl-<font>` class per family, `fonts.json`, the manifest of the families, and `charts/`, the cheatsheet of each font. Andika is the one font kept in git, because it is SIL's own release.
 
 `fonts.json` states, for each entry, its `name` (unique across the manifest), its `family` (the font-family), its `hl-<font>` class, its `files`, its `direction`, its OpenType `features` and its `codepoints`: every character the font draws, each with its code point, character name where the script's name table gives one, [glyph code](#glyph-codes), glyph name and kind. Sound faces also list the encoding registry's shared invisible sound codes as `control` rows; the visible charts omit them. Khelathi Zethu Glyphs' format controls are also of kind `control`. An entry can also provide `lineHeight`, a unitless multiplier of the font size for the minimum line spacing the face needs. The class sets the family's `font-family`, `font-feature-settings`, any declared `line-height` and, for a right-to-left family, `direction`. Consumers that set line spacing from the manifest apply `lineHeight` when present. Pirzath Hand's joined form needs `ss01`, which its class turns on; Pirzath Hand Lifted is the same font with `ss01` turned off. Thuravark Carved Bound is Thuravark Carved with `ss01` turned on, which binds common pairs of staves on one stem.
 
@@ -41,7 +41,7 @@ Text in one of these fonts is the font's own code points, inserted from the char
 
 `fonts.json` also lists, under `textFaces`, each Latin text face the package carries for setting text beside the scripts: its `name`, its `family`, its `licence` file and its `styles`, each with its `weight`, its `style` (`normal` or `italic`) and its `files`. A text face lives in a directory of its own under `fonts/`, with its foundry's licence beside its files, and has one `@font-face` rule per style in `fonts.css` and no class. Andika, from SIL Global, is the one text face: `fonts/andika/` holds the regular, italic, bold and bold italic styles of its release as SIL publishes them, TrueType and WOFF2, and SIL's `OFL.txt`. The files are never rebuilt, subset or converted, since a modified copy may not carry the reserved name "Andika"; a new release replaces them whole. `tools/write_css.py` reads each text face's family, weight and style from its files, and its `TEXT_FACES` table names the directory, the licence and the styles. The script tools read only the files directly in `fonts/`, so a text face is in none of their checks.
 
-The fonts are licensed under the SIL Open Font License 1.1, which `LICENSE` carries in the package. Andika keeps SIL's own licence, `fonts/andika/OFL.txt`.
+The fonts are licensed under the SIL Open Font License 1.1, which `LICENSE` carries in the zip. Andika keeps SIL's own licence, `fonts/andika/OFL.txt`.
 
 ## Helonika Book
 
@@ -80,7 +80,7 @@ The manually dispatched `Python 3.15 specimen diagnostic` workflow compares repe
 
 ## Cheatsheets
 
-Each font has a cheatsheet of every character it draws, in `charts/`; [`charts/index.md`](charts/index.md) links them all. A sheet holds two views:
+Each font has a cheatsheet of every character it draws. `build.sh` writes them to `charts/`, which is not in git, and `charts/index.md` links them all. The release PDF holds the code charts. A sheet holds two views:
 
 - **A code chart**, laid out like Unicode's charts: columns headed by the code point without its last hex digit, rows `0` to `F`, each cell holding the glyph above its code point, and a code point the font does not draw hatched. The grid runs left to right in every font. A long range is split into pages of eight columns, and a column with no character is left out.
 - **A table** of Character Name, Code (the [glyph code](#glyph-codes)), Character, Code Point (`U+05DC`), Entity (`&#1500;`) and Hex Entity (`&#x05DC;`), in code point order and grouped by kind.
@@ -89,7 +89,7 @@ The glyphs are outlines taken from the font, so a sheet reads without the font i
 
 ## Setting up
 
-The font toolchain runs on **Python 3.13**. Ordinary builds reject Python 3.15 because it corrupts long drawing runs; the manually dispatched diagnostic uses isolated Python 3.15 environments. Install the dependencies, which also activates the repository's git hooks and installs Liberation Mono, the Latin face the sheets set beside each script, and Liberation Sans, the face of every label on a sheet, chart and specimen (both from `@betteroffice/fonts`, which ships its faces packed; the `prepare` script runs `tools/latin_fonts.mjs` to unpack every face of its Latin pack into `build/latin/`). The PNG tools take the label face from `label_font` in `tools/render.py`, and the SVG tools name the family `Liberation Sans` and give `resvg-py` that directory as its font directory, so no system font is read. A tool whose font file is absent stops with one line naming the file and `npm ci`:
+The font toolchain runs on **Python 3.13**. Ordinary builds reject Python 3.15 because it corrupts long drawing runs; the manually dispatched diagnostic uses isolated Python 3.15 environments. Install the dependencies, which also activates the repository's git hooks. Every label on a sheet, chart and specimen, and the roman text set beside a script, is Andika from `fonts/andika/`. The PNG tools take it from `text_font` in `tools/render.py`, and the SVG tools name the family `Andika` and give `resvg-py` that directory as its font directory, so no system font is read. A tool whose Andika file is absent stops with one line naming the file:
 
 ```sh
 npm ci
@@ -131,28 +131,13 @@ manual is `tools/khelathi-zethu-glyphs/build.1`.
 
 ### Building the fonts
 
-Build the fonts into `fonts/`. The build is reproducible, so the committed fonts match a fresh build byte for byte:
+Build the fonts into `fonts/`. The build is reproducible on the runner:
 
 ```sh
 PATH=.venv/bin:$PATH ./build.sh
 ```
 
-CI rebuilds everything in `build.sh` and fails when any committed output differs: `fonts/`, `fonts.css`, `fonts.json`, and `charts/`, and an output the build writes that is not committed. The run's `rebuilt-fonts` artifact, kept 30 days, holds every generated output at the same relative paths. To adopt the artifact after a failed comparison:
-
-1. Download the artifact from the run's page in Gitea Actions and extract it into an empty directory.
-2. Read `source-sha.txt`. It is the pull request head (or the pushed commit) that the build is of; it must be the commit you mean to correct. `merge-sha.txt` is the commit the runner built, which on a pull request is the forge's merge of the head into the base.
-3. Inside the extracted directory run `shasum -a 256 -c SHA256SUMS`; every line must say `OK`.
-4. Mirror the generated paths into the checkout from its top level, with `x` naming the extracted directory. The charts directory is mirrored with deletion, so a chart page or glyph file the build no longer writes is removed; the generated files are copied:
-
-   ```sh
-   rsync -a --delete "$x/charts/" charts/
-   cp "$x"/fonts/*.ttf "$x"/fonts/*.woff2 fonts/
-   cp "$x/fonts.css" "$x/fonts.json" .
-   ```
-
-   Deletion is limited to `charts/`.
-
-5. Stage the generated paths with `git add -A -- fonts/ fonts.css fonts.json charts/`, then review the additions, changes and deletions with `git status` and `git diff --cached --stat` before committing. `git diff` alone omits new files.
+The build writes `fonts/`, `fonts.css`, `fonts.json` and `charts/`. They are listed in `.gitignore` and are never committed, because the generators are not bit-identical across platforms. Build them locally to preview or to run the guards. CI builds them on the runner, runs the guards against that build and keeps the result as the `rebuilt-fonts` artifact for 30 days. CI does not compare the build with committed files. `fonts/andika/` is the exception: it holds SIL's own release and is a source.
 
 `build.sh` runs `fontmake` and compresses the `.woff2`, once per font (`PirzathCarved` shown), adding Khelathi Zethu Glyphs' quadrat layout between the two with `tools/khelathi-zethu-glyphs/layout.py`, then runs `tools/write_css.py`, which writes `fonts.css` and `fonts.json` from the built fonts' name tables, the name and code tables and one table of per-family facts. `tools/charts.py` then writes `charts/` from `fonts.json` and the built fonts, and rasterizes the chart pages with `resvg-py`, pinned in `requirements.txt`:
 
@@ -199,7 +184,7 @@ Check the built fonts and prove that each guard fails a broken font:
 
 `tools/check.py` holds the one table of checks: each built font's own font check, its shaping guard and its other guards, and the checks that read every font (`tools/notdef_box.py`, `tools/vertical.py`, `tools/spacing.py`, `tools/font_names.py`, `tools/codepoints.py`, `tools/codes_guard.py` and `tools/charts_guard.py`). Each font's part of `tools/prove_guards.py` runs as its own command, `--font fonts/<Family>-Regular.ttf`, and the rest as `--shared`. CI runs the script as its check step. It refuses to run when a built font has no entry, when an entry has no built font, or when a font check, guard or distinctness check under `tools/` is in no command, so a new font or a new check is added to its table and nowhere else. Each check also runs alone, as its command in the table.
 
-Render the specimens:
+Render the specimens. Each command writes its sheets under `specimens/`, which is not in git, so a sheet is a local preview and is never committed:
 
 ```sh
 .venv/bin/python tools/codepoints_chart.py         # specimens/<face>/codepoints.png
@@ -272,17 +257,17 @@ CONFIG.fontDefinitions["Pirzath Carved"] = {
 };
 ```
 
-**Typst.** Point the compiler's font path at the package's `fonts/` folder, which Typst searches with its subdirectories, so Andika is found as well, and name the family in `#set text(font: "Qalezu Hand")`:
+**Typst.** Point the compiler's font path at the `fonts/` folder of the extracted release zip, which Typst searches with its subdirectories, so Andika is found as well, and name the family in `#set text(font: "Qalezu Hand")`:
 
 ```sh
-typst compile --font-path node_modules/@heroiclands/fonts/fonts book.typ
+typst compile --font-path path/to/extracted-zip/fonts book.typ
 ```
 
-The jsDelivr form is `https://cdn.jsdelivr.net/npm/@heroiclands/fonts@<version>/<file>`. A rule's URLs are relative, so every file resolves beside the stylesheet.
+A rule's URLs are relative, so every file resolves beside the stylesheet.
 
 ## README images and the PDF
 
-The README opens with a header image and shows one sample card per font, all in `docs/images/`. `tools/readme_header.py` draws the header, `header.png`. `tools/readme_samples.py` draws the cards, `<class>.png` for each script family and `hl-andika.png`. A card sets a line or two of the font's own text in the font's color on a dark ground, with the roman spelling small and grey under each line and the family name in a corner. Both tools read the fonts and `specimens/texts.json`, set their captions in Andika and need no build. Only CI writes `docs/images/`: the README images workflow, `.gitea/workflows/readme-images.yml`, draws them on each release tag and proposes them in a pull request from the release bot. A developer never commits them. To preview them, write them outside the repository:
+The README opens with a header image and shows one sample card per font, all in `docs/images/`. `tools/readme_header.py` draws the header, `header.png`. `tools/readme_samples.py` draws the cards, `<class>.png` for each script family and `hl-andika.png`. A card sets a line or two of the font's own text in the font's color on a dark ground, with the roman spelling small and grey under each line and the family name in a corner. Both tools read the fonts and `specimens/texts.json`, set their captions in Andika and read the built fonts and `fonts.json`, so run `build.sh` first. Only CI writes `docs/images/`: the README images workflow, `.gitea/workflows/readme-images.yml`, builds the fonts and draws the images on each release tag and proposes them in a pull request from the release bot. A developer never commits them. To preview them, write them outside the repository:
 
 ```sh
 .venv/bin/python tools/readme_header.py --out /path/to/preview/header.png
