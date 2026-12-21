@@ -42,7 +42,7 @@ jobs:
               with:
                   node-version: ${{ vars.CI_NODE_VERSION || '24' }}
                   cache: npm
-            # `npm ci` runs `prepare`, which unpacks the Latin faces the specimen
+            # `npm ci` runs `prepare`, which unpacks the Latin faces the chart
             # build draws its labels with.
             - run: npm ci
 
@@ -73,7 +73,7 @@ jobs:
                   echo "version=$version" >> "$GITHUB_OUTPUT"
                   echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
-            - name: Build the fonts, charts and specimens
+            - name: Build the fonts and charts
               env:
                   SOURCE_DATE_EPOCH: 1767225600
               run: PATH="$PWD/.venv/bin:$PATH" ./build.sh

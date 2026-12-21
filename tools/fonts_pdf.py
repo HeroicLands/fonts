@@ -71,7 +71,7 @@ from render import Renderer, Shaped  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 TEXTS = Path("specimens/texts.json")
-BANNER = Path("specimens/pages/hl-khelathi-zethu-glyphs-banner.webp")
+BANNER = Path("sources/khelathi-zethu-glyphs/banner.webp")
 ANDIKA = {
     "Regular": Path("fonts/andika/Andika-Regular.ttf"),
     "Italic": Path("fonts/andika/Andika-Italic.ttf"),

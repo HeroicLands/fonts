@@ -1,6 +1,6 @@
 """Assemble the files a release attaches, from a finished build.
 
-The release job builds the fonts, charts and specimens on the runner and then
+The release job builds the fonts and charts on the runner and then
 runs this script. Nothing here compiles anything; it only packs what the build
 wrote, so the zip is the same bytes wherever it is run from the same tree.
 

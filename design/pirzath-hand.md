@@ -398,9 +398,9 @@ There is no `ss01`, no joined form and no kerning.
 `tools/pirzath-hand/font_sheets.py` renders `specimens/pirzath-hand/text.png`
 from the built font: Khazari words at display size and the Khazari texts at 48,
 24 and 20 px, each after its roman spelling in Liberation Mono at the same size,
-with the shared x-height and cap height ruled across both. The chart, the README
-sample and the specimen page, `specimens/hl-pirzath-hand.md`, are written by
-the build.
+with the shared x-height and cap height ruled across both. The build writes the
+chart. The README card and the PDF's specimen page are drawn from
+`specimens/texts.json` by `tools/readme_samples.py` and `tools/fonts_pdf.py`.
 
 ```sh
 .venv/bin/python tools/pirzath-hand/font_sheets.py

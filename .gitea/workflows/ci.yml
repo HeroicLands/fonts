@@ -1,7 +1,7 @@
 name: CI
 
 # CI checks hooks, source hygiene, package contents and font-specific guards.
-# Rebuilt fonts, stylesheet, manifest, charts, specimens and README must match committed outputs.
+# Rebuilt fonts, stylesheet, manifest and charts must match committed outputs.
 # Shared metadata coverage, mutation checks and HarfBuzz transparency run against
 # the pinned guide and current fonts; transition comparisons are explicit proofs.
 
@@ -133,10 +133,10 @@ jobs:
                   path: ${{ runner.temp }}/khelathi-zethu-ufo/
                   if-no-files-found: ignore
                   retention-days: 30
-            - name: Committed fonts, stylesheet, manifest, charts, specimens and README match the build
+            - name: Committed fonts, stylesheet, manifest and charts match the build
               run: |
-                  git diff --exit-code -- fonts/ fonts.css fonts.json charts/ specimens/ README.md
-                  test -z "$(git ls-files --others --exclude-standard -- fonts/ fonts.css fonts.json charts/ specimens/ README.md)"
+                  git diff --exit-code -- fonts/ fonts.css fonts.json charts/
+                  test -z "$(git ls-files --others --exclude-standard -- fonts/ fonts.css fonts.json charts/)"
               if: ${{ !startsWith(github.event.pull_request.title, 'WIP:') && steps.ready.outcome == 'success' && (success()) }}
 
             - name: Check shared sound coverage against the pronunciation guide
@@ -193,13 +193,10 @@ jobs:
               run: |
                   set -eu
                   artifact="$RUNNER_TEMP/rebuilt-fonts"
-                  mkdir -p "$artifact/fonts" "$artifact/charts" "$artifact/specimens/pages" "$artifact/specimens/readme"
+                  mkdir -p "$artifact/fonts" "$artifact/charts"
                   cp fonts/*.ttf fonts/*.woff2 "$artifact/fonts/"
-                  cp fonts.css fonts.json README.md "$artifact/"
+                  cp fonts.css fonts.json "$artifact/"
                   cp -R charts/. "$artifact/charts/"
-                  cp specimens/*.md "$artifact/specimens/"
-                  cp -R specimens/pages/. "$artifact/specimens/pages/"
-                  cp -R specimens/readme/. "$artifact/specimens/readme/"
                   printf '%s\n' "$SOURCE_HEAD_SHA" > "$artifact/source-sha.txt"
                   git rev-parse HEAD > "$artifact/merge-sha.txt"
                   node --version > "$artifact/node-version.txt"

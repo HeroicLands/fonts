@@ -1,6 +1,6 @@
 name: README images
 
-# The README shows a header image and one sample image per font. They are built
+# The README shows a header image and one sample card per font. They are drawn
 # here, on the runner, and committed by the release bot in a pull request; a
 # developer never commits them, so the bytes cannot depend on a developer's
 # machine (HeroicLands/fonts#227). Run on each release tag and by hand. The
@@ -18,7 +18,6 @@ permissions:
 jobs:
     images:
         name: Build and propose the README images
-        # The lint runner's 60-minute limit; the build is long.
         runs-on: lint
         steps:
             # The bot's token is persisted by the checkout, so the branch is
@@ -29,32 +28,18 @@ jobs:
                   token: ${{ secrets.RELEASE_BOT_TOKEN }}
                   fetch-depth: 0
 
-            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
-              with:
-                  node-version: ${{ vars.CI_NODE_VERSION || '24' }}
-                  cache: npm
-            # `npm ci` runs `prepare`, which unpacks the Latin faces the
-            # specimen build draws its labels with.
-            - run: npm ci
-
             - name: Create the virtual environment
               run: |
                   python3.13 -m venv .venv
                   .venv/bin/pip install -r requirements.txt
 
-            - name: Build the fonts and the sample images
-              env:
-                  SOURCE_DATE_EPOCH: 1767225600
-              run: PATH="$PWD/.venv/bin:$PATH" ./build.sh
-
-            - name: Draw the header and gather the images
-              env:
-                  SOURCE_DATE_EPOCH: 1767225600
+            # Both tools draw from the fonts and texts in the checkout and set
+            # their captions in Andika, so they need no build.
+            - name: Draw the header and the sample cards
               run: |
                   set -euo pipefail
-                  mkdir -p docs/images
                   .venv/bin/python tools/readme_header.py --out docs/images/header.png
-                  cp specimens/readme/hl-*.png docs/images/
+                  .venv/bin/python tools/readme_samples.py --out docs/images
 
             - name: Propose the images
               env:

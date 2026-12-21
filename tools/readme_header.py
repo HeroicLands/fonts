@@ -11,7 +11,7 @@ capitals under its words. The rows hold four, three, four and three cells, centr
 Each sample is text the family already has:
 
 - a line of ``specimens/texts.json``, or its first words, written from its glyph codes
-  with ``tools/codes.py``, as the specimen pages write it;
+  with ``tools/codes.py``, as the PDF's specimens write it;
 - for Chalish Pilam, a few of the phrases of ``specimens/texts.json``, set one after
   another;
 - for Khelathi Zethu Glyphs, one reading of ``tools/khelathi-zethu-glyphs/samples.json``,
@@ -19,7 +19,7 @@ Each sample is text the family already has:
 - for Andika, the roman spelling of a line of ``specimens/texts.json``.
 
 Every sample is shaped by HarfBuzz from the built font and drawn with the font's own
-outlines by ``tools/render.py``, as the README samples and specimen pages are. Each is
+outlines by ``tools/render.py``, as the README cards are. Each is
 scaled so that its ink is the same height as the others, and smaller where it would
 not fit its cell. Veldikko's tall strokes stand far above its letters, so its ink is
 set taller. Every color has a contrast of at least 4.5:1 against the ground, and
@@ -27,6 +27,9 @@ the tool fails where one does not.
 
 The output depends only on the fonts and the texts, so the same tree gives the same
 bytes. The tool fails, naming the file, where a font or a text is missing.
+
+``tools/readme_samples.py`` draws the README's sample cards with this file's texts,
+colors, contrast check and drawing, which it imports.
 """
 
 from __future__ import annotations
@@ -37,6 +40,7 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
+import uharfbuzz as hb
 from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -63,6 +67,11 @@ GROUND = (13, 17, 23)  # #0d1117
 PANEL = (22, 27, 34)  # #161b22
 EDGE = (33, 38, 45)  # #21262d
 MIN_CONTRAST = 4.5
+
+
+def fail(message: str) -> None:
+    """Stop with an error that names the running tool."""
+    raise SystemExit(f"{Path(sys.argv[0]).name}: error: {message}")
 
 
 @dataclass(frozen=True)
@@ -121,19 +130,22 @@ def contrast(a: tuple[int, int, int], b: tuple[int, int, int]) -> float:
     return (la + 0.05) / (lb + 0.05)
 
 
-def check_colors() -> None:
+def check_contrast(name: str, color: str) -> None:
+    """Fail where `color` has less than MIN_CONTRAST against the ground or a panel."""
+    for ground in (GROUND, PANEL):
+        ratio = contrast(rgb(color), ground)
+        if ratio < MIN_CONTRAST:
+            fail(f"{name}: {color} has a contrast of {ratio:.2f}:1, below {MIN_CONTRAST}:1")
+
+
+def check_colors(samples: tuple[Sample, ...] = SAMPLES) -> None:
+    """Fail where two samples share a color or a color is too faint against the ground."""
     seen = set()
-    for s in SAMPLES:
+    for s in samples:
         if s.color in seen:
-            raise SystemExit(f"readme_header.py: error: {s.name}: the color {s.color} is used twice")
+            fail(f"{s.name}: the color {s.color} is used twice")
         seen.add(s.color)
-        for ground in (GROUND, PANEL):
-            ratio = contrast(rgb(s.color), ground)
-            if ratio < MIN_CONTRAST:
-                raise SystemExit(
-                    f"readme_header.py: error: {s.name}: {s.color} has a contrast of {ratio:.2f}:1, "
-                    f"below {MIN_CONTRAST}:1"
-                )
+        check_contrast(s.name, s.color)
 
 
 # -- inputs -----------------------------------------------------------------------
@@ -141,20 +153,30 @@ def check_colors() -> None:
 
 def read_json(path: Path) -> dict:
     if not path.is_file():
-        raise SystemExit(f"readme_header.py: error: {path} is missing")
+        fail(f"{path} is missing")
     return json.loads(path.read_text(encoding="utf-8"))
 
 
 def font(root: Path, rel: Path | str) -> Renderer:
     path = root / rel
     if not path.is_file():
-        raise SystemExit(f"readme_header.py: error: {path} is missing; build the fonts first")
+        fail(f"{path} is missing; build the fonts first")
     return Renderer(path)
 
 
 def families(root: Path) -> dict[str, dict]:
     """The families of fonts.json by class."""
     return {f["class"]: f for f in read_json(root / "fonts.json")["families"]}
+
+
+def face_of(root: Path, manifest: dict[str, dict], klass: str) -> tuple[dict | None, Renderer]:
+    """A sample's family in fonts.json, None for Andika, and its font."""
+    if klass == "andika":
+        return None, font(root, ANDIKA)
+    if klass not in manifest:
+        fail(f"fonts.json has no family {klass}")
+    family = manifest[klass]
+    return family, font(root, family["files"]["ttf"])
 
 
 def first_words(sequence: str, count: int) -> str:
@@ -168,7 +190,7 @@ def first_words(sequence: str, count: int) -> str:
 def text_lines(texts: dict, klass: str) -> list[dict]:
     data = texts["families"].get(klass)
     if not data or not data.get("lines"):
-        raise SystemExit(f"readme_header.py: error: specimens/texts.json: {klass} has no lines")
+        fail(f"specimens/texts.json: {klass} has no lines")
     return data["lines"]
 
 
@@ -190,8 +212,24 @@ def sample_text(root: Path, s: Sample, family: dict | None, texts: dict) -> str:
             for sample in scene["samples"]:
                 if sample["reading"] == s.reading:
                     return "".join(chr(int(points[i][2:], 16)) for i in sample["ids"])
-        raise SystemExit(f"readme_header.py: error: {setting / 'samples.json'}: no reading {s.reading!r}")
+        fail(f"{setting / 'samples.json'}: no reading {s.reading!r}")
     raise ValueError(s.kind)
+
+
+def sample_roman(s: Sample, texts: dict) -> str:
+    """The roman spelling of a sample, or "" where its script has none or the sample is roman."""
+    if s.kind == "line":
+        roman = text_lines(texts, s.klass)[s.picks[0]].get("roman", "")
+        return " ".join(roman.split()[: s.words]) if s.words else roman
+    if s.kind == "reading":
+        return s.reading
+    return ""
+
+
+def sample_english(s: Sample, texts: dict) -> str:
+    """The English of a sample's lines or phrases, joined by spaces."""
+    lines = text_lines(texts, s.source if s.kind == "roman" else s.klass)
+    return " ".join(lines[i]["english"] for i in s.picks)
 
 
 # -- drawing ----------------------------------------------------------------------
@@ -205,8 +243,35 @@ def ink_box(r: Renderer, shaped: Shaped) -> tuple[float, float, float, float]:
             xs += [gx + px for px, _ in pts]
             ys += [gy + py for _, py in pts]
     if not xs:
-        raise SystemExit("readme_header.py: error: a sample has no ink")
+        fail("a sample has no ink")
     return min(xs), min(ys), max(xs), max(ys)
+
+
+def shape_sample(face: Renderer, family: dict | None, text: str) -> Shaped:
+    """Text shaped in its family's direction and with its family's features."""
+    direction = "rtl" if family and family["direction"] == "rtl" else "ltr"
+    features = {f: True for f in family["features"]} if family else {}
+    return face.shape(text, features, direction)
+
+
+def shape_column(face: Renderer, text: str) -> Shaped:
+    """Text shaped top to bottom, as Teng Chou is written; y falls down the column."""
+    buf = hb.Buffer()
+    buf.add_str(text)
+    buf.direction = "ttb"
+    buf.script = "Zyyy"
+    buf.guess_segment_properties()
+    hb.shape(face.hb_font, buf, {})
+    glyphs, pen_y = [], 0
+    for info, pos in zip(buf.glyph_infos, buf.glyph_positions):
+        glyphs.append((info.codepoint, pos.x_offset, pen_y + pos.y_offset, pos.y_advance))
+        pen_y += pos.y_advance
+    return Shaped(glyphs, -pen_y)
+
+
+def caption_label(caption: Renderer, name: str) -> Shaped:
+    """A family name in Andika small capitals."""
+    return caption.shape(name, {"smcp": True, "kern": True}, "ltr", "Latn")
 
 
 def draw_centred(img: Image.Image, r: Renderer, shaped: Shaped, size: float, cx: float, cy: float,
@@ -226,16 +291,14 @@ def cell_image(s: Sample, face: Renderer, family: dict | None, text: str, captio
     d = ImageDraw.Draw(img)
     d.rounded_rectangle((0, 0, width - 1, CELL_H - 1), RADIUS, fill=PANEL, outline=EDGE, width=2)
 
-    direction = "rtl" if family and family["direction"] == "rtl" else "ltr"
-    features = {f: True for f in family["features"]} if family else {}
-    shaped = face.shape(text, features, direction)
+    shaped = shape_sample(face, family, text)
     x0, y0, x1, y1 = ink_box(face, shaped)
     room_w = width - 2 * CELL_PAD
     size = min(INK_H * s.scale * face.upem / (y1 - y0), room_w * face.upem / (x1 - x0),
                SAMPLE_H * face.upem / (y1 - y0))
     draw_centred(img, face, shaped, size, width / 2, CELL_PAD + SAMPLE_H / 2, color)
 
-    label = caption.shape(s.name, {"smcp": True, "kern": True}, "ltr", "Latn")
+    label = caption_label(caption, s.name)
     cap_k = CAPTION_SIZE / caption.upem
     cap_h = caption.tt["OS/2"].sCapHeight * cap_k
     baseline = CELL_H - CELL_PAD
@@ -263,13 +326,7 @@ def header(root: Path) -> Image.Image:
         y = MARGIN_Y + row * (CELL_H + GAP_Y)
         for _ in range(count):
             s = next(it)
-            if s.klass == "andika":
-                family, face = None, font(root, ANDIKA)
-            else:
-                if s.klass not in manifest:
-                    raise SystemExit(f"readme_header.py: error: fonts.json has no family {s.klass}")
-                family = manifest[s.klass]
-                face = font(root, family["files"]["ttf"])
+            family, face = face_of(root, manifest, s.klass)
             text = sample_text(root, s, family, texts)
             img.paste(cell_image(s, face, family, text, caption, cell_w), (x, y))
             x += cell_w + GAP_X

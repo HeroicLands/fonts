@@ -137,25 +137,22 @@ Build the fonts into `fonts/`. The build is reproducible, so the committed fonts
 PATH=.venv/bin:$PATH ./build.sh
 ```
 
-CI rebuilds everything in `build.sh` and fails when any committed output differs: `fonts/`, `fonts.css`, `fonts.json`, `charts/`, `specimens/` and `README.md`, and an output the build writes that is not committed. The run's `rebuilt-fonts` artifact, kept 30 days, holds every generated output at the same relative paths. The `specimens/readme/` images come from that artifact: a build on macOS draws the same pixels but writes different PNG bytes from CI's Linux image, so a local build never satisfies the comparison for them. To adopt the artifact after a failed comparison:
+CI rebuilds everything in `build.sh` and fails when any committed output differs: `fonts/`, `fonts.css`, `fonts.json`, and `charts/`, and an output the build writes that is not committed. The run's `rebuilt-fonts` artifact, kept 30 days, holds every generated output at the same relative paths. To adopt the artifact after a failed comparison:
 
 1. Download the artifact from the run's page in Gitea Actions and extract it into an empty directory.
 2. Read `source-sha.txt`. It is the pull request head (or the pushed commit) that the build is of; it must be the commit you mean to correct. `merge-sha.txt` is the commit the runner built, which on a pull request is the forge's merge of the head into the base.
 3. Inside the extracted directory run `shasum -a 256 -c SHA256SUMS`; every line must say `OK`.
-4. Mirror the generated paths into the checkout from its top level, with `x` naming the extracted directory. The generated directories are mirrored with deletion, so a chart page or glyph file the build no longer writes is removed; the generated files are copied:
+4. Mirror the generated paths into the checkout from its top level, with `x` naming the extracted directory. The charts directory is mirrored with deletion, so a chart page or glyph file the build no longer writes is removed; the generated files are copied:
 
    ```sh
    rsync -a --delete "$x/charts/" charts/
-   rsync -a --delete "$x/specimens/pages/" specimens/pages/
-   rsync -a --delete "$x/specimens/readme/" specimens/readme/
    cp "$x"/fonts/*.ttf "$x"/fonts/*.woff2 fonts/
-   cp "$x"/specimens/*.md specimens/
-   cp "$x/fonts.css" "$x/fonts.json" "$x/README.md" .
+   cp "$x/fonts.css" "$x/fonts.json" .
    ```
 
-   Deletion is limited to those three directories. The hand-made sheets and inputs under `specimens/<font>/`, `specimens/texts.json` and `specimens/menu-test.docx` are never deleted or replaced.
+   Deletion is limited to `charts/`.
 
-5. Stage the generated paths with `git add -A -- fonts/ fonts.css fonts.json charts/ specimens/ README.md`, then review the additions, changes and deletions with `git status` and `git diff --cached --stat` before committing. `git diff` alone omits new files. `specimens/pages/hl-<family>-passage.png` are the passage previews to inspect.
+5. Stage the generated paths with `git add -A -- fonts/ fonts.css fonts.json charts/`, then review the additions, changes and deletions with `git status` and `git diff --cached --stat` before committing. `git diff` alone omits new files.
 
 `build.sh` runs `fontmake` and compresses the `.woff2`, once per font (`PirzathCarved` shown), adding Khelathi Zethu Glyphs' quadrat layout between the two with `tools/khelathi-zethu-glyphs/layout.py`, then runs `tools/write_css.py`, which writes `fonts.css` and `fonts.json` from the built fonts' name tables, the name and code tables and one table of per-family facts. `tools/charts.py` then writes `charts/` from `fonts.json` and the built fonts, and rasterizes the chart pages with `resvg-py`, pinned in `requirements.txt`:
 
@@ -200,7 +197,7 @@ Check the built fonts and prove that each guard fails a broken font:
 .venv/bin/python tools/check.py --list                       # the commands, run nothing
 ```
 
-`tools/check.py` holds the one table of checks: each built font's own font check, its shaping guard and its other guards, and the checks that read every font (`tools/notdef_box.py`, `tools/vertical.py`, `tools/spacing.py`, `tools/font_names.py`, `tools/codepoints.py`, `tools/codes_guard.py`, `tools/charts_guard.py` and `tools/specimen_pages.py --check`). Each font's part of `tools/prove_guards.py` runs as its own command, `--font fonts/<Family>-Regular.ttf`, and the rest as `--shared`. CI runs the script as its check step. It refuses to run when a built font has no entry, when an entry has no built font, or when a font check, guard or distinctness check under `tools/` is in no command, so a new font or a new check is added to its table and nowhere else. Each check also runs alone, as its command in the table.
+`tools/check.py` holds the one table of checks: each built font's own font check, its shaping guard and its other guards, and the checks that read every font (`tools/notdef_box.py`, `tools/vertical.py`, `tools/spacing.py`, `tools/font_names.py`, `tools/codepoints.py`, `tools/codes_guard.py` and `tools/charts_guard.py`). Each font's part of `tools/prove_guards.py` runs as its own command, `--font fonts/<Family>-Regular.ttf`, and the rest as `--shared`. CI runs the script as its check step. It refuses to run when a built font has no entry, when an entry has no built font, or when a font check, guard or distinctness check under `tools/` is in no command, so a new font or a new check is added to its table and nowhere else. Each check also runs alone, as its command in the table.
 
 Render the specimens:
 
@@ -283,15 +280,19 @@ typst compile --font-path node_modules/@heroiclands/fonts/fonts book.typ
 
 The jsDelivr form is `https://cdn.jsdelivr.net/npm/@heroiclands/fonts@<version>/<file>`. A rule's URLs are relative, so every file resolves beside the stylesheet.
 
-## README samples and specimen pages
+## README images and the PDF
 
-`tools/readme_samples.py` writes the one-line sample image of each font that the README shows, to `specimens/readme/`. The README names each image by its absolute URL on the GitHub mirror, `https://raw.githubusercontent.com/HeroicLands/fonts/main/specimens/readme/<class>.png`, because Gitea and npm resolve no relative image inside a table, and links it to the font's specimen page.
-
-Each font has a specimen page, `specimens/<class>.md`, that shows the script at work: its letters, a sample of its marks on a few letters, and a passage of thalorna in the script, its lines numbered, with each line's English and its roman spelling under it. Teng Chou and Khelathi Zethu Glyphs show a sample of their characters and link the full chart, and Khelathi Zethu Glyphs shows the Khelathu banner with its English text in place of a passage. Chalish Pilam Common and Chalish Pilam Ceremonial record meaning rather than spelling, so their pages show the committed sheets of `specimens/chalish-pilam/`, written by the hand's own sheet tools, and list their passage line by line. `tools/specimen_pages.py` renders the images into `specimens/pages/` from the built fonts, shaping every line with HarfBuzz, writes the pages, and writes each font's Sample cell in the README; a README it rewrites wants `npm run format` to align the table. The texts are `specimens/texts.json`: each font's source note and, for each line, its glyph codes, roman spelling and English, as the source note writes them:
+The README opens with a header image and shows one sample card per font, all in `docs/images/`. `tools/readme_header.py` draws the header, `header.png`. `tools/readme_samples.py` draws the cards, `<class>.png` for each script family and `hl-andika.png`. A card sets a line or two of the font's own text in the font's color on a dark ground, with the roman spelling small and grey under each line and the family name in a corner. Both tools read the fonts and `specimens/texts.json`, set their captions in Andika and need no build. Only CI writes `docs/images/`: the README images workflow, `.gitea/workflows/readme-images.yml`, draws them on each release tag and proposes them in a pull request from the release bot. A developer never commits them. To preview them, write them outside the repository:
 
 ```sh
-.venv/bin/python tools/specimen_pages.py            # the pages, their images and the README cells
-.venv/bin/python tools/specimen_pages.py --check    # fails on a missing or out-of-date page, image or README cell
+.venv/bin/python tools/readme_header.py --out /path/to/preview/header.png
+.venv/bin/python tools/readme_samples.py --out /path/to/preview
 ```
 
-Both scripts run in `build.sh`. A font added to `fonts.json` gets its sample on the next build; the README then needs one row in its table, and `specimens/texts.json` an entry for its page. The pages and their images are not in the npm package; the README on npm links to them on GitHub.
+The text specimens and the code charts are in one PDF, `fonts-<version>.pdf`. `tools/fonts_pdf.py` writes it from the built fonts, `fonts.json` and `specimens/texts.json`. The release job, `.github/workflows/release.yml`, builds it and attaches it to the release; it is never committed. Each family's passage is set in the script with each line's roman spelling and English under it. Khelathi Zethu Glyphs is shown by the painted Khelathu banner, a hand-made source kept at `sources/khelathi-zethu-glyphs/banner.webp`. The tool checks the banner against the sha256 that `specimens/texts.json` gives. To preview the PDF:
+
+```sh
+.venv/bin/python tools/fonts_pdf.py --version 0.0.0 --out /path/to/preview
+```
+
+`specimens/texts.json` holds the texts all three tools set: each font's source note and, for each line, its glyph codes, roman spelling and English, as the source note writes them. A font added to `fonts.json` needs an entry there, a cell in the header and a card in `tools/readme_samples.py`.

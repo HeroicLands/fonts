@@ -103,7 +103,6 @@ FONTS = {
 # The checks that read every font, or none.
 SHARED = [
     "tools/prove_guards.py --shared",
-    "tools/specimen_pages.py --check",  # every specimen page and README cell match the fonts and specimens/texts.json
     "tools/spacing.py",  # every face is set at a natural spacing; --report prints the measures
     "tools/codepoints.py",  # each face draws its own code points and states no spelling
     "tools/notdef_box.py",
