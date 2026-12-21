@@ -1,5 +1,11 @@
 # @heroiclands/fonts
 
+## 2.1.10
+
+- The repository no longer holds the built fonts, `fonts.css`, `fonts.json` or `charts/`. The runners build them, and the release zip carries them.
+- The repository no longer holds the generated specimen sheets under `specimens/`.
+- The tools that draw sheets, specimens and charts set their labels and roman text in Andika, and `@betteroffice/fonts` is no longer a dependency.
+
 ## 2.1.9
 
 - The release attaches `fonts-<version>.pdf`, the text specimens followed by every character with its code point, and no longer attaches `charts.zip` or the specimen images.
