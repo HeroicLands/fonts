@@ -1,39 +1,105 @@
+![Fantasy script fonts: every font set in its own script](docs/images/header.png)
+
 # Fantasy script fonts
 
 Open-source fonts for invented writing systems, free to use in your own campaign, game, book or website. They were built for the [HeroicLands Thalorna](https://www.heroiclands.org/thalorna/) setting, and anyone may use them.
 
-| Font                     | What it is                                                                                | Direction                                      | Sample                                                                                                                                                                             | Chart                                                          |
-| ------------------------ | ----------------------------------------------------------------------------------------- | ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| Pirzath Carved           | Khazari (dwarven) runic lapidary                                                          | Left to right                                  | [![Pirzath Carved](https://raw.githubusercontent.com/HeroicLands/fonts/main/specimens/readme/hl-pirzath-carved.png)](specimens/hl-pirzath-carved.md)                               | [Pirzath Carved](charts/pirzath.md)                            |
-| Pirzath Hand             | Khazari (dwarven) common hand, the modern script                                          | Left to right                                  | [![Pirzath Hand](https://raw.githubusercontent.com/HeroicLands/fonts/main/specimens/readme/hl-pirzath-hand.png)](specimens/hl-pirzath-hand.md)                                     | [Pirzath Hand](charts/pirzath-hand.md)                         |
-| Thuravark Carved         | Proto-Pelwar (human) runic lapidary, derived from Pirzath, with the Tharavarkon recension | Left to right                                  | [![Thuravark Carved](https://raw.githubusercontent.com/HeroicLands/fonts/main/specimens/readme/hl-thuravark-carved.png)](specimens/hl-thuravark-carved.md)                         | [Thuravark Carved](charts/thuravark-carved.md)                 |
-| Semaron Kuriale          | Vylarian (human) chancery hand                                                            | Left to right                                  | [![Semaron Kuriale](https://raw.githubusercontent.com/HeroicLands/fonts/main/specimens/readme/hl-semaron-kuriale.png)](specimens/hl-semaron-kuriale.md)                            | [Semaron Kuriale](charts/semaron-kuriale.md)                   |
-| Helonika Book            | Helonic (human) book hand, geometric capitals over a round minuscule                      | Left to right                                  | [![Helonika Book](https://raw.githubusercontent.com/HeroicLands/fonts/main/specimens/readme/hl-helonika-book.png)](specimens/hl-helonika-book.md)                                  | [Helonika Book](charts/helonika-book.md)                       |
-| Vedyakshara Classical    | Vedyari (human) temple syllabary, hung from a headline                                    | Left to right                                  | [![Vedyakshara Classical](https://raw.githubusercontent.com/HeroicLands/fonts/main/specimens/readme/hl-vedyakshara-classical.png)](specimens/hl-vedyakshara-classical.md)          | [Vedyakshara Classical](charts/vedyakshara-classical.md)       |
-| Veldikko                 | Sinale (elvish) joined calligraphic hand                                                  | Right to left                                  | [![Veldikko](https://raw.githubusercontent.com/HeroicLands/fonts/main/specimens/readme/hl-veldikko.png)](specimens/hl-veldikko.md)                                                 | [Veldikko](charts/veldikko.md)                                 |
-| Merazan                  | Taruzeli mercantile script                                                                | Left to right                                  | [![Merazan](https://raw.githubusercontent.com/HeroicLands/fonts/main/specimens/readme/hl-merazan.png)](specimens/hl-merazan.md)                                                    | [Merazan](charts/merazan.md)                                   |
-| Qalezu Hand              | Au'Khelathu merchants' script                                                             | Right to left                                  | [![Qalezu Hand](https://raw.githubusercontent.com/HeroicLands/fonts/main/specimens/readme/hl-qalezu-hand.png)](specimens/hl-qalezu-hand.md)                                        | [Qalezu Hand](charts/qalezu-hand.md)                           |
-| Khelathi Zethu Glyphs    | Au'Khelathu temple hieroglyphs                                                            | Right to left                                  | [![Khelathi Zethu Glyphs](https://raw.githubusercontent.com/HeroicLands/fonts/main/specimens/readme/hl-khelathi-zethu-glyphs.png)](specimens/hl-khelathi-zethu-glyphs.md)          | [Khelathi Zethu Glyphs](charts/khelathi-zethu-glyphs.md)       |
-| Teng Chou                | Tantsou (human) logographic script                                                        | Vertical, top to bottom                        | [![Teng Chou](https://raw.githubusercontent.com/HeroicLands/fonts/main/specimens/readme/hl-teng-chou.png)](specimens/hl-teng-chou.md)                                              | [Teng Chou](charts/teng-chou.md)                               |
-| Chalish Pilam Common     | Ki'ich'chik everyday logographic hand                                                     | Left to right, read two to a row down a column | [![Chalish Pilam Common](https://raw.githubusercontent.com/HeroicLands/fonts/main/specimens/readme/hl-chalish-pilam-common.png)](specimens/hl-chalish-pilam-common.md)             | [Chalish Pilam Common](charts/chalish-pilam.md)                |
-| Chalish Pilam Ceremonial | Ki'ich'chik carved logographic hand, glyphs and syllable signs composed into blocks       | Left to right, read in paired columns          | [![Chalish Pilam Ceremonial](https://raw.githubusercontent.com/HeroicLands/fonts/main/specimens/readme/hl-chalish-pilam-ceremonial.png)](specimens/hl-chalish-pilam-ceremonial.md) | [Chalish Pilam Ceremonial](charts/chalish-pilam-ceremonial.md) |
+## The fonts
 
-Each font draws only its own characters, on code points of its own, so ordinary English text typed in one shows empty boxes. You insert characters by code point from the font's chart, which lists every character with its code point, its name and its code, a short name such as `PARGH` or `DIGIT_ZERO`.
+### Pirzath Carved
+
+Khazari (dwarven) runic lapidary. Left to right.
+
+![Pirzath Carved](docs/images/hl-pirzath-carved.png)
+
+### Pirzath Hand
+
+Khazari (dwarven) common hand, the modern script. Left to right.
+
+![Pirzath Hand](docs/images/hl-pirzath-hand.png)
+
+### Thuravark Carved
+
+Proto-Pelwar (human) runic lapidary, derived from Pirzath, with the Tharavarkon recension. Left to right.
+
+![Thuravark Carved](docs/images/hl-thuravark-carved.png)
+
+### Semaron Kuriale
+
+Vylarian (human) chancery hand. Left to right.
+
+![Semaron Kuriale](docs/images/hl-semaron-kuriale.png)
+
+### Helonika Book
+
+Helonic (human) book hand, geometric capitals over a round minuscule. Left to right.
+
+![Helonika Book](docs/images/hl-helonika-book.png)
+
+### Vedyakshara Classical
+
+Vedyari (human) temple syllabary, hung from a headline. Left to right.
+
+![Vedyakshara Classical](docs/images/hl-vedyakshara-classical.png)
+
+### Veldikko
+
+Sinale (elvish) joined calligraphic hand. Right to left.
+
+![Veldikko](docs/images/hl-veldikko.png)
+
+### Merazan
+
+Taruzeli mercantile script. Left to right.
+
+![Merazan](docs/images/hl-merazan.png)
+
+### Qalezu Hand
+
+Au'Khelathu merchants' script. Right to left.
+
+![Qalezu Hand](docs/images/hl-qalezu-hand.png)
+
+### Khelathi Zethu Glyphs
+
+Au'Khelathu temple hieroglyphs. Right to left.
+
+![Khelathi Zethu Glyphs](docs/images/hl-khelathi-zethu-glyphs.png)
+
+### Teng Chou
+
+Tantsou (human) logographic script. Vertical, top to bottom.
+
+![Teng Chou](docs/images/hl-teng-chou.png)
+
+### Chalish Pilam Common
+
+Ki'ich'chik everyday logographic hand. Left to right, read two to a row down a column.
+
+![Chalish Pilam Common](docs/images/hl-chalish-pilam-common.png)
+
+### Chalish Pilam Ceremonial
+
+Ki'ich'chik carved logographic hand, glyphs and syllable signs composed into blocks. Left to right, read in paired columns.
+
+![Chalish Pilam Ceremonial](docs/images/hl-chalish-pilam-ceremonial.png)
+
+Each font draws only its own characters, on code points of its own, so ordinary English text typed in one shows empty boxes. You insert characters by code point from the PDF, which lists every character of every font with its code point, its name and its code, a short name such as `PARGH` or `DIGIT_ZERO`.
 
 The sound-script fonts also carry shared invisible characters for sounds, stress,
 compound boundaries and tone. These characters preserve encoded text without
 adding ink or width, and do not interrupt the script's normal shaping. Each
 sound font's `fonts.json` character list includes the shared `SOUND_*` codes;
-the visible charts omit them. Stress, the compound boundary and tone come from
+the PDF's code charts omit them. Stress, the compound boundary and tone come from
 the shared encoding registry in `@heroiclands/package-build` and need no font
 code. Semaron Kuriale publishes three of these controls as codes, `STRESS`,
-`SHORT` and `COMPOUND_BOUNDARY`, and its chart lists them. The compound boundary
+`SHORT` and `COMPOUND_BOUNDARY`, and its code chart lists them. The compound boundary
 lets an encoding in a consuming package, such as thalorna's, write a hyphen the
 script does not draw.
 
 ## Download
 
-Every font is a TrueType file (`.ttf`, for documents and desktop apps) and a WOFF2 file (`.woff2`, for websites). Download them from the [latest release](https://github.com/HeroicLands/fonts/releases/latest), which also holds `charts.zip` (the character charts). Programs can take everything from npm instead; see [For programs](#for-programs).
+Every font is a TrueType file (`.ttf`, for documents and desktop apps) and a WOFF2 file (`.woff2`, for websites). Download them from the [latest release](https://github.com/HeroicLands/fonts/releases/latest), which also holds `fonts-<version>.pdf` (the text specimens, then every character of every font with its code point) and `fonts-<version>.zip`, everything programs need in one file; see [For programs](#for-programs).
 
 ## Install a font
 
@@ -58,39 +124,35 @@ Choose the font by its name, such as `Pirzath Carved`, in the font box of your w
 
 ## Insert characters
 
-Open the font's chart from the table above, find the character, and insert it by its code point, such as `U+1EA41`:
+Open the PDF from the latest release, find the character in its code charts (the PDF is searchable by code point, name or code), and insert it by its code point, such as `U+1EA41`:
 
 - **Word on Windows, and LibreOffice:** type the hex digits (`1EA41`) with the cursor after them and press Alt+X. The digits become the character.
 - **macOS:** choose Edit, Emoji & Symbols to open the Character Viewer, search for the code point, and double-click the character. The Unicode Hex Input source also types a code point with Option and four hex digits.
 - **Linux:** press Ctrl+Shift+U, type the hex digits, and press Enter.
 
-Set the character's font to the matching font, or it shows as an empty box. To type the characters you use most, set up a layout or input method of your own from the chart.
+Set the character's font to the matching font, or it shows as an empty box. To type the characters you use most, set up a layout or input method of your own from the PDF.
 
 ## For programs
 
-The fonts are on npm as `@heroiclands/fonts`, with the font files, `fonts.css`, the `fonts.json` manifest and the charts. The manifest lists each font’s chart characters with their code points, names and codes; sound fonts also list shared invisible sound codes as controls:
+Each release attaches `fonts-<version>.zip` and a `.sha256` file with its checksum. The zip holds the font files, `fonts.css` with one `@font-face` rule per family, the `fonts.json` manifest, the license and this README. The manifest lists each font's characters with their code points, names and codes; sound fonts also list shared invisible sound codes as controls. The release is built from the tag by the release workflow, not from files committed to the repository.
 
-```sh
-npm install @heroiclands/fonts
-```
-
-On a web page, import the stylesheet and name a family:
-
-```css
-@import "@heroiclands/fonts/fonts.css";
-```
+On a web page, host the files from the zip and import the stylesheet, then name a family:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@heroiclands/fonts@0/fonts.css" />
+<link rel="stylesheet" href="/fonts/fonts.css" />
 ```
 
-`@0` follows the newest 0.x release, and a full version pins one. A family is named by its font-family, such as `font-family: "Pirzath Carved"`, or by the `hl-<font>` class in `fonts.css`, which also turns on any OpenType feature the family needs and sets right-to-left families to run right to left.
+A family is named by its font-family, such as `font-family: "Pirzath Carved"`, or by the `hl-<font>` class in `fonts.css`, which also turns on any OpenType feature the family needs and sets right-to-left families to run right to left.
+
+To build with [`@heroiclands/package-build`](https://github.com/HeroicLands/package-build), pin the zip in its configuration, `fonts: { url, sha256 }`, and `package-build deps fetch` downloads it into the shared cache. The `@heroiclands/fonts` npm package receives no new versions; 2.1.7 is its last.
 
 For Foundry VTT, Typst and the manifest's contents, see [DEVELOPING.md](DEVELOPING.md).
 
 ## Andika
 
-The package also carries [Andika](https://software.sil.org/andika/), SIL Global's Latin face, in its regular, italic, bold and bold italic styles, in `fonts/andika/`. It sets the settings' names and the words of their tongues, written in roman letters, apart from the English around them. Its files are SIL's own release, unchanged, and `fonts.css` declares them under the family `Andika`.
+The release also carries [Andika](https://software.sil.org/andika/), SIL Global's Latin face, in its regular, italic, bold and bold italic styles, in `fonts/andika/`. It sets the settings' names and the words of their tongues, written in roman letters, apart from the English around them. Its files are SIL's own release, unchanged, and `fonts.css` declares them under the family `Andika`.
+
+![Andika](docs/images/hl-andika.png)
 
 ## Licence
 
