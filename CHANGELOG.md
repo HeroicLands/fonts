@@ -1,5 +1,9 @@
 # @heroiclands/fonts
 
+## 2.1.9
+
+- The release attaches `fonts-<version>.pdf`, the text specimens followed by every character with its code point, and no longer attaches `charts.zip` or the specimen images.
+
 ## 2.1.8
 
 - The release job builds the fonts from the tag and attaches `fonts-<version>.zip` with its `.sha256`, `charts.zip`, the README sample images and the specimen pages to the GitHub Release.
