@@ -1,5 +1,11 @@
 # @heroiclands/fonts
 
+## 2.1.11
+
+**Publishing**
+
+- The font jobs install their npm dependencies again and run the Teng Chou tests after the build, so the release builds the fonts from its tag.
+
 ## 2.1.10
 
 - The repository no longer holds the built fonts, `fonts.css`, `fonts.json` or `charts/`. The runners build them, and the release zip carries them.
