@@ -82,6 +82,9 @@ jobs:
             - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
               with:
                   node-version: ${{ vars.CI_NODE_VERSION || '24' }}
+                  cache: npm
+              if: ${{ !startsWith(github.event.pull_request.title, 'WIP:') && steps.ready.outcome == 'success' && (success()) }}
+            - run: npm ci
               if: ${{ !startsWith(github.event.pull_request.title, 'WIP:') && steps.ready.outcome == 'success' && (success()) }}
             - name: Create the virtual environment
               run: |
@@ -91,9 +94,6 @@ jobs:
             - name: Check the lookup proof's rejection cases
               if: ${{ !startsWith(github.event.pull_request.title, 'WIP:') && steps.ready.outcome == 'success' && (success()) }}
               run: .venv/bin/python -m unittest discover -s tools -p shared_metadata_proof_test.py
-            - name: Check the Teng Chou code points and formulas
-              if: ${{ !startsWith(github.event.pull_request.title, 'WIP:') && steps.ready.outcome == 'success' && (success()) }}
-              run: PATH="$PWD/.venv/bin:$PATH" npm run test:python
             - name: Check Zethu UFO comparison and artifact handling
               if: ${{ !startsWith(github.event.pull_request.title, 'WIP:') && steps.ready.outcome == 'success' && (success()) }}
               run: .venv/bin/python -m unittest discover -s tools -p khelathi_zethu_ufo_guard_test.py
@@ -103,6 +103,10 @@ jobs:
                   SOURCE_DATE_EPOCH: 1767225600
               run: HL_LAYOUT_EVIDENCE_DIR="$RUNNER_TEMP/rebuilt-fonts/layout" PATH="$PWD/.venv/bin:$PATH" ./build.sh
               if: ${{ !startsWith(github.event.pull_request.title, 'WIP:') && steps.ready.outcome == 'success' && (success()) }}
+            # These tests read the built fonts (fonts/TengChou-Regular.ttf), which only the build above writes.
+            - name: Check the Teng Chou code points and formulas
+              if: ${{ !startsWith(github.event.pull_request.title, 'WIP:') && steps.ready.outcome == 'success' && (success()) }}
+              run: PATH="$PWD/.venv/bin:$PATH" npm run test:python
             - name: Check the fonts
               id: check
               env:
