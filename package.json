@@ -24,7 +24,7 @@
     ],
     "devDependencies": {
         "@changesets/cli": "^3.0.3",
-        "@heroiclands/package-build": "^25.13.1"
+        "@heroiclands/package-build": "^25.13.21"
     },
     "scripts": {
         "test": "node --test tools/package_check.test.mjs",
