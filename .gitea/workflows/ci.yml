@@ -132,8 +132,12 @@ jobs:
                   path: ${{ runner.temp }}/khelathi-zethu-ufo/
                   if-no-files-found: ignore
                   retention-days: 30
+            # The guide comes from the forge, which needs a signed-in reader, so
+            # the request sends the job's own token.
             - name: Check shared sound coverage against the pronunciation guide
               if: ${{ !cancelled() && !startsWith(github.event.pull_request.title, 'WIP:') && steps.ready.outcome == 'success' && steps.build.outcome == 'success' }}
+              env:
+                  FORGE_TOKEN: ${{ github.token }}
               run: |
                   set -u
                   artifact="$RUNNER_TEMP/rebuilt-fonts"
@@ -141,7 +145,8 @@ jobs:
                   guide="$artifact/coverage/Pronouncing_Thalorna.md"
                   if (
                       curl --fail --silent --show-error --location --max-time 60 \
-                          'https://raw.githubusercontent.com/HeroicLands/thalorna/95513c8cf84d574b1cb5a6ab7df323317090b52b/assets/content/Lore/Pronouncing_Thalorna.md' -o "$guide" &&
+                          --header "Authorization: token $FORGE_TOKEN" \
+                          'https://git.pupluppy.org/api/v1/repos/HeroicLands/thalorna/raw/assets/content/Lore/Pronouncing_Thalorna.md?ref=95513c8cf84d574b1cb5a6ab7df323317090b52b' -o "$guide" &&
                       printf '%s  %s\n' '8ccf40fd0667ca2516f49d27affe270a493cad6a3bd8d646e78f6cba1970b182' "$guide" | sha256sum -c - &&
                       .venv/bin/python tools/sound_coverage.py "$guide" &&
                       SOUND_COVERAGE_GUIDE="$guide" .venv/bin/python -m unittest discover -s tools -p sound_coverage_test.py
