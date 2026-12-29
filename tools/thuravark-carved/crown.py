@@ -1,5 +1,7 @@
-# Copyright (c) 2026 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
+# This file is part of HeroicLands.
+# Copyright (c) 2026-2027 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
 # SPDX-License-Identifier: OFL-1.1
+
 """Add the crowned frame of the imperial recension to a built Thuravark Carved font.
 
     .venv/bin/python tools/thuravark-carved/crown.py fonts/ThuravarkCarved-Regular.ttf

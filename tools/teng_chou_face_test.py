@@ -1,5 +1,7 @@
-# Copyright (c) 2026 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
+# This file is part of HeroicLands.
+# Copyright (c) 2026-2027 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
 # SPDX-License-Identifier: OFL-1.1
+
 """Teng Chou's tools name a font by its PostScript name, and a base tool keeps every field but its weight."""
 
 import shutil

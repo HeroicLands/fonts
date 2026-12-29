@@ -1,5 +1,7 @@
-# Copyright (c) 2026 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
+# This file is part of HeroicLands.
+# Copyright (c) 2026-2027 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
 # SPDX-License-Identifier: OFL-1.1
+
 """Set Teng Chou's passages and assert the font sets every character of them.
 
     .venv/bin/python tools/teng-chou/guard.py [--font fonts/TengChou-Regular.ttf]

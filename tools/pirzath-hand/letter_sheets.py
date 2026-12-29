@@ -1,5 +1,7 @@
-# Copyright (c) 2026 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
+# This file is part of HeroicLands.
+# Copyright (c) 2026-2027 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
 # SPDX-License-Identifier: OFL-1.1
+
 """Render the Pirzath Hand letter sheet from the letters module.
 
     .venv/bin/python tools/pirzath-hand/letter_sheets.py [--out specimens/pirzath-hand/letters.png]

@@ -1,5 +1,7 @@
-# Copyright (c) 2026 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
+# This file is part of HeroicLands.
+# Copyright (c) 2026-2027 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
 # SPDX-License-Identifier: OFL-1.1
+
 """Khelathi-zethu drawing library: the spline and part model, the hairline stroker and the
 erase-behind union, the figure canon with its head, hand and body kits, `filled_outline`,
 and the quadrat and cord layout used to set inscriptions.

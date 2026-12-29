@@ -1,5 +1,7 @@
-# Copyright (c) 2026 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
+# This file is part of HeroicLands.
+# Copyright (c) 2026-2027 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
 # SPDX-License-Identifier: OFL-1.1
+
 """Check the paint map of Khelathi Zethu Glyphs against the built font.
 
     .venv/bin/python tools/khelathi-zethu-glyphs/paint_guard.py [--font fonts/KhelathiZethuGlyphs-Regular.ttf]

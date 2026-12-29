@@ -1,5 +1,7 @@
-# Copyright (c) 2026 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
+# This file is part of HeroicLands.
+# Copyright (c) 2026-2027 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
 # SPDX-License-Identifier: OFL-1.1
+
 """Add quadrat and cartouche layout to a built Khelathi Zethu Glyphs font.
 
     .venv/bin/python tools/khelathi-zethu-glyphs/layout.py fonts/KhelathiZethuGlyphs-Regular.ttf

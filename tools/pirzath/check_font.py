@@ -1,5 +1,7 @@
-# Copyright (c) 2026 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
+# This file is part of HeroicLands.
+# Copyright (c) 2026-2027 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
 # SPDX-License-Identifier: OFL-1.1
+
 """Load the built font and confirm every mapped character has a glyph.
 
     .venv/bin/python tools/pirzath/check_font.py [fonts/PirzathCarved-Regular.ttf]

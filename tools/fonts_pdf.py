@@ -1,5 +1,7 @@
-# Copyright (c) 2026 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
+# This file is part of HeroicLands.
+# Copyright (c) 2026-2027 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
 # SPDX-License-Identifier: OFL-1.1
+
 """Write the fonts' PDF: a title page, the text specimens, then the code charts.
 
     .venv/bin/python tools/fonts_pdf.py --version 2.1.8 --out release-assets

@@ -1,5 +1,7 @@
-# Copyright (c) 2026 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
+# This file is part of HeroicLands.
+# Copyright (c) 2026-2027 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
 # SPDX-License-Identifier: OFL-1.1
+
 """Set every glyph of a font source to its ink width and one sidebearing.
 
     .venv/bin/python tools/respace.py sources/<Font>.ufo [--sidebearing N] [--tighten N] [--space N]

@@ -1,5 +1,7 @@
-# Copyright (c) 2026 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
+# This file is part of HeroicLands.
+# Copyright (c) 2026-2027 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
 # SPDX-License-Identifier: OFL-1.1
+
 """Load the built hand font and confirm its character map, names, outlines and spacing.
 
     .venv/bin/python tools/pirzath-hand/check_font.py [fonts/PirzathHand-Regular.ttf]

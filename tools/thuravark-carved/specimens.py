@@ -1,5 +1,7 @@
-# Copyright (c) 2026 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
+# This file is part of HeroicLands.
+# Copyright (c) 2026-2027 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
 # SPDX-License-Identifier: OFL-1.1
+
 """Render the Thuravark Carved specimen sheets to PNG.
 
     .venv/bin/python tools/thuravark-carved/specimens.py [--font fonts/ThuravarkCarved-Regular.ttf]

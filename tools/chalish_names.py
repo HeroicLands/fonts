@@ -1,5 +1,7 @@
-# Copyright (c) 2026 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
+# This file is part of HeroicLands.
+# Copyright (c) 2026-2027 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
 # SPDX-License-Identifier: OFL-1.1
+
 """Write the character names of Ch'alish P'ilam's two hands: tools/names/chalish.json for
 Chalish Pilam Common and tools/names/chalishceremonial.json for Chalish Pilam Ceremonial.
 

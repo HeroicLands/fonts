@@ -1,5 +1,7 @@
-# Copyright (c) 2026 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
+# This file is part of HeroicLands.
+# Copyright (c) 2026-2027 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
 # SPDX-License-Identifier: OFL-1.1
+
 """Shape Veldikko's fixtures and assert the font sets each one rightly.
 
     .venv/bin/python tools/veldikko/guard.py [--font fonts/Veldikko-Regular.ttf]

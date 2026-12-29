@@ -1,5 +1,7 @@
-# Copyright (c) 2026 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
+# This file is part of HeroicLands.
+# Copyright (c) 2026-2027 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
 # SPDX-License-Identifier: OFL-1.1
+
 """Write sources/TengChou.ufo from the Teng Chou data.
 
     .venv/bin/python -I tools/teng-chou/build_ufo.py [--face brush] [--out sources/TengChou.ufo]

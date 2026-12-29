@@ -1,5 +1,7 @@
-# Copyright (c) 2026 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
+# This file is part of HeroicLands.
+# Copyright (c) 2026-2027 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
 # SPDX-License-Identifier: OFL-1.1
+
 """Generate the Khelathi Zethu Glyphs UFO from committed drawing modules and encoding.
 
 The drawing fits curves on a ten-unit grid per drawing unit, then quantizes at
