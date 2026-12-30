@@ -1,5 +1,7 @@
-# Copyright (c) 2026 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
+# This file is part of HeroicLands.
+# Copyright (c) 2026-2027 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
 # SPDX-License-Identifier: OFL-1.1
+
 """Render the Ch'alish P'ilam common hand's stroke sheet from the stroke generator.
 
     .venv/bin/python tools/chalish-pilam/strokes_sheet.py [--out specimens/chalish-pilam/strokes.png]

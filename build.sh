@@ -1,4 +1,8 @@
 #!/bin/sh
+# This file is part of HeroicLands.
+# Copyright (c) 2026-2027 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 # Build every font from their UFO sources into fonts/, then write fonts.css, fonts.json and charts/. None of these outputs is committed; the runners build them.
 # Khelathi Zethu Glyphs then takes its quadrat and cartouche layout from tools/khelathi-zethu-glyphs/layout.py,
 # and Thuravark Carved its crowned frame from tools/thuravark-carved/crown.py.

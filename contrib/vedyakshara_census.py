@@ -1,5 +1,7 @@
-# Copyright (c) 2026 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
+# This file is part of HeroicLands.
+# Copyright (c) 2026-2027 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
 # SPDX-License-Identifier: OFL-1.1
+
 """Count the consonant pairs of Vedyari, to choose the fused signs.
 
     .venv/bin/python contrib/vedyakshara_census.py PATH/TO/Skills/Languages/Vedyari.md

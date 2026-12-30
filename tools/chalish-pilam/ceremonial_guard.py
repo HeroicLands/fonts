@@ -1,5 +1,7 @@
-# Copyright (c) 2026 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
+# This file is part of HeroicLands.
+# Copyright (c) 2026-2027 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
 # SPDX-License-Identifier: OFL-1.1
+
 """Shape blocks of codage through Chalish Pilam Ceremonial and assert they are the blocks ``blocks.compose`` lays out.
 
     .venv/bin/python tools/chalish-pilam/ceremonial_guard.py [--font fonts/ChalishPilamCeremonial-Regular.ttf]

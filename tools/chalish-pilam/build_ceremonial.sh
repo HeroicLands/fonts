@@ -1,6 +1,8 @@
 #!/bin/sh
-# Copyright (c) 2026 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
+# This file is part of HeroicLands.
+# Copyright (c) 2026-2027 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
 # SPDX-License-Identifier: OFL-1.1
+
 # Build Chalish Pilam Ceremonial: its UFO from the drawing modules, then the TrueType and WOFF2 fonts.
 #
 #     PATH=.venv/bin:$PATH tools/chalish-pilam/build_ceremonial.sh

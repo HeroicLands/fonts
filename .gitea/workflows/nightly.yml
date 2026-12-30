@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+name: Nightly checks
+
+# Runs the font checks of `tools/check.py` on the `nightly` runner, through the
+# organization's shared nightly-checks workflow. They take about 22 minutes, so
+# the pull-request job leaves them out. A failure is retried once, and a check
+# that still fails gets an issue. The cron is in UTC: 08:55 falls inside the
+# midnight to 04:00 Pacific window in winter and in summer. A pull request
+# carrying the `ci/slow` label runs the same checks on each push and files no
+# issue. A WIP pull request skips them, as CI skips its long checks.
+on:
+    schedule:
+        - cron: "55 8 * * *"
+    workflow_dispatch:
+    pull_request:
+        branches: [main]
+        types: [labeled, synchronize]
+
+permissions:
+    contents: read
+
+jobs:
+    nightly:
+        if: >-
+            github.event_name != 'pull_request' ||
+            (contains(github.event.pull_request.labels.*.name, 'ci/slow') &&
+            !startsWith(github.event.pull_request.title, 'WIP:'))
+        uses: HeroicLands/.github/.gitea/workflows/nightly-checks.yml@c2d4de80d1b8946bba35dbece1f3fc94c5e59fa6 # main
+        with:
+            # The checks read the built fonts, so the setup builds them on the
+            # runner as the CI job does. Nothing built here is published.
+            setup: |
+                npm ci
+                python3.13 -m venv .venv
+                .venv/bin/pip install -r requirements.txt
+                SOURCE_DATE_EPOCH=1767225600 PATH="$PWD/.venv/bin:$PATH" ./build.sh
+            checks: |
+                [{ "name": "Check the fonts", "command": ".venv/bin/python tools/check.py", "timeout-minutes": 90 }]
+        # By name, never `secrets: inherit`.
+        secrets:
+            RELEASE_BOT_TOKEN: ${{ secrets.RELEASE_BOT_TOKEN }}

@@ -1,5 +1,7 @@
-# Copyright (c) 2026 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
+# This file is part of HeroicLands.
+# Copyright (c) 2026-2027 Tom Rodriguez ("Toasty") — <toasty@heroiclands.org>
 # SPDX-License-Identifier: OFL-1.1
+
 """Write what sources/QalezuHand.ufo derives from tools/qalezu-hand/encoding.json.
 
     .venv/bin/python tools/qalezu-hand/apply_encoding.py [--check]

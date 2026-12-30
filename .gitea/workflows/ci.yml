@@ -1,6 +1,7 @@
 name: CI
 
-# CI checks hooks, source hygiene, package contents and font-specific guards.
+# CI checks hooks, source hygiene, package contents and the quick font guards.
+# The slow font checks of `tools/check.py` run in nightly.yml.
 # The fonts, stylesheet, manifest and charts are built on the runner and never committed.
 # Shared metadata coverage, mutation checks and HarfBuzz transparency run against
 # the pinned guide and current fonts; transition comparisons are explicit proofs.
@@ -33,14 +34,14 @@ jobs:
         runs-on: light
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-            - uses: HeroicLands/.github/actions/githooks@f0b4919bba1abe59bfca280bca1405f5634ee36e # main
+            - uses: HeroicLands/.github/actions/githooks@c2d4de80d1b8946bba35dbece1f3fc94c5e59fa6 # main
 
     todos:
         name: No TODO or FIXME markers
         runs-on: light
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-            - uses: HeroicLands/.github/actions/todos@f0b4919bba1abe59bfca280bca1405f5634ee36e # main
+            - uses: HeroicLands/.github/actions/todos@c2d4de80d1b8946bba35dbece1f3fc94c5e59fa6 # main
               with:
                   paths: tools
                   extensions: .py
@@ -107,17 +108,25 @@ jobs:
             - name: Check the Teng Chou code points and formulas
               if: ${{ !startsWith(github.event.pull_request.title, 'WIP:') && steps.ready.outcome == 'success' && (success()) }}
               run: PATH="$PWD/.venv/bin:$PATH" npm run test:python
-            - name: Check the fonts
-              id: check
+            # The two UFO guards stay in the pull-request job: each keeps the UFO it
+            # generates when the committed one differs, and the steps below upload it.
+            # The rest of `tools/check.py` runs in the nightly checks.
+            - name: Check the Teng Chou UFO against its generator
+              id: teng_chou_ufo
               env:
                   TENG_CHOU_UFO_KEEP: ${{ runner.temp }}/teng-chou-ufo
+              run: .venv/bin/python tools/teng-chou/ufo_guard.py
+              if: ${{ !startsWith(github.event.pull_request.title, 'WIP:') && steps.ready.outcome == 'success' && (success()) }}
+            - name: Check the Khelathi Zethu UFO against its generator
+              id: khelathi_zethu_ufo
+              env:
                   KHELATHI_ZETHU_UFO_KEEP: ${{ runner.temp }}/khelathi-zethu-ufo
-              run: .venv/bin/python tools/check.py
+              run: .venv/bin/python tools/khelathi-zethu-glyphs/ufo_guard.py
               if: ${{ !startsWith(github.event.pull_request.title, 'WIP:') && steps.ready.outcome == 'success' && (success()) }}
             # The Teng Chou UFO as this image generates it, kept by ufo_guard.py when the
             # committed one differs; its bytes are the ones to commit.
             - name: Retain the generated Teng Chou UFO
-              if: ${{ !cancelled() && !startsWith(github.event.pull_request.title, 'WIP:') && steps.ready.outcome == 'success' && steps.check.outcome == 'failure' }}
+              if: ${{ !cancelled() && !startsWith(github.event.pull_request.title, 'WIP:') && steps.ready.outcome == 'success' && steps.teng_chou_ufo.outcome == 'failure' }}
               uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
               with:
                   name: teng-chou-ufo
@@ -125,7 +134,7 @@ jobs:
                   if-no-files-found: ignore
                   retention-days: 30
             - name: Retain the generated Khelathi Zethu UFO
-              if: ${{ !cancelled() && !startsWith(github.event.pull_request.title, 'WIP:') && steps.ready.outcome == 'success' && steps.check.outcome == 'failure' }}
+              if: ${{ !cancelled() && !startsWith(github.event.pull_request.title, 'WIP:') && steps.ready.outcome == 'success' && steps.khelathi_zethu_ufo.outcome == 'failure' }}
               uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
               with:
                   name: khelathi-zethu-ufo
