@@ -1,0 +1,50 @@
+{
+    "workflows": {
+        "release.yml": {
+            "jobs": ["release"],
+            "triggers": {
+                "push": {
+                    "tags": ["v*"]
+                },
+                "workflow_dispatch": {
+                    "inputs": {
+                        "tag": {
+                            "description": "An existing tag to build and release, such as v2.1.8. Leave empty to rehearse without creating a Release.",
+                            "required": false,
+                            "default": ""
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "uses": [
+        "actions/checkout",
+        "actions/setup-node",
+        "actions/setup-python",
+        "actions/upload-artifact"
+    ],
+    "npmRunScripts": [],
+    "commands": [
+        "npm ci",
+        "sudo apt-get update && sudo apt-get install -y --no-install-recommends librsvg2-bin",
+        "python3.13 -m venv .venv",
+        ".venv/bin/pip install -r requirements.txt",
+        "set -euo pipefail",
+        "version=\"$(node -p \"require('./package.json').version\")\"",
+        "tag=\"${INPUT_TAG:-}\"",
+        "if [ -z \"$tag\" ] && [ \"$GITHUB_REF_TYPE\" = tag ]; then tag=\"$GITHUB_REF_NAME\"; fi",
+        "if [ -n \"$tag\" ] && [ \"$tag\" != \"v$version\" ]; then",
+        "echo \"The tag $tag does not match package.json version $version.\" >&2",
+        "exit 1",
+        "fi",
+        "echo \"version=$version\" >> \"$GITHUB_OUTPUT\"",
+        "echo \"tag=$tag\" >> \"$GITHUB_OUTPUT\"",
+        "PATH=\"$PWD/.venv/bin:$PATH\" ./build.sh",
+        ".venv/bin/python tools/release_assets.py --version \"${{ steps.version.outputs.version }}\" --out \"$RUNNER_TEMP/release-assets\"",
+        "cat \"$RUNNER_TEMP/release-assets/fonts-${{ steps.version.outputs.version }}.zip.sha256\"",
+        ".venv/bin/python tools/fonts_pdf.py --version \"${{ steps.version.outputs.version }}\" --out \"$RUNNER_TEMP/release-assets\"",
+        "awk '/^## /{c++; if (c>=2) exit; next} c==1{print}' CHANGELOG.md > \"$RUNNER_TEMP/notes.md\"",
+        "gh release create \"$RELEASE_TAG\" --verify-tag --title \"$RELEASE_TAG\" --notes-file \"$RUNNER_TEMP/notes.md\" fonts/*.ttf fonts/*.woff2 \"$RUNNER_TEMP\"/release-assets/*"
+    ]
+}
