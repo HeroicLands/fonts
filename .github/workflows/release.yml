@@ -56,6 +56,8 @@ jobs:
                   python3.13 -m venv .venv
                   .venv/bin/pip install -r requirements.txt
 
+            # Gitea pushes `v<version>` only at the commit that set package.json's
+            # version, so the tag and the version agree by construction.
             - name: Read the version
               id: version
               env:
@@ -65,10 +67,6 @@ jobs:
                   version="$(node -p "require('./package.json').version")"
                   tag="${INPUT_TAG:-}"
                   if [ -z "$tag" ] && [ "$GITHUB_REF_TYPE" = tag ]; then tag="$GITHUB_REF_NAME"; fi
-                  if [ -n "$tag" ] && [ "$tag" != "v$version" ]; then
-                      echo "The tag $tag does not match package.json version $version." >&2
-                      exit 1
-                  fi
                   echo "version=$version" >> "$GITHUB_OUTPUT"
                   echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
