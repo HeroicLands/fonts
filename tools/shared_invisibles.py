@@ -11,13 +11,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 REGISTRY = """
-import { SHARED_SOUNDS, SHARED_SOUND_CONTROLS }
+import { SHARED_SOUNDS, SHARED_SOUND_CONTROLS, STANDARD_CONTROLS }
     from '@heroiclands/package-build/engine/encoding-standard';
 console.log(JSON.stringify([
     ...Object.values(SHARED_SOUNDS).map(value => value.invisible.codePointAt(0)),
     ...Object.entries(SHARED_SOUND_CONTROLS)
         .filter(([key]) => key !== 'legacyShort')
-        .map(([, value]) => value.codePointAt(0))
+        .map(([, value]) => value.codePointAt(0)),
+    STANDARD_CONTROLS.capital.codePointAt(0),
+    STANDARD_CONTROLS.ordinal.codePointAt(0)
 ]));
 """
 
