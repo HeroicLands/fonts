@@ -1,5 +1,21 @@
 # @heroiclands/fonts
 
+## 2.1.12
+
+Update package-build to 25.13.34.
+
+Update package-build to 25.13.35.
+
+Update the file headers to 2027.
+
+The shared invisible glyph also covers the capital marker U+E014B and the ordinal marker U+E014C, so both markers have explicit coverage.
+
+Run the slow font checks in the nightly checks instead of the pull-request job.
+
+**Codes and characters**
+
+- Teng Chou writes the Tantsou root _gwong_ (bridge) at U+F1158, as the path character above the water.
+
 ## 2.1.11
 
 **Publishing**
