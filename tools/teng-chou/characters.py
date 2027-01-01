@@ -390,6 +390,7 @@ ROWS = [
     ('gwai', 'ridge, cliff face', '⿰{mountain}‹wai›'),
     ('gwa', 'the Khazari', '⿰{person}⿱{stone}{hand}'),
     ('feng', 'the Senali', '⿰{person}⿱{wood}{wood}'),
+    ('gwong', 'bridge', '⿱⿺{motion}{foot}{water}'),
 ]
 
 # Hand-tuned overrides, by morpheme: where the formula's default fit is not good enough.

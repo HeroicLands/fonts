@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="js.gu" format="2">
-  <advance height="1000" width="707"/>
+  <advance height="1000" width="706"/>
   <unicode hex="F200C"/>
   <outline>
     <contour>
@@ -43,7 +43,7 @@
       <point x="167" y="514"/>
       <point x="166" y="521" type="curve"/>
       <point x="163" y="532"/>
-      <point x="153" y="540"/>
+      <point x="152" y="540"/>
       <point x="143" y="546" type="curve"/>
       <point x="150" y="549"/>
       <point x="157" y="552"/>
@@ -58,7 +58,7 @@
       <point x="201" y="607"/>
       <point x="217" y="623"/>
       <point x="232" y="641" type="curve"/>
-      <point x="235" y="663"/>
+      <point x="235" y="662"/>
       <point x="175" y="700"/>
       <point x="157" y="685" type="curve"/>
       <point x="156" y="680"/>
@@ -72,23 +72,23 @@
       <point x="608" y="70"/>
       <point x="657" y="42"/>
       <point x="675" y="56" type="curve"/>
-      <point x="681" y="84"/>
+      <point x="680" y="84"/>
       <point x="671" y="114"/>
       <point x="658" y="139" type="curve"/>
       <point x="637" y="130" type="line"/>
-      <point x="608" y="193"/>
+      <point x="607" y="193"/>
       <point x="588" y="261"/>
-      <point x="576" y="330" type="curve"/>
-      <point x="572" y="352"/>
+      <point x="575" y="330" type="curve"/>
+      <point x="571" y="352"/>
       <point x="568" y="375"/>
       <point x="566" y="398" type="curve"/>
-      <point x="565" y="409"/>
+      <point x="565" y="408"/>
       <point x="565" y="421"/>
-      <point x="563" y="431" type="curve"/>
+      <point x="562" y="431" type="curve"/>
       <point x="557" y="450"/>
       <point x="514" y="486"/>
       <point x="495" y="471" type="curve"/>
-      <point x="495" y="468"/>
+      <point x="494" y="468"/>
       <point x="493" y="465"/>
       <point x="493" y="462" type="curve"/>
       <point x="498" y="432"/>

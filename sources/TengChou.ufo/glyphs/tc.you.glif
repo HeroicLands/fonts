@@ -1,16 +1,16 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="tc.you" format="2">
-  <advance height="1000" width="606"/>
+  <advance height="1000" width="605"/>
   <unicode hex="F1009"/>
   <outline>
     <contour>
-      <point x="370" y="595"/>
+      <point x="369" y="595"/>
       <point x="312" y="631"/>
       <point x="290" y="614" type="curve"/>
-      <point x="289" y="606"/>
+      <point x="289" y="605"/>
       <point x="290" y="609"/>
       <point x="292" y="601" type="curve"/>
-      <point x="294" y="597"/>
+      <point x="293" y="597"/>
       <point x="293" y="591"/>
       <point x="293" y="587" type="curve"/>
       <point x="293" y="558"/>
@@ -26,7 +26,7 @@
       <point x="44" y="64"/>
       <point x="30" y="53" type="curve"/>
       <point x="54" y="54"/>
-      <point x="111" y="80"/>
+      <point x="111" y="81"/>
       <point x="134" y="92" type="curve"/>
       <point x="273" y="163"/>
       <point x="345" y="277"/>
@@ -36,9 +36,9 @@
       <point x="379" y="528" type="curve"/>
       <point x="380" y="539"/>
       <point x="383" y="561"/>
-      <point x="380" y="570" type="curve"/>
+      <point x="379" y="570" type="curve"/>
       <point x="442" y="587"/>
-      <point x="508" y="595"/>
+      <point x="507" y="594"/>
       <point x="560" y="636" type="curve"/>
       <point x="564" y="663"/>
       <point x="498" y="705"/>
@@ -58,20 +58,20 @@
       <point x="422" y="193"/>
       <point x="412" y="207" type="curve"/>
       <point x="407" y="213"/>
-      <point x="401" y="226"/>
+      <point x="401" y="227"/>
       <point x="394" y="229" type="curve"/>
       <point x="375" y="212"/>
       <point x="393" y="178"/>
-      <point x="406" y="164" type="curve"/>
-      <point x="434" y="132"/>
+      <point x="405" y="164" type="curve"/>
+      <point x="433" y="132"/>
       <point x="483" y="109"/>
       <point x="526" y="116" type="curve"/>
       <point x="548" y="119"/>
       <point x="578" y="142"/>
-      <point x="576" y="167" type="curve"/>
+      <point x="575" y="167" type="curve"/>
     </contour>
     <contour>
-      <point x="547" y="356"/>
+      <point x="546" y="356"/>
       <point x="535" y="353"/>
       <point x="523" y="352" type="curve"/>
       <point x="495" y="348"/>

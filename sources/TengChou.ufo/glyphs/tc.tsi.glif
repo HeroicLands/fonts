@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <glyph name="tc.tsi" format="2">
-  <advance height="1000" width="694"/>
+  <advance height="1000" width="693"/>
   <unicode hex="F1093"/>
   <outline>
     <contour>
@@ -27,13 +27,13 @@
       <point x="620.2853325053065" y="349" type="curve"/>
       <point x="633.2853325053065" y="344"/>
       <point x="649.2853325053065" y="332"/>
-      <point x="663.2853325053065" y="343" type="curve"/>
-      <point x="665.2853325053065" y="356"/>
+      <point x="662.2853325053065" y="343" type="curve"/>
+      <point x="664.2853325053065" y="356"/>
       <point x="653.2853325053065" y="366"/>
       <point x="644.2853325053065" y="373" type="curve"/>
       <point x="615.2853325053065" y="395"/>
-      <point x="595.2853325053065" y="391"/>
-      <point x="563.2853325053065" y="389" type="curve"/>
+      <point x="594.2853325053065" y="391"/>
+      <point x="562.2853325053065" y="389" type="curve"/>
       <point x="442.2853325053066" y="384"/>
       <point x="322.2853325053066" y="377"/>
       <point x="202.28533250530657" y="369" type="curve"/>

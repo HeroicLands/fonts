@@ -45,10 +45,11 @@ SCOPES = {
     "ThuravarkCarved": {("LookupBlock", "ccmp_acute"), ("FeatureBlock", "ss01"), ("LookupBlock", "crown")},
 }
 REGISTRY = """
-import {SHARED_SOUNDS, SHARED_SOUND_CONTROLS} from '@heroiclands/package-build/engine/encoding-standard';
+import {SHARED_SOUNDS, SHARED_SOUND_CONTROLS, STANDARD_CONTROLS} from '@heroiclands/package-build/engine/encoding-standard';
 console.log(JSON.stringify({
  sounds: Object.values(SHARED_SOUNDS).map(x => x.invisible.codePointAt(0)),
- controls: Object.fromEntries(Object.entries(SHARED_SOUND_CONTROLS).map(([k,v]) => [k,v.codePointAt(0)]))
+ controls: Object.fromEntries(Object.entries(SHARED_SOUND_CONTROLS).map(([k,v]) => [k,v.codePointAt(0)])),
+ markers: {capital: STANDARD_CONTROLS.capital.codePointAt(0), ordinal: STANDARD_CONTROLS.ordinal.codePointAt(0)}
 }));
 """
 
@@ -83,10 +84,13 @@ class Report:
 
 def registry():
     data = json.loads(subprocess.check_output(["node", "--input-type=module", "-e", REGISTRY], cwd=ROOT, text=True))
-    controls = data["controls"]
+    controls, markers = data["controls"], data["markers"]
     points = {p: "sound" for p in data["sounds"]}
     points.update({p: name for name, p in controls.items() if name != "legacyShort"})
-    if not data["sounds"] or not controls or len(points) != len(data["sounds"]) + len(controls) - 1:
+    # The engine's capital and ordinal markers share the sound fonts' empty metadata glyph.
+    points.update({p: name for name, p in markers.items()})
+    expected = len(data["sounds"]) + len(controls) - 1 + len(markers)
+    if not data["sounds"] or not controls or len(markers) != 2 or len(points) != expected:
         raise ValueError("empty or overlapping shared metadata registry")
     return points, controls
 

@@ -111,12 +111,14 @@ jobs:
             # The two UFO guards stay in the pull-request job: each keeps the UFO it
             # generates when the committed one differs, and the steps below upload it.
             # The rest of `tools/check.py` runs in the nightly checks.
+            # The Teng Chou guard runs even when the build or the tests fail: after a data
+            # edit the committed UFO lacks the new glyphs, and the UFO this guard keeps is the fix.
             - name: Check the Teng Chou UFO against its generator
               id: teng_chou_ufo
               env:
                   TENG_CHOU_UFO_KEEP: ${{ runner.temp }}/teng-chou-ufo
               run: .venv/bin/python tools/teng-chou/ufo_guard.py
-              if: ${{ !startsWith(github.event.pull_request.title, 'WIP:') && steps.ready.outcome == 'success' && (success()) }}
+              if: ${{ !cancelled() && !startsWith(github.event.pull_request.title, 'WIP:') && steps.ready.outcome == 'success' }}
             - name: Check the Khelathi Zethu UFO against its generator
               id: khelathi_zethu_ufo
               env:
